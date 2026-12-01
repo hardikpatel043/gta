@@ -25,8 +25,8 @@ export const CHAPTERS: { no: number; name: string; spoilerName: boolean }[] = [
   { no: 1, name: 'Just Like Paradise', spoilerName: false },
   { no: 2, name: 'Paradise Lost', spoilerName: true },
   { no: 3, name: 'Tits Ass Drug Money', spoilerName: true },
-  { no: 4, name: 'Chapter 4', spoilerName: true },
-  { no: 5, name: 'Chapter 5', spoilerName: true },
+  { no: 4, name: 'Vice City, Baby', spoilerName: true },
+  { no: 5, name: 'Top of the World, Ma', spoilerName: true },
 ];
 
 export function chapterLabel(no: number, revealed: boolean): string {

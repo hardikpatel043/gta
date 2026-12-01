@@ -72,5 +72,10 @@
   { "id":  "bv-cecilias-estate", "name":  "Cecilia's Estate, Leonard County", "region":  "ambrosia", "x":  948, "y":  760, "approx":  true },
   { "id":  "vc-west-randy", "name":  "Randy's spot, west Vice City", "region":  "vice-city", "x":  905, "y":  1045, "approx":  true },
   { "id":  "lc-grayson-bar", "name":  "Roadside bar near Grayson", "region":  "mount-kalaga", "x":  560, "y":  432, "approx":  true },
-  { "id":  "vc-little-cuba-yasmani", "name":  "Yasmani's shop, Little Cuba", "region":  "vice-city", "x":  985, "y":  1096, "approx":  true }
+  { "id":  "vc-little-cuba-yasmani", "name":  "Yasmani's shop, Little Cuba", "region":  "vice-city", "x":  985, "y":  1096, "approx":  true },
+  { "id":  "ob-hotel-y", "name":  "Hotel Y, Ocean Beach", "region":  "vice-city", "x":  1316, "y":  1046, "approx":  true },
+  { "id":  "vcia", "name":  "VCIA airport", "region":  "vice-city", "x":  837, "y":  1177 },
+  { "id":  "dt-the-vault", "name":  "The Vault club, Downtown", "region":  "vice-city", "x":  1054, "y":  1104, "approx":  true },
+  { "id":  "vc-heathcliff-highrise", "name":  "High-rise in Heathcliff Heights", "region":  "vice-city", "x":  1022, "y":  1064, "approx":  true },
+  { "id":  "ob-cafe-orquidea", "name":  "Café Orquídea, Ocean Beach", "region":  "vice-city", "x":  1310, "y":  1092, "approx":  true }
 ]

@@ -2,9 +2,10 @@ import type { Entry, Place } from './types';
 import chapter1 from './chapter1.json';
 import chapter2 from './chapter2.json';
 import chapter3 from './chapter3.json';
+import chapter4 from './chapter4.json';
 import places from './places.json';
 
-export const ENTRIES: Entry[] = [...(chapter1 as Entry[]), ...(chapter2 as Entry[]), ...(chapter3 as Entry[])];
+export const ENTRIES: Entry[] = [...(chapter1 as Entry[]), ...(chapter2 as Entry[]), ...(chapter3 as Entry[]), ...(chapter4 as Entry[])];
 
 export const BY_ID: Record<string, Entry> = Object.fromEntries(ENTRIES.map((e) => [e.id, e]));
 

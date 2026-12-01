@@ -99,7 +99,7 @@ Footer on every page: unofficial fan site note, map credit, "Report a mistake" l
 1. ✅ **Skeleton** — project setup, data format, all Chapter 1 content (50 entries), checklist with saving and spoiler control, dashboard, item pages, settings with export/import. *First usable version.*
 2. ✅ **Map** — official Leonida map image (replaced the first hand-drawn map), pins grouped per place with clustering, layer filters, search, jump to region, hide done, tick-off from the pin panel, map ↔ checklist ↔ item page links, mini-map on item pages.
 3. **Full content, in batches** (owner reviews each):
-   1. Story Chapters 2–5 — ✅ Chapter 2 (35 entries) · ✅ Chapter 3 (51 entries: 26 story, 17 side, safehouse, magazines, 6 trophies)
+   1. Story Chapters 2–5 — ✅ Chapter 2 (35 entries) · ✅ Chapter 3 (51 entries) · ✅ Chapter 4 (40 entries: 25 story, 10 side, 1 weapon, 4 trophies)
    2. Side missions / Strangers & Freaks
    3. Collectibles, secrets, activities, animals
    4. Heists & income, garages, weapons, safehouses, fences, transit
