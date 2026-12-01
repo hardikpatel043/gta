@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 const CATS = new Set(['story','side','activity','collectible','secret','weapon','garage','safehouse','fence','animal','shop','transit','heist','trophy']);
 const REGIONS = new Set(['mount-kalaga','port-gellhorn','ambrosia','vice-city','grassrivers','leonida-keys']);
 const dir = new URL('../src/data/', import.meta.url);
-const entries = readdirSync(dir).filter((f) => f.endsWith('.json') && !['places.json', 'videos.json', 'walkthroughs.json', 'choices.json'].includes(f))
+const entries = readdirSync(dir).filter((f) => f.endsWith('.json') && !['places.json', 'videos.json', 'walkthroughs.json', 'choices.json', 'guides.json'].includes(f))
   .flatMap((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')).map((e) => ({ ...e, _file: f })));
 
 const errors = [];
@@ -56,5 +56,10 @@ for (const c of ch.choices) {
   if (!Array.isArray(c.options) || c.options.length < 2) errors.push(`choices.json:${c.id} needs 2+ options`);
 }
 if (!ids.has(ch.endings.mission)) errors.push('choices.json: endings mission is not an entry');
+const guides = JSON.parse(readFileSync(new URL('guides.json', dir), 'utf8'));
+for (const g of guides) for (const sec of g.sections) for (const it of sec.items) {
+  if (it.unlock && !ids.has(it.unlock)) errors.push(`guides.json:${g.id} unlock "${it.unlock}" is not an entry`);
+  if (it.link && !it.link.startsWith('#') && !ids.has(it.link)) errors.push(`guides.json:${g.id} link "${it.link}" is not an entry`);
+}
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log(`OK: ${entries.length} entries, ${places.length} places, ${videos.length} videos, ${Object.keys(walk).length} walkthroughs, ${ch.choices.length} choices`);
+console.log(`OK: ${entries.length} entries, ${places.length} places, ${videos.length} videos, ${Object.keys(walk).length} walkthroughs, ${ch.choices.length} choices, ${guides.length + 1} guides`);

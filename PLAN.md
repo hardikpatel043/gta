@@ -124,7 +124,7 @@ Tabs: Home · Story · Watch · Guides (added with the first guide) · Settings.
 
 1. ✅ **Watch**: top 10 GTA 6 playthroughs by views (one per creator, any language, language filter) plus a full-story single video; plays in the page on the live site, links out in the preview. Mission pages get a "Watch this mission" YouTube search link (the top videos have no chapter markers, so no exact timestamps yet). Data in `src/data/videos.json`, views dated.
 2. Walkthroughs for every mission (`src/data/walkthroughs.json`, shown as "How to do it" on mission pages; steps in our own words from the in-game objectives): ✅ all 99 story missions. ✅ Choices & endings (Guides tab: 4 choices with tap-to-reveal outcomes, endings explainer locked until Chapter 5).
-3. Cheats, Money guide, Platinum roadmap, Beginner tips, FAQ.
+3. ✅ Money guide, ✅ Platinum roadmap, ✅ Beginner tips, ✅ FAQ (`src/data/guides.json`, one shared renderer: steps / cards / tips / Q&A, items tied to a mission hidden until unlocked). Cheats next.
 4. Vehicles database, Characters, News & updates.
 
 ## 7. Risks & mitigations

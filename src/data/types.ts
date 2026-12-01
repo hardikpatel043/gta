@@ -112,3 +112,24 @@ export interface ChoicesData {
   choices: Choice[];
   endings: { mission: string; points: string[]; sources: string[] };
 }
+
+/** One item in a guide. Items with `unlock` stay hidden until that entry is unlocked. */
+export interface GuideItem {
+  text?: string;
+  title?: string;
+  tag?: string;
+  q?: string;
+  a?: string;
+  /** Entry id that has to be unlocked before this shows. */
+  unlock?: string;
+  /** Entry id, or a #hash link inside the app. */
+  link?: string;
+}
+
+export interface GuideData {
+  id: string;
+  title: string;
+  blurb: string;
+  sections: { heading: string; kind: 'list' | 'steps' | 'cards' | 'qa'; items: GuideItem[] }[];
+  sources: string[];
+}

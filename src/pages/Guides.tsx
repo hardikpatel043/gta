@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { BY_ID, CHOICES } from '../data';
-import type { Choice } from '../data/types';
+import { BY_ID, CHOICES, GUIDE_DATA } from '../data';
+import type { Choice, GuideData, GuideItem } from '../data/types';
 import { useProgress, type View } from '../lib/progress';
 import { href } from '../lib/router';
 import { isVisible, unlockHint } from '../lib/visibility';
@@ -8,8 +8,10 @@ import { Tag } from '../components/ui';
 
 /** Library of guides. Each one is its own page at #guide-<id>. */
 export const GUIDES: { id: string; title: string; blurb: string }[] = [
+  { id: 'roadmap', title: '', blurb: '' },
   { id: 'choices', title: 'Choices & endings', blurb: 'Every big decision, what each option leads to, and what decides the ending.' },
-];
+  ...GUIDE_DATA.filter((g) => g.id !== 'roadmap').map(({ id, title, blurb }) => ({ id, title, blurb })),
+].map((g) => (g.title ? g : { ...g, ...GUIDE_DATA.find((x) => x.id === g.id)! }));
 
 export default function Guides() {
   return (
@@ -35,6 +37,8 @@ export default function Guides() {
 
 export function Guide({ id }: { id: string }) {
   if (id === 'choices') return <ChoicesGuide />;
+  const g = GUIDE_DATA.find((x) => x.id === id);
+  if (g) return <GenericGuide g={g} />;
   return (
     <div className="flex flex-col gap-3">
       <a href={href.guides} className="text-sm text-muted">
@@ -142,5 +146,102 @@ function Reveal({ label, compact, children }: { label: string; compact?: boolean
       </button>
       {open ? children : <div className="h-8 rounded-md bg-line/60 blur-[2px]" aria-hidden="true" />}
     </div>
+  );
+}
+
+/** Guides made of lists, steps, cards or Q&A. Items tied to a mission stay hidden until it's unlocked. */
+function GenericGuide({ g }: { g: GuideData }) {
+  const s = useProgress();
+  const shown = (it: GuideItem) => !it.unlock || s.showAllPins || !!s.done[it.unlock] || isVisible(BY_ID[it.unlock], s);
+  return (
+    <article className="flex flex-col gap-6">
+      <a href={href.guides} className="text-sm text-muted">
+        ← Guides
+      </a>
+      <header className="flex flex-col gap-2">
+        <h1 className="font-display text-2xl font-bold">{g.title}</h1>
+        <p className="text-sm text-muted">{g.blurb}</p>
+      </header>
+      {g.sections.map((sec) => {
+        const items = sec.items.filter(shown);
+        const hidden = sec.items.length - items.length;
+        return (
+          <section key={sec.heading} className="flex flex-col gap-3">
+            <h2 className="eyebrow">{sec.heading}</h2>
+            {sec.kind === 'list' && (
+              <ul className="flex flex-col gap-2.5">
+                {items.map((it, i) => (
+                  <li key={i} className="flex gap-3 text-sm leading-relaxed">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                    <span className="min-w-0">{it.text}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {sec.kind === 'steps' && (
+              <ol className="flex flex-col">
+                {items.map((it, i) => (
+                  <li key={i} className="relative flex gap-3 pb-5">
+                    {i < items.length - 1 && <span className="absolute left-[13px] top-8 bottom-0 w-0.5 bg-line" aria-hidden="true" />}
+                    <span className="num grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-accent-fg">{i + 1}</span>
+                    <span className="flex min-w-0 flex-1 flex-col gap-1 pt-0.5">
+                      <span className="font-medium">{it.title}</span>
+                      <span className="text-sm leading-relaxed text-muted">{it.text}</span>
+                      <ItemLink link={it.link} />
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {sec.kind === 'cards' && (
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {items.map((it, i) => (
+                  <li key={i} className="flex flex-col gap-1.5 rounded-2xl border border-line bg-surface p-4">
+                    <span className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-display text-base font-bold">{it.title}</span>
+                      {it.tag && <Tag tone="accent">{it.tag}</Tag>}
+                    </span>
+                    <span className="text-sm leading-relaxed">{it.text}</span>
+                    <ItemLink link={it.link} />
+                  </li>
+                ))}
+              </ul>
+            )}
+            {sec.kind === 'qa' && (
+              <ul className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-surface">
+                {items.map((it, i) => (
+                  <li key={i}>
+                    <details className="group px-4 py-3">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-medium">
+                        {it.q}
+                        <span className="shrink-0 text-accent transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                      </summary>
+                      <p className="pt-2 text-sm leading-relaxed text-muted">{it.a}</p>
+                    </details>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {hidden > 0 && (
+              <p className="text-xs text-muted">
+                {hidden} more {hidden === 1 ? 'tip unlocks' : 'tips unlock'} as you progress.
+              </p>
+            )}
+          </section>
+        );
+      })}
+      <p className="text-xs text-muted">Based on PowerPyx, GTABase and our checklist research, written in our own words.</p>
+    </article>
+  );
+}
+
+function ItemLink({ link }: { link?: string }) {
+  if (!link) return null;
+  const to = link.startsWith('#') ? link : href.item(link);
+  const label = link === '#checklist' ? 'Open the checklist' : link === '#progress' ? 'See what not to miss' : 'Open in the checklist';
+  return (
+    <a href={to} className="text-sm font-bold text-accent">
+      {label} →
+    </a>
   );
 }

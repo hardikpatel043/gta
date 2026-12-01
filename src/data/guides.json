@@ -1,0 +1,122 @@
+[
+  {
+    "id": "tips",
+    "title": "Beginner tips",
+    "blurb": "What to do from hour one so you don't have to backtrack later.",
+    "sections": [
+      {
+        "heading": "Start these habits early",
+        "kind": "list",
+        "items": [
+          { "text": "Scan every new car you see with the WAiNK app, boats and planes too. You need 200 models for 100%, and it adds up naturally." },
+          { "text": "Look at animals through your binoculars as you travel. You need 100, and no hunting is required." },
+          { "text": "Make manual saves often. There are 15 save slots plus one autosave, and missions can't be replayed." },
+          { "text": "Fly under bridges whenever you're in a plane. It's the quickest way to rack up stunts." }
+        ]
+      },
+      {
+        "heading": "Before you leave Chapter 1",
+        "kind": "list",
+        "items": [
+          { "text": "Grab the magazines at Jason's house. The house is gone after Tourist Trap.", "unlock": "pipework" },
+          { "text": "Do Shirley's errands and Lucia's welcome-home errands if you want their small bonuses. They expire during the chapter.", "unlock": "pipework" },
+          { "text": "Start Kenton's treasure hunts after Island Dreams. He leaves for a while after Chapter 1.", "unlock": "island-dreams" },
+          { "text": "Make a manual save before Tourist Trap. Once it starts, you're in Chapter 2.", "unlock": "recalibration" }
+        ]
+      },
+      {
+        "heading": "Good to know",
+        "kind": "list",
+        "items": [
+          { "text": "Nothing on the in-game 100% checklist can be missed. Everything can still be done in free roam after the story." },
+          { "text": "Cheats switch off trophies and saving for that session." },
+          { "text": "Some characters disappear for part of the story, but anyone tied to a trophy comes back later." },
+          { "text": "Time-limited side missions like Race Against Yago vanish if you push on with the story. Do them as soon as they appear.", "unlock": "join-a-street-race" }
+        ]
+      }
+    ],
+    "sources": ["powerpyx", "gtabase", "pmt"]
+  },
+  {
+    "id": "money",
+    "title": "Money guide",
+    "blurb": "The best ways to earn, roughly from biggest to smallest, and when each opens up.",
+    "sections": [
+      {
+        "heading": "Best earners",
+        "kind": "cards",
+        "items": [
+          { "title": "Bank vaults", "text": "One large vault can hold over $200,000. Follow an armoured van to its bank and get in while the vault is open. Expect 4 stars: a fast motorbike is the easiest escape.", "tag": "Biggest payout", "unlock": "where-the-money-is", "link": "goal-vaults" },
+          { "title": "Randy's Wish List", "text": "Sports cars delivered in perfect condition pay $35,000 or more each.", "tag": "Great for cars", "unlock": "clonin-keys", "link": "randys-wish-list" },
+          { "title": "Bank jobs and payday loans", "text": "Rob the cash drawers and safes. The marked bills can only be sold once you have the Dye Pack Jammer from Credit Check.", "tag": "Steady", "unlock": "credit-check", "link": "goal-bank-jobs" },
+          { "title": "Jewellery stores and pawn shops", "text": "Loot the display cases and the back-room safe. Sell jewellery to Yasmani for the best rate.", "tag": "Steady", "unlock": "whats-in-the-bag", "link": "goal-smash-n-grabs" },
+          { "title": "Gang operations", "text": "Clear the yellow-icon hideouts for key loot and drugs. Tyrone pays the best rate for drugs.", "tag": "Also counts for 100%", "link": "goal-gang-ops" },
+          { "title": "Selling cars", "text": "Moses buys cars without trackers. Later in Chapter 3, any Pay 'n' Spray buys cars with a standard tracker for about $2,500.", "tag": "Easy", "unlock": "moses", "link": "goal-vehicles" },
+          { "title": "Stick-ups", "text": "Hold up a convenience store, fast food place or liquor store, grab the cash and go. Small but quick.", "tag": "Quick cash", "link": "goal-stick-ups" }
+        ]
+      },
+      {
+        "heading": "Where to sell",
+        "kind": "list",
+        "items": [
+          { "text": "Drugs: Tyrone pays the most.", "unlock": "tyrone" },
+          { "text": "Jewellery: Yasmani pays the most.", "unlock": "yasmani-jewelry-jobs" },
+          { "text": "Cars: Moses for tracker-free cars, Pay 'n' Spray for cars with a standard tracker.", "unlock": "moses" }
+        ]
+      },
+      {
+        "heading": "Save some",
+        "kind": "list",
+        "items": [
+          { "text": "Keep money in Family Savings through the BuckMe app. A big balance matters for the best ending.", "unlock": "buck-me" }
+        ]
+      }
+    ],
+    "sources": ["powerpyx", "gtabase", "pmt"]
+  },
+  {
+    "id": "roadmap",
+    "title": "Platinum roadmap",
+    "blurb": "All 55 trophies in a sensible order, in one playthrough.",
+    "sections": [
+      {
+        "heading": "The plan",
+        "kind": "steps",
+        "items": [
+          { "title": "Play the story with spare saves", "text": "Keep a manual save at the start and end of each chapter, and rotate the other slots. There's no mission replay." },
+          { "title": "Collect as you go", "text": "Scan cars with WAiNK, study animals with binoculars and meditate at purple-icon spots with your partner along. These fill up without extra effort.", "link": "#checklist" },
+          { "title": "Never skip time-limited missions", "text": "Do missables as soon as they appear, like Race Against Yago and Pick Up Shayna. Home lists them under \"Don't miss these\".", "link": "#progress" },
+          { "title": "Strangers & Freaks", "text": "Finish 8 of the questlines for the silver trophy. Not every questline counts: Moses, Tyrone, Yasmani, Andy, Billy and Eddie don't." },
+          { "title": "Heists once they open", "text": "Bank jobs and payday loans after Credit Check in Chapter 3. Vaults after That's Where the Money Is in Chapter 4: rob 5 for Maximum Withdrawal.", "unlock": "credit-check" },
+          { "title": "Finish the story", "text": "Then the in-game 100% checklist appears under Progress. After the credits you can return to just before the finale to see other endings." },
+          { "title": "Clean up for 100%", "text": "Work through the remaining requirements in free roam: shooting range golds, drone time trials, stunts and challenges. Leave challenges for last, since many complete along the way.", "link": "#checklist" },
+          { "title": "Trophy-only extras", "text": "Buy all 8 garages, steal a tank at Mile Zero Air Station, find the UFO, get both characters to max strength, and pick up the other one-off trophies.", "link": "#checklist" }
+        ]
+      }
+    ],
+    "sources": ["powerpyx", "gtabase", "pmt"]
+  },
+  {
+    "id": "faq",
+    "title": "FAQ",
+    "blurb": "Quick answers to the questions players ask most.",
+    "sections": [
+      {
+        "heading": "Questions",
+        "kind": "qa",
+        "items": [
+          { "q": "Can I replay missions?", "a": "No. There's no mission replay, so keep manual saves before big moments." },
+          { "q": "How many save slots are there?", "a": "15 manual save slots and 1 autosave." },
+          { "q": "Can I keep playing after the story?", "a": "Yes. Free roam carries on after the credits, and that's when the in-game 100% checklist appears." },
+          { "q": "Can I miss anything needed for 100%?", "a": "No. Every 100% requirement can still be done after the story. Some optional errands and side missions can be missed, but you don't need them." },
+          { "q": "Are there difficulty settings or New Game+?", "a": "No to both." },
+          { "q": "Do cheats affect trophies?", "a": "Yes. Using cheats switches off trophies and saving for that session." },
+          { "q": "How many trophies are there?", "a": "55: 46 bronze, 6 silver, 2 gold and the platinum. All can be earned offline." },
+          { "q": "How many endings are there?", "a": "Eight, decided by your choices and Jason and Lucia's relationship. See the Choices & endings guide.", "unlock": "protective-custody" },
+          { "q": "Where did Kenton go?", "a": "He's away from the end of Chapter 1 until between Chapters 2 and 3, then stays for the rest of the game.", "unlock": "island-dreams" }
+        ]
+      }
+    ],
+    "sources": ["powerpyx", "gtabase", "pmt"]
+  }
+]

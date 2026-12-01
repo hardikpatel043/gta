@@ -1,4 +1,5 @@
-import type { ChoicesData, Entry, Place, Video } from './types';
+import type { ChoicesData, Entry, GuideData, Place, Video } from './types';
+import guides from './guides.json';
 import choices from './choices.json';
 import videos from './videos.json';
 import walkthroughs from './walkthroughs.json';
@@ -46,3 +47,6 @@ export const WALKTHROUGHS: Record<string, string[]> = walkthroughs;
 export const CHOICES: ChoicesData = choices as ChoicesData;
 /** Missions that contain a choice (for a pointer on their page). */
 export const CHOICE_BY_MISSION: Record<string, string> = Object.fromEntries(CHOICES.choices.map((c) => [c.mission, c.title]));
+
+/** Guides written as steps, Q&A, cards or tip lists. */
+export const GUIDE_DATA: GuideData[] = guides as GuideData[];
