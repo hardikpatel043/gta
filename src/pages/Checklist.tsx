@@ -95,7 +95,11 @@ export default function Checklist() {
         const d = countDone(sec.all, s);
         const open = !closed[sec.id] || !!q;
 
-        const chapters = [...new Set(shown.map((e) => e.chapter))];
+        // In-game 100% requirements first, then by chapter.
+        const chapters: (number | 'goal')[] = [
+          ...(shown.some((e) => e.goal) ? (['goal'] as const) : []),
+          ...new Set(shown.filter((e) => !e.goal).map((e) => e.chapter)),
+        ];
 
         return (
           <section key={sec.id} className="flex flex-col gap-2">
@@ -122,14 +126,16 @@ export default function Checklist() {
                 {chapters.map((ch) => (
                   <div key={ch} className="flex flex-col gap-1">
                     {sec.id === 'story' || chapters.length > 1 ? (
-                      <h3 className="eyebrow px-1 pt-2">{ch === 0 ? 'Any time' : chapterLabel(ch, ch <= s.chapter)}</h3>
+                      <h3 className="eyebrow px-1 pt-2">
+                        {ch === 'goal' ? 'Needed for 100%' : ch === 0 ? 'Any time' : chapterLabel(ch, ch <= s.chapter)}
+                      </h3>
                     ) : null}
-                    {sec.id === 'story' && CHAPTER_NOTES[ch] && !q && (
+                    {sec.id === 'story' && ch !== 'goal' && CHAPTER_NOTES[ch] && !q && (
                       <p className="px-1 pb-1 text-sm text-muted">{CHAPTER_NOTES[ch]}</p>
                     )}
                     <ul className="flex flex-col divide-y divide-line">
                       {shown
-                        .filter((e) => e.chapter === ch)
+                        .filter((e) => (ch === 'goal' ? !!e.goal : !e.goal && e.chapter === ch))
                         .map((e) => (
                           <Row key={e.id} entry={e} done={!!s.done[e.id]} spoiler={!isVisible(e, s.chapter)} />
                         ))}

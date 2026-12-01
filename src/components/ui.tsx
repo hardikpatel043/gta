@@ -54,6 +54,13 @@ export function EntryTags({ entry, showChapter }: { entry: Entry; showChapter?: 
   if (entry.missable) tags.push(<Tag key="m" tone="warn">Missable</Tag>);
   if (entry.exclusive && entry.character === 'jason') tags.push(<Tag key="c" tone="muted">Jason only</Tag>);
   if (entry.exclusive && entry.character === 'lucia') tags.push(<Tag key="c" tone="muted">Lucia only</Tag>);
+  if (entry.goal)
+    tags.push(
+      <Tag key="g" tone="accent">
+        100%: need {entry.goal.need}
+        {entry.goal.of ? ` of ${entry.goal.of}` : ''}
+      </Tag>,
+    );
   if (entry.tier) tags.push(<Tag key="t" tone="accent">{cap(entry.tier)}</Tag>);
   if (showChapter && entry.chapter > 0) tags.push(<Tag key="ch" tone="muted">Chapter {entry.chapter}</Tag>);
   return tags.length ? <div className="flex flex-wrap gap-1.5">{tags}</div> : null;

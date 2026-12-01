@@ -49,6 +49,8 @@ export interface Entry {
   character?: Character;
   /** True when only that character can do it. */
   exclusive?: boolean;
+  /** An in-game 100% Completion requirement, e.g. need 15 of 18. */
+  goal?: { need: number; of?: number };
   /** Can be lost for good. */
   missable?: boolean;
   /** Entry id after which this is no longer available. */
