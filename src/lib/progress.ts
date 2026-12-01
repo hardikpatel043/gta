@@ -13,10 +13,12 @@ export interface State {
   /** Furthest story chapter the player has reached. Later chapters stay hidden. */
   chapter: number;
   theme: ThemeChoice;
+  /** Map shows locked pins too (dimmed, unnamed). Off by default. */
+  showAllPins: boolean;
 }
 
 const KEY = 'vicetrack:v1';
-const EMPTY: State = { v: 1, done: {}, chapter: 1, theme: 'auto' };
+const EMPTY: State = { v: 1, done: {}, chapter: 1, theme: 'auto', showAllPins: false };
 
 function load(): State {
   try {
@@ -40,7 +42,7 @@ function sanitize(x: unknown): State | null {
   }
   const chapter = Number.isInteger(o.chapter) && o.chapter! >= 1 && o.chapter! <= 5 ? o.chapter! : 1;
   const theme: ThemeChoice = o.theme === 'dark' || o.theme === 'light' ? o.theme : 'auto';
-  return { v: 1, done, chapter, theme };
+  return { v: 1, done, chapter, theme, showAllPins: o.showAllPins === true };
 }
 
 /** State as the app sees it: `chapter` is worked out from progress, not stored. */
@@ -90,12 +92,16 @@ export function toggle(id: string) {
   commit({ ...state, done });
 }
 
+export function setShowAllPins(showAllPins: boolean) {
+  commit({ ...state, showAllPins });
+}
+
 export function setTheme(theme: ThemeChoice) {
   commit({ ...state, theme });
 }
 
 export function resetProgress() {
-  commit({ ...EMPTY, theme: state.theme });
+  commit({ ...EMPTY, theme: state.theme, showAllPins: state.showAllPins });
 }
 
 // ---- Export / import -------------------------------------------------------

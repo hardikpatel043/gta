@@ -21,6 +21,13 @@ export function waitingOn(e: Entry, s: View): Entry[] {
   return PREREQS[e.id].map((id) => BY_ID[id]).filter((p) => p && !s.done[p.id] && isVisible(p, s));
 }
 
+/** Spoiler-safe line saying what unlocks a locked entry. */
+export function unlockHint(e: Entry, s: View): string {
+  if (e.chapter > s.chapter) return `Unlocks in Chapter ${e.chapter}`;
+  const waiting = waitingOn(e, s);
+  return waiting.length ? `Unlocks after ${waiting.map((w) => w.name).join(', ')}` : 'Unlocks later in the story';
+}
+
 /** Where an entry sits in the story, for sorting missables by urgency. */
 function deadline(e: Entry): number {
   const target = e.lostAfter ? STORY.find((x) => x.id === e.lostAfter) : undefined;

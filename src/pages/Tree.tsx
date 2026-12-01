@@ -3,7 +3,7 @@ import { BY_ID, STORY, unlockedBy } from '../data';
 import { CHAPTERS, CHAPTER_NOTES, chapterLabel } from '../data/meta';
 import { useProgress, type View } from '../lib/progress';
 import { href } from '../lib/router';
-import { countDone, isLost, isVisible, nextStory, waitingOn } from '../lib/visibility';
+import { countDone, isLost, isVisible, nextStory, unlockHint } from '../lib/visibility';
 import { Bar, CheckButton, Tag } from '../components/ui';
 
 const PLAY_AS = { jason: 'Jason', lucia: 'Lucia', both: 'Jason & Lucia' } as const;
@@ -94,7 +94,6 @@ function Node({ entry: e, s, isNext, last }: { entry: Entry; s: View; isNext: bo
   );
 
   if (status === 'locked') {
-    const waiting = waitingOn(e, s);
     return (
       <li className="relative flex gap-3 pb-5">
         {line}
@@ -110,7 +109,7 @@ function Node({ entry: e, s, isNext, last }: { entry: Entry; s: View; isNext: bo
         <div className="flex min-w-0 flex-1 flex-col gap-0.5 pt-1">
           <span className="text-sm font-medium text-muted">Mission {e.missionNo} · Locked</span>
           <span className="text-xs text-muted">
-            {waiting.length ? `Unlocks after ${waiting.map((w) => w.name).join(', ')}` : 'Unlocks after earlier missions'}
+            {unlockHint(e, s)}
           </span>
         </div>
       </li>

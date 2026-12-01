@@ -5,7 +5,7 @@ import { REGIONS, SECTIONS, chapterLabel } from '../data/meta';
 import type { Entry } from '../data/types';
 import { useProgress } from '../lib/progress';
 import { href } from '../lib/router';
-import { isVisible, waitingOn } from '../lib/visibility';
+import { isVisible, unlockHint } from '../lib/visibility';
 import { CheckButton, EntryTags, cap, lostAfterText } from '../components/ui';
 
 const PLAY_AS = { jason: 'Jason', lucia: 'Lucia', both: 'Jason and Lucia' } as const;
@@ -31,7 +31,6 @@ export default function Item({ id }: { id: string }) {
   const done = !!s.done[e.id];
 
   if (!isVisible(e, s) && !peek) {
-    const waiting = waitingOn(e, s);
     return (
       <div className="flex flex-col gap-4">
         <a href={href.checklist} className="text-sm text-muted">
@@ -40,9 +39,7 @@ export default function Item({ id }: { id: string }) {
         <div className="flex flex-col gap-3 rounded-2xl border border-dashed border-line p-5">
           <p className="font-display text-lg font-bold">Locked for now</p>
           <p className="text-sm text-muted">
-            {waiting.length
-              ? `This unlocks after ${waiting.map((w) => w.name).join(', ')}.`
-              : 'This unlocks later in the story. It stays hidden so nothing is spoiled.'}
+            {unlockHint(e, s)}. It stays hidden so nothing is spoiled.
           </p>
           <button type="button" onClick={() => setPeek(true)} className="self-start rounded-full border border-accent px-4 py-2 text-sm font-bold text-accent">
             Show anyway

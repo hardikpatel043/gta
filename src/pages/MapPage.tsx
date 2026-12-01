@@ -5,9 +5,9 @@ import type { Category, Entry, Region } from '../data/types';
 import { ENTRIES, PLACE_BY_ID } from '../data';
 import { REGIONS } from '../data/meta';
 import { MAP_CREDIT, MAP_H, MAP_URL, MAP_W, REGION_BOXES, TILE_URL } from '../map/basemap';
-import { useProgress, type View } from '../lib/progress';
+import { setShowAllPins, useProgress, type View } from '../lib/progress';
 import { href } from '../lib/router';
-import { countDone, isVisible, nextStory, readyToPlay } from '../lib/visibility';
+import { countDone, isVisible, nextStory, readyToPlay, unlockHint } from '../lib/visibility';
 import { CheckButton, EntryTags, lostAfterText } from '../components/ui';
 
 /** Map layers, in legend order. Pin colour follows the first unfinished layer at a spot. */
@@ -36,6 +36,9 @@ function above(m: L.Map, ll: L.LatLng, zoom: number): L.LatLng {
   return m.unproject(m.project(ll, zoom).add([0, h * 0.22]), zoom);
 }
 
+const LOCK_SVG =
+  '<svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 016 0V9"/></svg>';
+
 interface Spot {
   id: string;
   name: string;
@@ -57,18 +60,20 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
   const pins = useRef<L.LayerGroup | null>(null);
   const [zoom, setZoom] = useState(-1);
 
-  // Entries the player is allowed to see (spoiler rule), grouped by map spot.
+  // "My progress only": unlocked entries. Switch off: everything, locked ones dimmed and unnamed.
+  const showAll = s.showAllPins;
+  const locked = (e: Entry) => !isVisible(e, s);
   const allSpots = useMemo(() => {
     const bySpot = new Map<string, Spot>();
     for (const e of ENTRIES) {
-      if (!e.spot || !isVisible(e, s)) continue;
+      if (!e.spot || (!showAll && !isVisible(e, s))) continue;
       const p = PLACE_BY_ID[e.spot];
       if (!p) continue;
       if (!bySpot.has(p.id)) bySpot.set(p.id, { ...p, entries: [] });
       bySpot.get(p.id)!.entries.push(e);
     }
     return [...bySpot.values()];
-  }, [s.chapter]);
+  }, [s, showAll]);
 
   const counts = useMemo(() => {
     const c = new Map<Category, number>();
@@ -82,16 +87,17 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
         .map((sp) => ({ ...sp, entries: sp.entries.filter((e) => layers.has(e.category)) }))
         .filter((sp) => sp.entries.length > 0)
         .filter((sp) => !hideDone || sp.entries.some((e) => !s.done[e.id])),
-    [allSpots, layers, hideDone, s.done],
+    [allSpots, layers, hideDone, s],
   );
 
   const q = query.trim().toLowerCase();
   const results = useMemo(() => {
     if (!q) return [];
     return allSpots
-      .flatMap((sp) => sp.entries.map((e) => ({ e, sp })))
+      .flatMap((sp) => sp.entries.filter((e) => !locked(e)).map((e) => ({ e, sp })))
       .filter(({ e, sp }) => `${e.name} ${(e.aka ?? []).join(' ')} ${sp.name}`.toLowerCase().includes(q))
       .slice(0, 8);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q, allSpots]);
 
   // Create the map once.
@@ -149,20 +155,21 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
     }
     for (const c of clusters) {
       const entries = c.spots.flatMap((sp) => sp.entries);
-      const open = entries.filter((e) => !s.done[e.id]);
-      const lead = (open.length ? open : entries)
+      const lockedOnly = entries.every(locked);
+      const open = entries.filter((e) => !s.done[e.id] && !locked(e));
+      const lead = (open.length ? open : entries.filter((e) => !locked(e)))
         .map((e) => layerOf(e.category))
         .filter(Boolean)
         .sort((a, b) => LAYERS.indexOf(a!) - LAYERS.indexOf(b!))[0];
       const single = c.spots.length === 1 ? c.spots[0] : undefined;
       const isSel = !!single && selected === single.id;
-      const cls = ['vt-pin', open.length ? '' : 'is-done', isSel ? 'is-selected' : '', single ? '' : 'is-cluster'].join(' ');
-      const label = !open.length ? '✓' : open.length > 1 || !single ? String(open.length) : '';
+      const cls = ['vt-pin', lockedOnly ? 'is-locked' : open.length ? '' : 'is-done', isSel ? 'is-selected' : '', single ? '' : 'is-cluster'].join(' ');
+      const label = lockedOnly ? (single ? LOCK_SVG : String(entries.length)) : !open.length ? '✓' : open.length > 1 || !single ? String(open.length) : '';
       const size = single ? 28 : 36;
       const at = single
         ? toLatLng(single.x, single.y)
         : m.unproject(c.spots.reduce((acc, sp) => acc.add(m.project(toLatLng(sp.x, sp.y), zoom)), L.point(0, 0)).divideBy(c.spots.length), zoom);
-      const name = single ? single.name : `${c.spots.length} places`;
+      const name = single ? (lockedOnly ? 'Locked place' : single.name) : `${c.spots.length} places`;
       L.marker(at, {
         icon: L.divIcon({
           className: '',
@@ -171,7 +178,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
           iconAnchor: [size / 2, size / 2],
         }),
         title: name,
-        alt: `${name}: ${open.length} to do`,
+        alt: lockedOnly ? `${name}` : `${name}: ${open.length} to do`,
         keyboard: true,
         zIndexOffset: isSel ? 1000 : 0,
       })
@@ -186,7 +193,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
         })
         .addTo(group);
     }
-  }, [shownSpots, s.done, selected, zoom]);
+  }, [shownSpots, s, selected, zoom]);
 
   // Follow #map-<spot> links from the checklist and item pages.
   useEffect(() => {
@@ -222,9 +229,8 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
   }
 
   const sel = selected ? allSpots.find((sp) => sp.id === selected) : undefined;
-  const hiddenHere = sel
-    ? ENTRIES.filter((e) => e.spot === sel.id && !isVisible(e, s)).length
-    : 0;
+  const hiddenHere = sel && !showAll ? ENTRIES.filter((e) => e.spot === sel.id && !isVisible(e, s)).length : 0;
+  const selLocked = !!sel && sel.entries.every(locked);
 
   return (
     <div className="flex flex-col gap-3">
@@ -279,6 +285,18 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
       </div>
 
       <div className="chips -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Map layers">
+        <button
+          type="button"
+          role="switch"
+          aria-checked={!showAll}
+          onClick={() => setShowAllPins(!showAll)}
+          className="flex shrink-0 items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-medium"
+        >
+          <span className={`relative h-4 w-7 rounded-full transition-colors ${showAll ? 'bg-line' : 'bg-done'}`} aria-hidden="true">
+            <span className={`absolute top-0.5 h-3 w-3 rounded-full bg-fg transition-all ${showAll ? 'left-0.5' : 'left-3.5'}`} />
+          </span>
+          My progress only
+        </button>
         {LAYERS.filter((l) => counts.get(l.id)).map((l) => {
           const on = layers.has(l.id);
           return (
@@ -317,6 +335,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
         aria-label="Map of Leonida"
       />
       <p className="text-xs text-muted">
+        {showAll && 'Showing everything: locked places are dimmed and stay unnamed until you unlock them. '}
         {MAP_CREDIT} Pinch or scroll to zoom, tap a pin to see what's there.
       </p>
 
@@ -330,7 +349,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
             <div className="mx-auto flex max-h-[38dvh] max-w-[44rem] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl">
               <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
                 <div className="min-w-0">
-                  <p className="font-display text-base font-bold leading-tight">{sel.name}</p>
+                  <p className="font-display text-base font-bold leading-tight">{selLocked ? 'Locked place' : sel.name}</p>
                   <p className="text-xs text-muted">
                     {REGIONS[sel.region].label}
                     {sel.approx && <span className="text-warn"> · Approximate spot</span>}
@@ -348,7 +367,10 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
                 </button>
               </div>
               <ul className="flex flex-col divide-y divide-line overflow-y-auto px-4">
-                {sel.entries.map((e) => (
+                {sel.entries.map((e) =>
+                  locked(e) ? (
+                    <LockedRow key={e.id} entry={e} s={s} />
+                  ) : (
                   <li key={e.id} className="flex items-start gap-3 py-3">
                     <CheckButton entry={e} done={!!s.done[e.id]} />
                     <a href={href.item(e.id)} className="flex min-w-0 flex-1 flex-col gap-1">
@@ -362,7 +384,8 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
                       <EntryTags entry={{ ...e, missable: false }} />
                     </a>
                   </li>
-                ))}
+                  ),
+                )}
                 {hiddenHere > 0 && (
                   <li className="py-3 text-xs text-muted">
                     {hiddenHere} more here {hiddenHere === 1 ? 'unlocks' : 'unlock'} as you progress.
@@ -413,5 +436,26 @@ function MapSummary({ s, onNext }: { s: View; onNext: (e: Entry) => void }) {
         </a>
       )}
     </div>
+  );
+}
+
+/** A locked entry in the pin panel: what kind it is and what unlocks it, never its name. */
+function LockedRow({ entry: e, s }: { entry: Entry; s: View }) {
+  const kind = layerOf(e.category)?.label ?? 'Place';
+  return (
+    <li className="flex items-start gap-3 py-3 text-muted">
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-dashed border-line" aria-hidden="true">
+        <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2">
+          <rect x="4.5" y="9" width="11" height="8" rx="1.5" />
+          <path d="M7 9V6.5a3 3 0 016 0V9" />
+        </svg>
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="font-medium">Locked · {kind}</span>
+        <span className="text-xs">
+          {unlockHint(e, s)}
+        </span>
+      </span>
+    </li>
   );
 }
