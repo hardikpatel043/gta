@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 const CATS = new Set(['story','side','activity','collectible','secret','weapon','garage','safehouse','fence','animal','shop','transit','heist','trophy']);
 const REGIONS = new Set(['mount-kalaga','port-gellhorn','ambrosia','vice-city','grassrivers','leonida-keys']);
 const dir = new URL('../src/data/', import.meta.url);
-const entries = readdirSync(dir).filter((f) => f.endsWith('.json') && !['places.json', 'videos.json'].includes(f))
+const entries = readdirSync(dir).filter((f) => f.endsWith('.json') && !['places.json', 'videos.json', 'walkthroughs.json'].includes(f))
   .flatMap((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')).map((e) => ({ ...e, _file: f })));
 
 const errors = [];
@@ -45,5 +45,10 @@ for (const v of videos) {
   if (!v.creator || !v.title || !v.lang) errors.push(`videos.json:${v.id} missing creator/title/lang`);
   if (!['stream', 'series', 'video', 'full'].includes(v.kind)) errors.push(`videos.json:${v.id} bad kind`);
 }
+const walk = JSON.parse(readFileSync(new URL('walkthroughs.json', dir), 'utf8'));
+for (const [id, steps] of Object.entries(walk)) {
+  if (!ids.has(id)) errors.push(`walkthroughs.json:${id} is not an entry`);
+  if (!Array.isArray(steps) || steps.length < 1 || steps.some((x) => typeof x !== 'string' || !x.trim())) errors.push(`walkthroughs.json:${id} needs a list of steps`);
+}
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log(`OK: ${entries.length} entries, ${places.length} places, ${videos.length} videos`);
+console.log(`OK: ${entries.length} entries, ${places.length} places, ${videos.length} videos, ${Object.keys(walk).length} walkthroughs`);

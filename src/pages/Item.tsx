@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BY_ID, PLACE_BY_ID, unlockedBy } from '../data';
+import { BY_ID, PLACE_BY_ID, WALKTHROUGHS, unlockedBy } from '../data';
 import { MAP_H, MAP_URL, MAP_W } from '../map/basemap';
 import { REGIONS, SECTIONS, chapterLabel } from '../data/meta';
 import type { Entry } from '../data/types';
@@ -99,6 +99,25 @@ export default function Item({ id }: { id: string }) {
       )}
 
       {e.tip && <p className="text-base leading-relaxed">{e.tip}</p>}
+
+      {WALKTHROUGHS[e.id] && (
+        <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4" aria-labelledby="how-to">
+          <h2 id="how-to" className="font-display text-base font-bold">
+            How to do it
+          </h2>
+          <ol className="flex flex-col gap-2.5">
+            {WALKTHROUGHS[e.id].map((step, i) => (
+              <li key={i} className="flex gap-3 text-sm leading-relaxed">
+                <span className="num grid h-6 w-6 shrink-0 place-items-center rounded-full bg-surface-2 text-xs font-bold text-accent">
+                  {i + 1}
+                </span>
+                <span className="min-w-0 pt-0.5">{step}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="text-xs text-muted">Steps follow the in-game objectives. Spoilers for this mission only.</p>
+        </section>
+      )}
 
       {(e.category === 'story' || e.category === 'side') && (
         <a

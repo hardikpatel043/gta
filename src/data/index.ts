@@ -1,5 +1,6 @@
 import type { Entry, Place, Video } from './types';
 import videos from './videos.json';
+import walkthroughs from './walkthroughs.json';
 import chapter1 from './chapter1.json';
 import chapter2 from './chapter2.json';
 import chapter3 from './chapter3.json';
@@ -36,3 +37,6 @@ export const PLACE_BY_ID: Record<string, Place> = Object.fromEntries(PLACES.map(
 /** Watch tab: top GTA 6 playthroughs by views, checked on this date. */
 export const VIDEOS: Video[] = videos as Video[];
 export const VIDEOS_AS_OF = '2026-12-01';
+
+/** Mission walkthroughs: short steps in our own words, built from the in-game objectives. */
+export const WALKTHROUGHS: Record<string, string[]> = walkthroughs;
