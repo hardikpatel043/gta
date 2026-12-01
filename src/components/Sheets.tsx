@@ -32,6 +32,10 @@ export function ConfirmSheet() {
     title = 'Untick what came after it?';
     body = `You've ticked ${plural(names.length, 'thing', 'things')} that depend on ${target?.name}.`;
     action = `Untick all ${names.length + 1}`;
+  } else if (pending.kind === 'chapter') {
+    title = `Mark Chapter ${pending.id} complete?`;
+    body = 'Choose what you have finished. Anything still open from earlier in the story is marked too, so your progress stays in order.';
+    action = `Story missions (${names.length})`;
   } else {
     title = `Jump to Chapter ${pending.id}?`;
     body = names.length
@@ -55,7 +59,7 @@ export function ConfirmSheet() {
             {title}
           </h2>
           <p className="text-sm text-muted">{body}</p>
-          {pending.kind !== 'jump' && shown.length > 0 && (
+          {pending.kind !== 'jump' && pending.kind !== 'chapter' && shown.length > 0 && (
             <ul className="flex flex-col gap-1 rounded-xl bg-surface-2 px-3 py-2 text-sm">
               {shown.map((n) => (
                 <li key={n}>{n}</li>
@@ -64,14 +68,25 @@ export function ConfirmSheet() {
             </ul>
           )}
           <div className="flex flex-wrap gap-2 pt-1">
-            <button
-              ref={primary}
-              type="button"
-              onClick={confirmPending}
-              className="rounded-full bg-accent px-4 py-2 text-sm font-bold text-accent-fg"
-            >
-              {action}
-            </button>
+            {(pending.kind !== 'chapter' || names.length > 0) && (
+              <button
+                ref={primary}
+                type="button"
+                onClick={() => confirmPending()}
+                className="rounded-full bg-accent px-4 py-2 text-sm font-bold text-accent-fg"
+              >
+                {action}
+              </button>
+            )}
+            {pending.kind === 'chapter' && (pending.all?.length ?? 0) > 0 && (
+              <button
+                type="button"
+                onClick={() => confirmPending('all')}
+                className="rounded-full border border-accent px-4 py-2 text-sm font-bold text-accent"
+              >
+                Everything in Chapter {pending.id} ({pending.all?.length})
+              </button>
+            )}
             <button type="button" onClick={cancelPending} className="rounded-full border border-line px-4 py-2 text-sm">
               Cancel
             </button>

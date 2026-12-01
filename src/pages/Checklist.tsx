@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { Entry } from '../data/types';
-import { ENTRIES } from '../data';
+import { ENTRIES, STORY } from '../data';
+import { requestChapterComplete } from '../lib/actions';
 import { CHAPTER_NOTES, REGIONS, SECTIONS, chapterLabel } from '../data/meta';
 import { useProgress, type State } from '../lib/progress';
 import { href } from '../lib/router';
@@ -118,9 +119,21 @@ export default function Checklist() {
                 {chapters.map((ch) => (
                   <div key={ch} className="flex flex-col gap-1">
                     {sec.id === 'story' || chapters.length > 1 ? (
-                      <h3 className="eyebrow px-1 pt-2">
-                        {ch === 'goal' ? 'Needed for 100%' : ch === 0 ? 'Any time' : chapterLabel(ch, ch <= s.chapter)}
-                      </h3>
+                      <div className="flex items-center justify-between gap-3 px-1 pt-2">
+                        <h3 className="eyebrow">
+                          {ch === 'goal' ? 'Needed for 100%' : ch === 0 ? 'Any time' : chapterLabel(ch, ch <= s.chapter)}
+                        </h3>
+                        {sec.id === 'story' && typeof ch === 'number' && ch > 0 &&
+                          STORY.some((x) => x.chapter === ch && !s.done[x.id]) && (
+                            <button
+                              type="button"
+                              onClick={() => requestChapterComplete(ch)}
+                              className="shrink-0 rounded-full border border-line px-3 py-1 text-xs font-bold text-accent"
+                            >
+                              Mark chapter complete
+                            </button>
+                          )}
+                      </div>
                     ) : null}
                     {sec.id === 'story' && ch !== 'goal' && CHAPTER_NOTES[ch] && !q && (
                       <p className="px-1 pb-1 text-sm text-muted">{CHAPTER_NOTES[ch]}</p>

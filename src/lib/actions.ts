@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { ENTRIES } from '../data';
+import { ENTRIES, STORY } from '../data';
 import { doneAfter, missingBefore, storyBefore } from './deps';
 import { getView, setDoneMany } from './progress';
 import { isVisible } from './visibility';
@@ -7,11 +7,13 @@ import { isVisible } from './visibility';
 // Ticking in the right order, plus the "Just unlocked" list after each tick.
 
 export interface Pending {
-  kind: 'tick' | 'untick' | 'jump';
+  kind: 'tick' | 'untick' | 'jump' | 'chapter';
   /** The entry the player tapped (or the chapter number for a jump). */
   id: string;
   /** Other entries that would change along with it. */
   others: string[];
+  /** Chapter only: everything in the chapter (plus earlier missing steps). */
+  all?: string[];
 }
 
 interface Ui {
@@ -72,9 +74,29 @@ export function requestJump(chapter: number) {
   set({ pending: { kind: 'jump', id: String(chapter), others } });
 }
 
-export function confirmPending() {
+/** Ids not yet done, plus anything still missing before them, in play order. */
+function withEarlier(ids: string[]): string[] {
+  const done = getView().done;
+  const out = new Set<string>();
+  for (const id of ids) {
+    if (done[id]) continue;
+    for (const p of missingBefore(id, done)) out.add(p);
+    out.add(id);
+  }
+  return [...out];
+}
+
+/** "Mark Chapter n complete": asks whether that means the story only or everything in it. */
+export function requestChapterComplete(chapter: number) {
+  const story = withEarlier(STORY.filter((e) => e.chapter === chapter).map((e) => e.id));
+  const all = withEarlier(ENTRIES.filter((e) => e.chapter === chapter).map((e) => e.id));
+  set({ pending: { kind: 'chapter', id: String(chapter), others: story, all } });
+}
+
+export function confirmPending(option?: 'all') {
   const p = ui.pending;
   if (!p) return;
+  if (p.kind === 'chapter') return apply(option === 'all' ? (p.all ?? []) : p.others, []);
   if (p.kind === 'tick') apply([...p.others, p.id], []);
   else if (p.kind === 'untick') apply([], [p.id, ...p.others]);
   else apply(p.others, []);

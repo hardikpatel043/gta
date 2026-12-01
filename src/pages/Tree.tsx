@@ -2,6 +2,7 @@ import type { Entry } from '../data/types';
 import { BY_ID, STORY, unlockedBy } from '../data';
 import { CHAPTERS, CHAPTER_NOTES, chapterLabel } from '../data/meta';
 import { useProgress, type View } from '../lib/progress';
+import { requestChapterComplete } from '../lib/actions';
 import { href } from '../lib/router';
 import { countDone, isLost, isVisible, nextStory, unlockHint } from '../lib/visibility';
 import { Bar, CheckButton, Tag } from '../components/ui';
@@ -58,6 +59,15 @@ export default function Tree() {
                 </span>
               </div>
               <Bar done={d} total={list.length} />
+              {d < list.length && (
+                <button
+                  type="button"
+                  onClick={() => requestChapterComplete(ch.no)}
+                  className="self-start rounded-full border border-line px-3 py-1 text-xs font-bold text-accent"
+                >
+                  Mark chapter complete
+                </button>
+              )}
               {CHAPTER_NOTES[ch.no] && <p className="pt-1 text-sm text-muted">{CHAPTER_NOTES[ch.no]}</p>}
             </div>
             <ol className="relative flex flex-col">
