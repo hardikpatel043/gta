@@ -1,11 +1,14 @@
-// Basemap: the official map of Leonida released by Rockstar Games, supplied
-// by the site owner. Map artwork © Rockstar Games. Pin coordinates in
+// Basemap: the official map of Leonida released by Rockstar Games
+// (free printable download from rockstargames.com/VI/media). Map artwork © Rockstar Games. Pin coordinates in
 // places.json are pixels on this image (origin top-left).
 // The earlier hand-drawn SVG map is kept in git history as a fallback.
 
 import type { Region } from '../data/types';
 
+/** Low-res whole map (placeholder and item-page mini maps). */
 export const MAP_URL = 'maps/leonida.jpg';
+/** Sharp tiles cut from Rockstar's printable map by scripts/make-tiles.py (zoom 0-2, 512px). */
+export const TILE_URL = 'maps/tiles/{z}/{y}-{x}.jpg';
 export const MAP_W = 1467;
 export const MAP_H = 2048;
 export const MAP_CREDIT = 'Map artwork © Rockstar Games (official Leonida map). Pin positions are approximate.';

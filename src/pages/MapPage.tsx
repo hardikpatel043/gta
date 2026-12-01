@@ -4,7 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import type { Category, Entry, Region } from '../data/types';
 import { ENTRIES, PLACE_BY_ID } from '../data';
 import { REGIONS } from '../data/meta';
-import { MAP_CREDIT, MAP_H, MAP_URL, MAP_W, REGION_BOXES } from '../map/basemap';
+import { MAP_CREDIT, MAP_H, MAP_URL, MAP_W, REGION_BOXES, TILE_URL } from '../map/basemap';
 import { useProgress } from '../lib/progress';
 import { href } from '../lib/router';
 import { isVisible } from '../lib/visibility';
@@ -21,7 +21,8 @@ const LAYERS: { id: Category; label: string; color: string }[] = [
 ];
 const layerOf = (c: Category) => LAYERS.find((l) => l.id === c);
 
-const toLatLng = (x: number, y: number) => L.latLng(MAP_H - y, x);
+// Map pixel (x, y), origin top-left -> Leaflet. Negative lat keeps tile indices positive.
+const toLatLng = (x: number, y: number) => L.latLng(-y, x);
 const boxBounds = ([x1, y1, x2, y2]: [number, number, number, number]) =>
   L.latLngBounds(toLatLng(x1, y2), toLatLng(x2, y1));
 
@@ -94,15 +95,24 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
     const m = L.map(el.current, {
       crs: L.CRS.Simple,
       minZoom: -2.5,
-      maxZoom: 1,
+      maxZoom: 2.5,
       zoomSnap: 0.25,
       zoomDelta: 0.5,
       attributionControl: false,
-      maxBounds: L.latLngBounds(L.latLng(-200, -200), L.latLng(MAP_H + 200, MAP_W + 200)),
+      maxBounds: L.latLngBounds(toLatLng(-200, MAP_H + 200), toLatLng(MAP_W + 200, -200)),
       maxBoundsViscosity: 0.8,
     });
-    L.imageOverlay(MAP_URL, L.latLngBounds(L.latLng(0, 0), L.latLng(MAP_H, MAP_W)), {
-      alt: 'Official map of Leonida',
+    const mapBounds = L.latLngBounds(toLatLng(0, MAP_H), toLatLng(MAP_W, 0));
+    // Low-res image underneath so the map never looks empty while sharp tiles load.
+    m.createPane('placeholder').style.zIndex = '150';
+    L.imageOverlay(MAP_URL, mapBounds, { pane: 'placeholder', alt: '' }).addTo(m);
+    L.tileLayer(TILE_URL, {
+      tileSize: 512,
+      minNativeZoom: 0,
+      maxNativeZoom: 2,
+      bounds: mapBounds,
+      noWrap: true,
+      keepBuffer: 1,
     }).addTo(m);
     m.fitBounds(boxBounds([60, 60, MAP_W - 60, MAP_H - 60]));
     pins.current = L.layerGroup().addTo(m);
@@ -166,7 +176,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
             m.panTo(above(m, at, m.getZoom()), { animate: true });
           } else {
             const b = L.latLngBounds(c.spots.map((sp) => toLatLng(sp.x, sp.y)));
-            m.flyToBounds(b, { padding: [60, 60], maxZoom: 1, duration: 0.5 });
+            m.flyToBounds(b, { padding: [60, 60], maxZoom: 2, duration: 0.5 });
           }
         })
         .addTo(group);
@@ -178,7 +188,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
     if (!routeSpot) return;
     setSelected(routeSpot);
     const p = PLACE_BY_ID[routeSpot];
-    if (p && map.current) map.current.setView(above(map.current, toLatLng(p.x, p.y), 0), 0);
+    if (p && map.current) map.current.setView(above(map.current, toLatLng(p.x, p.y), 1), 1);
   }, [routeSpot]);
 
   function focus(spotId: string) {
@@ -187,7 +197,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
     const p = PLACE_BY_ID[spotId];
     const m = map.current;
     if (p && m) {
-      const z = Math.max(m.getZoom(), 0);
+      const z = Math.max(m.getZoom(), 1);
       m.flyTo(above(m, toLatLng(p.x, p.y), z), z, { duration: 0.6 });
     }
   }

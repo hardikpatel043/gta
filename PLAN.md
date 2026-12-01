@@ -18,7 +18,7 @@ An unofficial, phone-first companion site for GTA 6 players. Find missions, coll
 | Content writing | Claude drafts from public sources, cross-checked, written in our own words; owner reviews |
 | Progress saving | Browser (localStorage) + export/import code. Optional Google login sync later |
 | Spoilers | "I'm on Chapter __" setting hides everything after it; per-item reveal |
-| Map | **Official Leonida map image released by Rockstar Games** (supplied by the owner, `public/maps/leonida.jpg`), credited on the map. Copyrighted artwork: if Rockstar/Take-Two object, switch back to the hand-drawn map in git history (commit d17a1c8) and re-place pins. GTADB tiles remain an option if they provide a download |
+| Map | **Official Leonida map by Rockstar Games**: sharp tiles (`public/maps/tiles`, zoom 0–2) cut by `scripts/make-tiles.py` from Rockstar's free printable download (rockstargames.com/VI/media, `Leonida_Map_Poster_Printable.zip`), plus a low-res `public/maps/leonida.jpg` placeholder. Credited on the map. Copyrighted artwork: if Rockstar/Take-Two object, switch back to the hand-drawn map in git history (commit d17a1c8) and re-place pins. GTADB tiles remain an option if they provide a download |
 | Language | English first |
 | Look | Dark neon "Vice City" theme + light mode |
 | Extra feature | Mission Tree |
