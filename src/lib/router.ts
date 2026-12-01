@@ -14,6 +14,8 @@ export type Route =
   | { page: 'prefs' }
   | { page: 'tree' }
   | { page: 'watch' }
+  | { page: 'guides' }
+  | { page: 'guide'; id: string }
   | { page: 'item'; id: string };
 
 function parse(hash: string): Route {
@@ -24,6 +26,8 @@ function parse(hash: string): Route {
   if (h === 'prefs') return { page: 'prefs' };
   if (h === 'tree') return { page: 'tree' };
   if (h === 'watch') return { page: 'watch' };
+  if (h === 'guides') return { page: 'guides' };
+  if (h.startsWith('guide-')) return { page: 'guide', id: h.slice(6) };
   if (h.startsWith('item-')) return { page: 'item', id: h.slice(5) };
   return { page: 'map' };
 }
@@ -79,6 +83,8 @@ export const href = {
   progress: '#progress',
   tree: '#tree',
   watch: '#watch',
+  guides: '#guides',
+  guide: (id: string) => `#guide-${id}`,
   item: (id: string) => `#item-${id}`,
 };
 

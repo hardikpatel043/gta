@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BY_ID, PLACE_BY_ID, WALKTHROUGHS, unlockedBy } from '../data';
+import { BY_ID, CHOICE_BY_MISSION, PLACE_BY_ID, WALKTHROUGHS, unlockedBy } from '../data';
 import { MAP_H, MAP_URL, MAP_W } from '../map/basemap';
 import { REGIONS, SECTIONS, chapterLabel } from '../data/meta';
 import type { Entry } from '../data/types';
@@ -117,6 +117,16 @@ export default function Item({ id }: { id: string }) {
           </ol>
           <p className="text-xs text-muted">Steps follow the in-game objectives. Spoilers for this mission only.</p>
         </section>
+      )}
+
+      {CHOICE_BY_MISSION[e.id] && (
+        <a href={href.guide('choices')} className="flex items-center justify-between gap-3 rounded-2xl border border-accent/50 bg-surface px-4 py-3">
+          <span className="min-w-0">
+            <span className="block font-medium">This mission has a choice</span>
+            <span className="block text-xs text-muted">{CHOICE_BY_MISSION[e.id]} See what each option leads to.</span>
+          </span>
+          <span className="shrink-0 text-sm font-bold text-accent">Guide →</span>
+        </a>
       )}
 
       {(e.category === 'story' || e.category === 'side') && (

@@ -123,7 +123,7 @@ Footer on every page: unofficial fan site note, map credit, "Report a mistake" l
 Tabs: Home · Story · Watch · Guides (added with the first guide) · Settings. Everything in our own words, checked against 2+ sources; videos only embedded/linked, never copied.
 
 1. ✅ **Watch**: top 10 GTA 6 playthroughs by views (one per creator, any language, language filter) plus a full-story single video; plays in the page on the live site, links out in the preview. Mission pages get a "Watch this mission" YouTube search link (the top videos have no chapter markers, so no exact timestamps yet). Data in `src/data/videos.json`, views dated.
-2. Walkthroughs for every mission (`src/data/walkthroughs.json`, shown as "How to do it" on mission pages; steps in our own words from the in-game objectives): ✅ all 99 story missions. Then Choices & endings.
+2. Walkthroughs for every mission (`src/data/walkthroughs.json`, shown as "How to do it" on mission pages; steps in our own words from the in-game objectives): ✅ all 99 story missions. ✅ Choices & endings (Guides tab: 4 choices with tap-to-reveal outcomes, endings explainer locked until Chapter 5).
 3. Cheats, Money guide, Platinum roadmap, Beginner tips, FAQ.
 4. Vehicles database, Characters, News & updates.
 

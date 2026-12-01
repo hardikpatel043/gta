@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 const CATS = new Set(['story','side','activity','collectible','secret','weapon','garage','safehouse','fence','animal','shop','transit','heist','trophy']);
 const REGIONS = new Set(['mount-kalaga','port-gellhorn','ambrosia','vice-city','grassrivers','leonida-keys']);
 const dir = new URL('../src/data/', import.meta.url);
-const entries = readdirSync(dir).filter((f) => f.endsWith('.json') && !['places.json', 'videos.json', 'walkthroughs.json'].includes(f))
+const entries = readdirSync(dir).filter((f) => f.endsWith('.json') && !['places.json', 'videos.json', 'walkthroughs.json', 'choices.json'].includes(f))
   .flatMap((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')).map((e) => ({ ...e, _file: f })));
 
 const errors = [];
@@ -50,5 +50,11 @@ for (const [id, steps] of Object.entries(walk)) {
   if (!ids.has(id)) errors.push(`walkthroughs.json:${id} is not an entry`);
   if (!Array.isArray(steps) || steps.length < 1 || steps.some((x) => typeof x !== 'string' || !x.trim())) errors.push(`walkthroughs.json:${id} needs a list of steps`);
 }
+const ch = JSON.parse(readFileSync(new URL('choices.json', dir), 'utf8'));
+for (const c of ch.choices) {
+  if (!ids.has(c.mission)) errors.push(`choices.json:${c.id} mission "${c.mission}" is not an entry`);
+  if (!Array.isArray(c.options) || c.options.length < 2) errors.push(`choices.json:${c.id} needs 2+ options`);
+}
+if (!ids.has(ch.endings.mission)) errors.push('choices.json: endings mission is not an entry');
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log(`OK: ${entries.length} entries, ${places.length} places, ${videos.length} videos, ${Object.keys(walk).length} walkthroughs`);
+console.log(`OK: ${entries.length} entries, ${places.length} places, ${videos.length} videos, ${Object.keys(walk).length} walkthroughs, ${ch.choices.length} choices`);

@@ -97,3 +97,18 @@ export interface Video {
   /** Position in the top 10, by views. */
   rank?: number;
 }
+
+/** A big decision in a mission and what each option leads to (Choices & endings guide). */
+export interface Choice {
+  id: string;
+  /** Entry id of the mission where the choice happens. */
+  mission: string;
+  title: string;
+  options: { label: string; result: string }[];
+  sources: string[];
+}
+
+export interface ChoicesData {
+  choices: Choice[];
+  endings: { mission: string; points: string[]; sources: string[] };
+}

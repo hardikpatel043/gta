@@ -1,0 +1,56 @@
+{
+  "choices": [
+    {
+      "id": "arnold",
+      "mission": "hey-arnold",
+      "title": "Spare or kill Arnold?",
+      "options": [
+        { "label": "Spare him", "result": "Earns a Restrained rating, which nudges your criminal profile towards the good side. Arnold can turn up again later in the story." },
+        { "label": "Kill him", "result": "Earns a Hardened Criminal rating, which pushes your profile the other way. Arnold is gone for good." }
+      ],
+      "sources": ["dex"]
+    },
+    {
+      "id": "shirley",
+      "mission": "shirley-rum",
+      "title": "Help Shirley with her errands?",
+      "options": [
+        { "label": "Help her", "result": "Fetch her prepaid rum from Three Sheets Liquor, which raises Jason's Professional Criminal rating. Later she asks you to steal her neighbour Peggy's mobility scooter." },
+        { "label": "Ignore her", "result": "The story carries on as normal, but you miss the small bonuses. Both errands are only available for a limited time." }
+      ],
+      "sources": ["dex", "pmt"]
+    },
+    {
+      "id": "cut-or-pure",
+      "mission": "dealers-choice",
+      "title": "Cut or pure product?",
+      "options": [
+        { "label": "Cut", "result": "The cheaper product, mixed with other stuff. The deal goes ahead, but the buyers react differently." },
+        { "label": "Pure", "result": "Higher quality and more likely to keep the buyers happy. The safer pick for a smooth deal." }
+      ],
+      "sources": ["dex"]
+    },
+    {
+      "id": "halifax",
+      "mission": "dubious-provenance",
+      "title": "Give the statue to Halifax?",
+      "options": [
+        { "label": "Give it to him", "result": "He leaves a Crowex luxury watch as collateral, then vanishes with the statue, so you have to track him down." },
+        { "label": "Keep it", "result": "You hold on to the statue for now. Later the game gives you an optional objective to take his deal anyway." }
+      ],
+      "sources": ["dex"]
+    }
+  ],
+  "endings": {
+    "mission": "the-end-of-the-road",
+    "points": [
+      "There are 8 endings, ranked from worst to best.",
+      "Endings 1 to 4 happen at Giorgio's tower. Endings 5 to 8 happen on the bridge in The End of the Road.",
+      "What decides it: how strong Jason and Lucia's relationship is, what you do when Méndez makes his offer at the end of Protective Custody, the last choice on the bridge, and your criminal profile.",
+      "For the best ending, keep the relationship strong and build Family Savings up to $2,000,000.",
+      "Missions can't be replayed, so make a manual save in a spare slot before Protective Custody.",
+      "You don't have to replay the game for the other endings: after the credits it takes you back to just before the finale."
+    ],
+    "sources": ["gtabase"]
+  }
+}

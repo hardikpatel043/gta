@@ -1,4 +1,5 @@
-import type { Entry, Place, Video } from './types';
+import type { ChoicesData, Entry, Place, Video } from './types';
+import choices from './choices.json';
 import videos from './videos.json';
 import walkthroughs from './walkthroughs.json';
 import chapter1 from './chapter1.json';
@@ -40,3 +41,8 @@ export const VIDEOS_AS_OF = '2026-12-01';
 
 /** Mission walkthroughs: short steps in our own words, built from the in-game objectives. */
 export const WALKTHROUGHS: Record<string, string[]> = walkthroughs;
+
+/** Choices & endings guide. */
+export const CHOICES: ChoicesData = choices as ChoicesData;
+/** Missions that contain a choice (for a pointer on their page). */
+export const CHOICE_BY_MISSION: Record<string, string> = Object.fromEntries(CHOICES.choices.map((c) => [c.mission, c.title]));
