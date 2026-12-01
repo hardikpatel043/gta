@@ -164,6 +164,204 @@
     ]
   },
   {
+    "id": "vehicles",
+    "title": "Vehicles",
+    "blurb": "Stealing, trackers, keeping or selling cars, garages, and scanning for 100%.",
+    "sections": [
+      {
+        "heading": "How to steal a car",
+        "kind": "steps",
+        "items": [
+          {
+            "title": "Scan it first",
+            "text": "Hold up on the D-pad to open WAiNK, then hold R1 / RB on the car. The scan shows how to get in, any alarm or tracker, and what the car is worth."
+          },
+          {
+            "title": "Try the door",
+            "text": "Not every parked car is locked."
+          },
+          {
+            "title": "Break in and hotwire",
+            "text": "If it's locked, smash the window and hotwire it by moving both sticks into place. Smashing the window on an alarmed car sets the alarm off. A slim jim gets you in quietly."
+          },
+          {
+            "title": "Skip keyless cars for now",
+            "text": "They can't be hotwired. Leave them until the story gives you a key cloner."
+          },
+          {
+            "title": "Check the tracker",
+            "text": "It decides who will buy the car and how hot the getaway is. See below."
+          }
+        ]
+      },
+      {
+        "heading": "Trackers",
+        "kind": "cards",
+        "items": [
+          {
+            "title": "No tracker",
+            "tag": "Easiest",
+            "text": "Safe to drive off with, and the easiest to sell or register."
+          },
+          {
+            "title": "Standard tracker",
+            "tag": "Can't mod",
+            "text": "You can't modify the car until it's registered. Pay 'n' Spray shops buy these once Chapter 3 is under way."
+          },
+          {
+            "title": "Advanced tracker",
+            "tag": "Drive fast",
+            "text": "Common on high-end cars. It tells the police where you are whenever you slow down, so keep your speed up. A buyer for these turns up later in the story."
+          }
+        ]
+      },
+      {
+        "heading": "Keep it or sell it",
+        "kind": "list",
+        "items": [
+          {
+            "text": "To keep a stolen car, register it. Moses does it for a fee, and Pay 'n' Sprays can later too.",
+            "unlock": "moses",
+            "link": "fence-moses"
+          },
+          {
+            "text": "Not ready to register yet? Park it in a garage for now, and hold off on mods until it's yours."
+          },
+          {
+            "text": "Police looking for your car? A Pay 'n' Spray respray changes its colour and can fix the damage on the same visit."
+          },
+          {
+            "text": "Moses only buys cars with no tracker. Bring them in good condition: damage lowers the price.",
+            "unlock": "moses",
+            "link": "goal-vehicles"
+          },
+          {
+            "text": "Randy's Wish List pays the most: $35,000 or more for each sports car he asks for, delivered without a scratch.",
+            "unlock": "clonin-keys",
+            "link": "randys-wish-list"
+          }
+        ]
+      },
+      {
+        "heading": "Garages to buy",
+        "kind": "cards",
+        "items": [
+          {
+            "title": "Mitchell Auto Center",
+            "tag": "$4,000",
+            "text": "Kelly County, east of Port Gellhorn",
+            "unlock": "daily-driver",
+            "link": "garage-mitchell"
+          },
+          {
+            "title": "Persistence Road Garage",
+            "tag": "About $7,600–$9,500",
+            "text": "Belville, Leonard County",
+            "unlock": "daily-driver",
+            "link": "garage-persistence"
+          },
+          {
+            "title": "7th Avenue Garage",
+            "tag": "$12,000",
+            "text": "Vice-Dale, near the airport",
+            "unlock": "daily-driver",
+            "link": "garage-7th-avenue"
+          },
+          {
+            "title": "Store 'N' Bolt",
+            "tag": "$16,800",
+            "text": "Northern Ambrosia",
+            "unlock": "daily-driver",
+            "link": "garage-store-n-bolt"
+          },
+          {
+            "title": "Wyatt Motors",
+            "tag": "$21,600",
+            "text": "Downtown Ambrosia",
+            "unlock": "daily-driver",
+            "link": "garage-wyatt"
+          },
+          {
+            "title": "Vela Rota Drive Garage",
+            "tag": "About $24,000–$30,000",
+            "text": "Capri",
+            "unlock": "daily-driver",
+            "link": "garage-vela-rota"
+          },
+          {
+            "title": "Bonita Court Garage",
+            "tag": "$34,000",
+            "text": "Washington Island",
+            "unlock": "daily-driver",
+            "link": "garage-bonita"
+          },
+          {
+            "title": "Atlantic Court Garage",
+            "tag": "$40,000",
+            "text": "Ocean Beach, Vice City",
+            "unlock": "daily-driver",
+            "link": "garage-atlantic"
+          }
+        ]
+      },
+      {
+        "heading": "About garages",
+        "kind": "list",
+        "items": [
+          {
+            "text": "Buy garages in the Vice City Real Estate app, which opens after Daily Driver. Every parking space lets you keep one more car.",
+            "unlock": "daily-driver"
+          },
+          {
+            "text": "Owning all 8 earns the Little Boxes trophy. They're not needed for 100%.",
+            "unlock": "daily-driver",
+            "link": "trophy-little-boxes"
+          },
+          {
+            "text": "The story also gives you a few garages for free. They don't count towards the trophy."
+          }
+        ]
+      },
+      {
+        "heading": "Scanning for 100%",
+        "kind": "list",
+        "items": [
+          {
+            "text": "Scan 200 of the 277 base models with WAiNK. Boats and aircraft count too.",
+            "link": "goal-vehicles-scanned"
+          },
+          {
+            "text": "Each region has its own traffic: supercars outside the Ocean Beach hotels, vans and trucks around Port Gellhorn."
+          },
+          {
+            "text": "One-off standout vehicles don't count towards the 200."
+          },
+          {
+            "text": "Your 100th scan also earns the Whip it Good trophy.",
+            "link": "trophy-whip-it-good"
+          }
+        ]
+      },
+      {
+        "heading": "Every vehicle",
+        "kind": "cards",
+        "items": [
+          {
+            "title": "GTABase vehicle database",
+            "tag": "Full list",
+            "text": "Every vehicle with its class, stats and real-life model.",
+            "link": "https://www.gtabase.com/gta-6/vehicles/"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "gtabase",
+      "gtaboss",
+      "pmt"
+    ]
+  },
+  {
     "id": "roadmap",
     "title": "Platinum roadmap",
     "blurb": "All 55 trophies in a sensible order, in one playthrough.",

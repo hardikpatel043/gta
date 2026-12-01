@@ -173,7 +173,10 @@ function GenericGuide({ g }: { g: GuideData }) {
                 {items.map((it, i) => (
                   <li key={i} className="flex gap-3 text-sm leading-relaxed">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                    <span className="min-w-0">{it.text}</span>
+                    <span className="flex min-w-0 flex-col gap-1">
+                      <span>{it.text}</span>
+                      <ItemLink link={it.link} />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -239,7 +242,7 @@ function GenericGuide({ g }: { g: GuideData }) {
             )}
             {hidden > 0 && (
               <p className="text-xs text-muted">
-                {hidden} more {hidden === 1 ? 'tip unlocks' : 'tips unlock'} as you progress.
+                {hidden} more {hidden === 1 ? 'unlocks' : 'unlock'} as you progress.
               </p>
             )}
           </section>
@@ -250,7 +253,7 @@ function GenericGuide({ g }: { g: GuideData }) {
   );
 }
 
-const SOURCE_NAME: Record<string, string> = { powerpyx: 'PowerPyx', gtabase: 'GTABase', vandal: 'Vandal', pmt: 'our checklist research' };
+const SOURCE_NAME: Record<string, string> = { powerpyx: 'PowerPyx', gtabase: 'GTABase', vandal: 'Vandal', gtaboss: 'GTA Boss', pmt: 'our checklist research' };
 
 function credit(sources: string[]) {
   const names = sources.map((x) => SOURCE_NAME[x] ?? x);
@@ -269,9 +272,9 @@ const ARROW: Record<string, { sym: string; word: string }> = {
 function Code({ code }: { code: string }) {
   const keys = code.split('');
   return (
-    <span role="img" aria-label={`Code: ${keys.map((k) => ARROW[k].word).join(', ')}`} className="flex flex-wrap gap-1.5">
+    <span role="img" aria-label={`Code: ${keys.map((k) => ARROW[k].word).join(', ')}`} className="flex flex-wrap gap-1 sm:gap-1.5">
       {keys.map((k, i) => (
-        <span key={i} aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-bg text-lg font-bold text-accent">
+        <span key={i} aria-hidden="true" className="grid h-8 w-[26px] place-items-center rounded-md border border-line bg-bg text-base font-bold text-accent sm:h-9 sm:w-9 sm:rounded-lg sm:text-lg">
           {ARROW[k].sym}
         </span>
       ))}
