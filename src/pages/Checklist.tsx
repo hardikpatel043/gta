@@ -20,6 +20,7 @@ const CHAPTER_NOTES: Record<number, string> = {
   2: 'Many Chapter 2 missions open at the same time, so your order may differ. Checking Out is the point of no return.',
   3: 'Several storylines run side by side in Vice City, so your order may differ. Race Against Yago is time-limited: do it as soon as it appears.',
   4: 'Raul, Kordell, Dre\'Quan and Andrea storylines run side by side. Sunset is the point of no return. Pilot Pete\'s jobs open after Pool Day.',
+  5: 'Make a manual save before the last missions: your choices there decide the ending. After the credits the in-game 100% checklist appears.',
 };
 
 function matches(e: Entry, q: string, f: Filter, s: State) {

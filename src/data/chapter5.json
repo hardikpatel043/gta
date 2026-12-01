@@ -1,0 +1,13 @@
+[
+  { "id": "bird-in-the-hand", "name": "Bird in the Hand", "category": "story", "chapter": 5, "missionNo": 93, "region": "vice-city", "character": "both", "tip": "Chapter 5 opens with the pair stealing a new ride.", "requires": ["starting-from-zero"], "sources": ["pmt", "gtabase", "dex"] },
+  { "id": "taking-liberties", "name": "Taking Liberties", "category": "story", "chapter": 5, "missionNo": 94, "region": "vice-city", "tip": "Giorgio Gallo enters the picture and a new plan takes shape.", "requires": ["bird-in-the-hand"], "sources": ["pmt", "gtabase", "dex"] },
+  { "id": "vc-baby", "name": "VC Baby", "category": "story", "chapter": 5, "missionNo": 95, "region": "vice-city", "tip": "Mattia gets in touch and asks for help.", "requires": ["bird-in-the-hand"], "sources": ["pmt", "gtabase", "dex"] },
+  { "id": "doggie-bag", "name": "Doggie Bag", "category": "story", "chapter": 5, "missionNo": 96, "region": "vice-city", "tip": "Vinny is looking for Rocco's service dog, and the search turns into a hunt for contraband.", "requires": ["bird-in-the-hand"], "sources": ["pmt", "gtabase", "dex"] },
+  { "id": "operation-savage-glory", "name": "Operation Savage Glory", "category": "story", "chapter": 5, "missionNo": 97, "region": "vice-city", "tip": "Giorgio's crew need a valuable shipment recovered.", "trophy": "trophy-snow-storm", "requires": ["taking-liberties"], "sources": ["pmt", "gtabase", "dex"] },
+  { "id": "protective-custody", "name": "Protective Custody", "category": "story", "chapter": 5, "missionNo": 98, "region": "vice-city", "character": "both", "tip": "A meeting with Abe, and Jason and Lucia work as a team. Make a manual save before this: choices around here decide your ending.", "requires": ["operation-savage-glory", "doggie-bag", "vc-baby"], "sources": ["pmt", "gtabase", "dex"] },
+  { "id": "the-end-of-the-road", "name": "The End of the Road", "category": "story", "chapter": 5, "missionNo": 99, "region": "vice-city", "tip": "The final story mission: get the drive back. After the credits, the in-game 100% checklist appears under Progress.", "trophy": "trophy-get-off", "requires": ["protective-custody"], "sources": ["pmt", "gtabase", "dex"] },
+
+  { "id": "trophy-snow-storm", "name": "Snow Storm", "category": "trophy", "chapter": 5, "tier": "bronze", "tip": "Unlocks during Operation Savage Glory.", "sources": ["pmt"] },
+  { "id": "trophy-get-off", "name": "You Gotta Know When To Get Off", "category": "trophy", "chapter": 5, "tier": "gold", "tip": "Finish the final story mission.", "sources": ["pmt"] },
+  { "id": "trophy-actions-speak", "name": "Actions Speak Louder Than Words", "category": "trophy", "chapter": 5, "tier": "bronze", "tip": "Earned through choices with consequences in the story.", "sources": ["pmt"] }
+]

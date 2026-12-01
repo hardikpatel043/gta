@@ -13,6 +13,7 @@ export default function Home() {
   const next = nextStory(s);
   const hasLater = STORY.some((e) => e.chapter > s.chapter);
   const chapterDone = !next && hasLater;
+  const storyDone = !next && !hasLater && STORY.every((e) => s.done[e.id]);
   const missables = openMissables(s);
 
   return (
@@ -33,6 +34,15 @@ export default function Home() {
           You're on {chapterLabel(s.chapter, true)}. Change
         </a>
       </section>
+
+      {storyDone && (
+        <section className="flex flex-col gap-2 rounded-2xl border border-done/60 bg-surface p-4">
+          <p className="font-display text-base font-bold">Story complete</p>
+          <p className="text-sm text-muted">
+            The in-game 100% checklist is now open under Progress. Everything left here counts towards it.
+          </p>
+        </section>
+      )}
 
       {chapterDone && (
         <section className="flex flex-col gap-3 rounded-2xl border border-done/60 bg-surface p-4">
