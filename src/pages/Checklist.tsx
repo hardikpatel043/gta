@@ -5,8 +5,8 @@ import { requestChapterComplete } from '../lib/actions';
 import { CHAPTER_NOTES, REGIONS, SECTIONS, chapterLabel } from '../data/meta';
 import { useProgress, type State } from '../lib/progress';
 import { href } from '../lib/router';
-import { countDone, isLost, isVisible } from '../lib/visibility';
-import { Bar, CheckButton, EntryTags, LockedRow, ProgressSwitch } from '../components/ui';
+import { countDone, isLost, isVisible, unlockHint } from '../lib/visibility';
+import { Bar, CheckButton, EntryTags, ProgressSwitch } from '../components/ui';
 
 type Filter = 'all' | 'todo' | 'done' | 'missable';
 const FILTERS: { id: Filter; label: string }[] = [
@@ -92,12 +92,9 @@ export default function Checklist({ query, onClearQuery }: { query: string; onCl
         const available = sec.all.filter((e) => isVisible(e, s));
         const later = sec.all.length - available.length;
         // Named rows: what's available (or everything if the player chose to see spoilers here).
-        const named = revealed[sec.id] ? sec.all : available;
-        // "My progress only" off: also list locked entries, unnamed. Not in searches or filters.
-        const placeholders = showAll && !revealed[sec.id] && !q && filter === 'all' ? sec.all.filter((e) => !isVisible(e, s)) : [];
-        const shownNamed = named.filter((e) => matches(e, q, filter, s));
-        const shown = [...shownNamed, ...placeholders];
-        const unnamed = new Set(placeholders.map((e) => e.id));
+        // Switch off (or "Show anyway" in this section): list everything, locked items included.
+        const named = showAll || revealed[sec.id] ? sec.all : available;
+        const shown = named.filter((e) => matches(e, q, filter, s));
         shownTotal += shown.length;
         if (!shown.length && (q || filter !== 'all')) return null;
         const total = showAll ? sec.all.length : available.length;
@@ -139,9 +136,9 @@ export default function Checklist({ query, onClearQuery }: { query: string; onCl
                     {sec.id === 'story' || chapters.length > 1 ? (
                       <div className="flex items-center justify-between gap-3 px-1 pt-2">
                         <h3 className="eyebrow">
-                          {ch === 'goal' ? 'Needed for 100%' : ch === 0 ? 'Any time' : chapterLabel(ch, ch <= s.chapter)}
+                          {ch === 'goal' ? 'Needed for 100%' : ch === 0 ? 'Any time' : chapterLabel(ch, ch <= s.chapter || showAll)}
                         </h3>
-                        {sec.id === 'story' && typeof ch === 'number' && ch > 0 && ch <= s.chapter &&
+                        {sec.id === 'story' && typeof ch === 'number' && ch > 0 && (ch <= s.chapter || showAll) &&
                           STORY.some((x) => x.chapter === ch && !s.done[x.id]) && (
                             <button
                               type="button"
@@ -153,30 +150,25 @@ export default function Checklist({ query, onClearQuery }: { query: string; onCl
                           )}
                       </div>
                     ) : null}
-                    {sec.id === 'story' && ch !== 'goal' && ch <= s.chapter && CHAPTER_NOTES[ch] && !q && (
+                    {sec.id === 'story' && ch !== 'goal' && (ch <= s.chapter || showAll) && CHAPTER_NOTES[ch] && !q && (
                       <p className="px-1 pb-1 text-sm text-muted">{CHAPTER_NOTES[ch]}</p>
                     )}
                     <ul className="flex flex-col divide-y divide-line">
                       {shown
                         .filter((e) => (ch === 'goal' ? !!e.goal : !e.goal && e.chapter === ch))
                         .map((e) => (
-                          unnamed.has(e.id) ? (
-                            <LockedRow key={e.id} entry={e} s={s} />
-                          ) : (
-                            <Row key={e.id} entry={e} done={!!s.done[e.id]} locked={!isVisible(e, s)} lost={isLost(e, s)} />
-                          )
+                          <Row
+                            key={e.id}
+                            entry={e}
+                            done={!!s.done[e.id]}
+                            locked={!isVisible(e, s)}
+                            hint={isVisible(e, s) ? undefined : unlockHint(e, s)}
+                            lost={isLost(e, s)}
+                          />
                         ))}
                     </ul>
                   </div>
                 ))}
-                {placeholders.length > 0 && (
-                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs text-muted">
-                    Locked items stay unnamed until you unlock them.
-                    <button type="button" onClick={() => setRevealed((r) => ({ ...r, [sec.id]: true }))} className="font-bold text-accent">
-                      Show names (spoilers)
-                    </button>
-                  </p>
-                )}
                 {hiddenCount > 0 && (
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-dashed border-line px-4 py-3 text-sm text-muted">
                     {hiddenCount} more {hiddenCount === 1 ? 'unlocks' : 'unlock'} as you progress. Hidden so nothing is spoiled.
@@ -204,7 +196,19 @@ export default function Checklist({ query, onClearQuery }: { query: string; onCl
   );
 }
 
-function Row({ entry: e, done, locked, lost }: { entry: Entry; done: boolean; locked: boolean; lost: boolean }) {
+function Row({
+  entry: e,
+  done,
+  locked,
+  hint,
+  lost,
+}: {
+  entry: Entry;
+  done: boolean;
+  locked: boolean;
+  hint?: string;
+  lost: boolean;
+}) {
   const meta = [
     e.missionNo ? `Mission ${e.missionNo}` : null,
     e.place ?? (e.region ? REGIONS[e.region].label : null),
@@ -218,6 +222,7 @@ function Row({ entry: e, done, locked, lost }: { entry: Entry; done: boolean; lo
         <span className={`font-medium leading-snug ${done ? 'text-muted line-through decoration-done/70' : ''}`}>{e.name}</span>
         {meta.length > 0 && <span className="num text-xs text-muted">{meta.join(' · ')}</span>}
         {e.tip && !done && <span className="text-sm leading-snug">{e.tip}</span>}
+        {hint && <span className="text-xs text-muted">{hint}</span>}
         <EntryTags entry={e} locked={locked} lost={lost} />
       </a>
       {e.spot && (

@@ -2,9 +2,7 @@ import type { ReactNode } from 'react';
 import type { Entry } from '../data/types';
 import { BY_ID } from '../data';
 import { requestToggle } from '../lib/actions';
-import { CATEGORY_LABEL } from '../data/meta';
-import { setShowAllPins, useProgress, type View } from '../lib/progress';
-import { unlockHint } from '../lib/visibility';
+import { setShowAllPins, useProgress } from '../lib/progress';
 
 export function CheckButton({ entry, done, size = 'md' }: { entry: Entry; done: boolean; size?: 'md' | 'lg' }) {
   const box = size === 'lg' ? 'h-11 w-11' : 'h-8 w-8';
@@ -98,23 +96,5 @@ export function ProgressSwitch() {
       </span>
       My progress only
     </button>
-  );
-}
-
-/** A locked entry: what kind it is and what unlocks it, never its name. Can't be ticked. */
-export function LockedRow({ entry: e, s }: { entry: Entry; s: View }) {
-  return (
-    <li className="flex items-start gap-3 py-3 text-muted">
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-dashed border-line" aria-hidden="true">
-        <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2">
-          <rect x="4.5" y="9" width="11" height="8" rx="1.5" />
-          <path d="M7 9V6.5a3 3 0 016 0V9" />
-        </svg>
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="font-medium">Locked · {CATEGORY_LABEL[e.category]}</span>
-        <span className="text-xs">{unlockHint(e, s)}</span>
-      </span>
-    </li>
   );
 }

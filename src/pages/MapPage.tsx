@@ -8,8 +8,8 @@ import { MAP_CREDIT, MAP_H, MAP_URL, MAP_W, REGION_BOXES, TILE_URL } from '../ma
 import { useProgress, type View } from '../lib/progress';
 import { requestChapterComplete } from '../lib/actions';
 import { href } from '../lib/router';
-import { countDone, isVisible, nextStory, readyToPlay } from '../lib/visibility';
-import { CheckButton, EntryTags, LockedRow, ProgressSwitch, lostAfterText } from '../components/ui';
+import { countDone, isVisible, nextStory, readyToPlay, unlockHint } from '../lib/visibility';
+import { CheckButton, EntryTags, ProgressSwitch, lostAfterText } from '../components/ui';
 
 /** Map layers, in legend order. Pin colour follows the first unfinished layer at a spot. */
 const LAYERS: { id: Category; label: string; color: string }[] = [
@@ -102,7 +102,7 @@ export default function MapPage({
   const results = useMemo(() => {
     if (!q) return [];
     return allSpots
-      .flatMap((sp) => sp.entries.filter((e) => !locked(e)).map((e) => ({ e, sp })))
+      .flatMap((sp) => sp.entries.map((e) => ({ e, sp })))
       .filter(({ e, sp }) => `${e.name} ${(e.aka ?? []).join(' ')} ${sp.name}`.toLowerCase().includes(q))
       .slice(0, 8);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -180,7 +180,7 @@ export default function MapPage({
       const at = single
         ? toLatLng(single.x, single.y)
         : m.unproject(c.spots.reduce((acc, sp) => acc.add(m.project(toLatLng(sp.x, sp.y), zoom)), L.point(0, 0)).divideBy(c.spots.length), zoom);
-      const name = single ? (lockedOnly ? 'Locked place' : single.name) : `${c.spots.length} places`;
+      const name = single ? single.name : `${c.spots.length} places`;
       L.marker(at, {
         icon: L.divIcon({
           className: '',
@@ -189,7 +189,7 @@ export default function MapPage({
           iconAnchor: [size / 2, size / 2],
         }),
         title: name,
-        alt: lockedOnly ? `${name}` : `${name}: ${open.length} to do`,
+        alt: lockedOnly ? `${name} (locked)` : `${name}: ${open.length} to do`,
         keyboard: true,
         zIndexOffset: isSel ? 1000 : 0,
       })
@@ -336,7 +336,7 @@ export default function MapPage({
       />
       <div className="flex items-start justify-between gap-3">
       <p className="text-xs text-muted">
-        {showAll && 'Showing everything: locked places are dimmed and stay unnamed until you unlock them. '}
+        {showAll && 'Showing everything, including what you haven\'t unlocked yet (dimmed pins). '}
         {MAP_CREDIT} Pinch to zoom (on a computer, click the map first), tap a pin to see what's there.
       </p>
         <a href={href.checklist} className="shrink-0 rounded-full border border-line px-3 py-1 text-xs font-bold text-accent">
@@ -354,9 +354,10 @@ export default function MapPage({
             <div className="mx-auto flex max-h-[38dvh] max-w-[44rem] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl">
               <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
                 <div className="min-w-0">
-                  <p className="font-display text-base font-bold leading-tight">{selLocked ? 'Locked place' : sel.name}</p>
+                  <p className="font-display text-base font-bold leading-tight">{sel.name}</p>
                   <p className="text-xs text-muted">
                     {REGIONS[sel.region].label}
+                    {selLocked && ' · Locked'}
                     {sel.approx && <span className="text-warn"> · Approximate spot</span>}
                   </p>
                 </div>
@@ -372,10 +373,7 @@ export default function MapPage({
                 </button>
               </div>
               <ul className="flex flex-col divide-y divide-line overflow-y-auto px-4">
-                {sel.entries.map((e) =>
-                  locked(e) ? (
-                    <LockedRow key={e.id} entry={e} s={s} />
-                  ) : (
+                {sel.entries.map((e) => (
                   <li key={e.id} className="flex items-start gap-3 py-3">
                     <CheckButton entry={e} done={!!s.done[e.id]} />
                     <a href={href.item(e.id)} className="flex min-w-0 flex-1 flex-col gap-1">
@@ -386,11 +384,11 @@ export default function MapPage({
                         {e.missionNo ? ` · Mission ${e.missionNo}` : ''}
                       </span>
                       {e.missable && !s.done[e.id] && <span className="text-xs text-warn">{lostAfterText(e, s.chapter) ?? 'Missable'}</span>}
-                      <EntryTags entry={{ ...e, missable: false }} />
+                      {locked(e) && <span className="text-xs text-muted">{unlockHint(e, s)}</span>}
+                      <EntryTags entry={{ ...e, missable: false }} locked={locked(e)} />
                     </a>
                   </li>
-                  ),
-                )}
+                ))}
                 {hiddenHere > 0 && (
                   <li className="py-3 text-xs text-muted">
                     {hiddenHere} more here {hiddenHere === 1 ? 'unlocks' : 'unlock'} as you progress.

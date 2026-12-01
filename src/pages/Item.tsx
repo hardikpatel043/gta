@@ -30,7 +30,7 @@ export default function Item({ id }: { id: string }) {
   const section = SECTIONS.find((x) => x.categories.includes(e.category));
   const done = !!s.done[e.id];
 
-  if (!isVisible(e, s) && !peek) {
+  if (!isVisible(e, s) && !peek && !s.showAllPins) {
     return (
       <div className="flex flex-col gap-4">
         <a href={href.checklist} onClick={goBack} className="text-sm text-muted">
@@ -77,7 +77,8 @@ export default function Item({ id }: { id: string }) {
         <p className="eyebrow">{section?.label}</p>
         <h1 className="font-display text-3xl font-bold leading-tight">{e.name}</h1>
         {e.aka?.length ? <p className="text-sm text-muted">Also called {e.aka.join(', ')}</p> : null}
-        <EntryTags entry={e} />
+        <EntryTags entry={e} locked={!isVisible(e, s)} />
+        {!isVisible(e, s) && <p className="text-sm text-muted">{unlockHint(e, s)}.</p>}
       </header>
 
       <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4">
