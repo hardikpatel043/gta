@@ -13,13 +13,25 @@ export const GUIDES: { id: string; title: string; blurb: string }[] = [
   ...GUIDE_DATA.filter((g) => g.id !== 'roadmap').map(({ id, title, blurb }) => ({ id, title, blurb })),
 ].map((g) => (g.title ? g : { ...g, ...GUIDE_DATA.find((x) => x.id === g.id)! }));
 
+const LATEST = GUIDE_DATA.find((g) => g.id === 'news')?.sections.find((x) => x.kind === 'timeline')?.items[0];
+
 export default function Guides() {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
         <h1 className="font-display text-2xl font-bold">Guides</h1>
-        <p className="text-sm text-muted">Short, spoiler-aware guides in plain words. More are on the way.</p>
+        <p className="text-sm text-muted">Short, spoiler-aware guides in plain words.</p>
       </header>
+      {LATEST && (
+        <a href={href.guide('news')} className="flex items-center gap-3 rounded-2xl border border-accent/40 bg-surface p-4">
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="text-xs font-bold uppercase tracking-wide text-muted">Latest · {formatDate(LATEST.date!)}</span>
+            <span className="truncate font-medium">{LATEST.title}</span>
+          </span>
+          <span className="shrink-0 text-sm font-bold text-accent">News →</span>
+        </a>
+      )}
       <ul className="grid gap-3 sm:grid-cols-2">
         {GUIDES.map((g) => (
           <li key={g.id}>
@@ -246,6 +258,24 @@ function GenericGuide({ g }: { g: GuideData }) {
                 ))}
               </ul>
             )}
+            {sec.kind === 'timeline' && (
+              <ol className="flex flex-col">
+                {items.map((it, i) => (
+                  <li key={it.date ?? i} className="relative flex gap-3 pb-6">
+                    {i < items.length - 1 && <span className="absolute left-[5px] top-4 bottom-0 w-0.5 bg-line" aria-hidden="true" />}
+                    <span className={`mt-1.5 h-3 w-3 shrink-0 rounded-full ${i === 0 ? 'bg-accent' : 'border-2 border-accent bg-bg'}`} aria-hidden="true" />
+                    <span className="flex min-w-0 flex-1 flex-col gap-1">
+                      <time dateTime={it.date} className="num text-xs font-bold uppercase tracking-wide text-muted">
+                        {formatDate(it.date!)}
+                      </time>
+                      <span className="font-display text-base font-bold leading-tight">{it.title}</span>
+                      <span className="text-sm leading-relaxed">{it.text}</span>
+                      <ItemLink link={it.link} />
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            )}
             {sec.kind === 'codes' && (
               <ul className="flex flex-col gap-3">
                 {items.map((it) => (
@@ -274,7 +304,15 @@ function GenericGuide({ g }: { g: GuideData }) {
   );
 }
 
-const SOURCE_NAME: Record<string, string> = { powerpyx: 'PowerPyx', gtabase: 'GTABase', vandal: 'Vandal', gtaboss: 'GTA Boss', pmt: 'our checklist research' };
+const SOURCE_NAME: Record<string, string> = { powerpyx: 'PowerPyx', gtabase: 'GTABase', vandal: 'Vandal', gtaboss: 'GTA Boss', rockstar: 'Rockstar', take2: 'Take-Two', press: 'the news reports linked above', pmt: 'our checklist research' };
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** 2026-11-30 → 30 Nov 2026, without time-zone surprises. */
+function formatDate(iso: string) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
 
 function initials(name: string) {
   const words = name.split(' ').filter(Boolean);

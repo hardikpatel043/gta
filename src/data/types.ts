@@ -128,12 +128,14 @@ export interface GuideItem {
   code?: string;
   /** What it takes to unlock a cheat. */
   need?: string;
+  /** News date, YYYY-MM-DD. */
+  date?: string;
 }
 
 export interface GuideData {
   id: string;
   title: string;
   blurb: string;
-  sections: { heading: string; kind: 'list' | 'steps' | 'cards' | 'qa' | 'codes' | 'people'; items: GuideItem[] }[];
+  sections: { heading: string; kind: 'list' | 'steps' | 'cards' | 'qa' | 'codes' | 'people' | 'timeline'; items: GuideItem[] }[];
   sources: string[];
 }
