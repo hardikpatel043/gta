@@ -45,3 +45,21 @@ export const CHAPTER_NOTES: Record<number, string> = {
   4: 'Raul, Kordell, Dre\'Quan and Andrea storylines run side by side. Sunset is the point of no return. Pilot Pete\'s jobs open after Pool Day.',
   5: 'Make a manual save before the last missions: your choices there decide the ending. After the credits the in-game 100% checklist appears.',
 };
+
+/** What to call a single entry of each kind, e.g. on locked rows. */
+export const CATEGORY_LABEL: Record<Category, string> = {
+  story: 'Story mission',
+  side: 'Side mission',
+  activity: 'Activity',
+  collectible: 'Collectible',
+  secret: 'Secret',
+  weapon: 'Weapon',
+  garage: 'Garage',
+  safehouse: 'Safehouse',
+  fence: 'Fence',
+  animal: 'Animal spot',
+  shop: 'Shop',
+  transit: 'Transit',
+  heist: '100% requirement',
+  trophy: 'Trophy',
+};

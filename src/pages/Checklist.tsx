@@ -6,7 +6,7 @@ import { CHAPTER_NOTES, REGIONS, SECTIONS, chapterLabel } from '../data/meta';
 import { useProgress, type State } from '../lib/progress';
 import { href } from '../lib/router';
 import { countDone, isLost, isVisible } from '../lib/visibility';
-import { Bar, CheckButton, EntryTags } from '../components/ui';
+import { Bar, CheckButton, EntryTags, LockedRow, ProgressSwitch } from '../components/ui';
 
 type Filter = 'all' | 'todo' | 'done' | 'missable';
 const FILTERS: { id: Filter; label: string }[] = [
@@ -34,6 +34,7 @@ export default function Checklist({ query, onClearQuery }: { query: string; onCl
   const [closed, setClosed] = useState<Record<string, boolean>>(START_CLOSED);
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const q = query.trim().toLowerCase();
+  const showAll = s.showAllPins;
 
   const sections = useMemo(
     () =>
@@ -55,6 +56,9 @@ export default function Checklist({ query, onClearQuery }: { query: string; onCl
         <a href={href.home} className="text-sm font-bold text-accent">
           Map ↑
         </a>
+      </div>
+      <div className="-mt-2">
+        <ProgressSwitch />
       </div>
 
       <div className="flex flex-col gap-3">
@@ -84,18 +88,27 @@ export default function Checklist({ query, onClearQuery }: { query: string; onCl
       </div>
 
       {sections.map((sec) => {
-        const visible = sec.all.filter((e) => isVisible(e, s) || revealed[sec.id]);
-        const hiddenCount = sec.all.length - visible.length;
-        const shown = visible.filter((e) => matches(e, q, filter, s));
+        // What the player can do now; the rest unlocks later.
+        const available = sec.all.filter((e) => isVisible(e, s));
+        const later = sec.all.length - available.length;
+        // Named rows: what's available (or everything if the player chose to see spoilers here).
+        const named = revealed[sec.id] ? sec.all : available;
+        // "My progress only" off: also list locked entries, unnamed. Not in searches or filters.
+        const placeholders = showAll && !revealed[sec.id] && !q && filter === 'all' ? sec.all.filter((e) => !isVisible(e, s)) : [];
+        const shownNamed = named.filter((e) => matches(e, q, filter, s));
+        const shown = [...shownNamed, ...placeholders];
+        const unnamed = new Set(placeholders.map((e) => e.id));
         shownTotal += shown.length;
         if (!shown.length && (q || filter !== 'all')) return null;
+        const total = showAll ? sec.all.length : available.length;
         const d = countDone(sec.all, s);
+        const hiddenCount = showAll ? 0 : named.length === sec.all.length ? 0 : later;
         const open = !closed[sec.id] || !!q;
 
         // In-game 100% requirements first, then by chapter.
         const chapters: (number | 'goal')[] = [
           ...(shown.some((e) => e.goal) ? (['goal'] as const) : []),
-          ...new Set(shown.filter((e) => !e.goal).map((e) => e.chapter)),
+          ...[...new Set(shown.filter((e) => !e.goal).map((e) => e.chapter))].sort((a, b) => a - b),
         ];
 
         return (
@@ -109,13 +122,14 @@ export default function Checklist({ query, onClearQuery }: { query: string; onCl
               <span className="flex items-center justify-between gap-3">
                 <span className="font-display text-base font-bold">{sec.label}</span>
                 <span className="num flex items-center gap-2 text-sm text-muted">
-                  {d}/{sec.all.length}
+                  {d} of {total}
+                  {!showAll && later > 0 && <span className="text-xs">· {later} more later</span>}
                   <svg viewBox="0 0 20 20" className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path d="M5 8l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
               </span>
-              <Bar done={d} total={sec.all.length} />
+              <Bar done={d} total={total} />
             </button>
 
             {open && (
@@ -127,7 +141,7 @@ export default function Checklist({ query, onClearQuery }: { query: string; onCl
                         <h3 className="eyebrow">
                           {ch === 'goal' ? 'Needed for 100%' : ch === 0 ? 'Any time' : chapterLabel(ch, ch <= s.chapter)}
                         </h3>
-                        {sec.id === 'story' && typeof ch === 'number' && ch > 0 &&
+                        {sec.id === 'story' && typeof ch === 'number' && ch > 0 && ch <= s.chapter &&
                           STORY.some((x) => x.chapter === ch && !s.done[x.id]) && (
                             <button
                               type="button"
@@ -139,18 +153,30 @@ export default function Checklist({ query, onClearQuery }: { query: string; onCl
                           )}
                       </div>
                     ) : null}
-                    {sec.id === 'story' && ch !== 'goal' && CHAPTER_NOTES[ch] && !q && (
+                    {sec.id === 'story' && ch !== 'goal' && ch <= s.chapter && CHAPTER_NOTES[ch] && !q && (
                       <p className="px-1 pb-1 text-sm text-muted">{CHAPTER_NOTES[ch]}</p>
                     )}
                     <ul className="flex flex-col divide-y divide-line">
                       {shown
                         .filter((e) => (ch === 'goal' ? !!e.goal : !e.goal && e.chapter === ch))
                         .map((e) => (
-                          <Row key={e.id} entry={e} done={!!s.done[e.id]} locked={!isVisible(e, s)} lost={isLost(e, s)} />
+                          unnamed.has(e.id) ? (
+                            <LockedRow key={e.id} entry={e} s={s} />
+                          ) : (
+                            <Row key={e.id} entry={e} done={!!s.done[e.id]} locked={!isVisible(e, s)} lost={isLost(e, s)} />
+                          )
                         ))}
                     </ul>
                   </div>
                 ))}
+                {placeholders.length > 0 && (
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs text-muted">
+                    Locked items stay unnamed until you unlock them.
+                    <button type="button" onClick={() => setRevealed((r) => ({ ...r, [sec.id]: true }))} className="font-bold text-accent">
+                      Show names (spoilers)
+                    </button>
+                  </p>
+                )}
                 {hiddenCount > 0 && (
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-dashed border-line px-4 py-3 text-sm text-muted">
                     {hiddenCount} more {hiddenCount === 1 ? 'unlocks' : 'unlock'} as you progress. Hidden so nothing is spoiled.

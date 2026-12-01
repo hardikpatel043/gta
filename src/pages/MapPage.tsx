@@ -5,11 +5,11 @@ import type { Category, Entry, Region } from '../data/types';
 import { ENTRIES, PLACE_BY_ID, STORY } from '../data';
 import { REGIONS } from '../data/meta';
 import { MAP_CREDIT, MAP_H, MAP_URL, MAP_W, REGION_BOXES, TILE_URL } from '../map/basemap';
-import { setShowAllPins, useProgress, type View } from '../lib/progress';
+import { useProgress, type View } from '../lib/progress';
 import { requestChapterComplete } from '../lib/actions';
 import { href } from '../lib/router';
-import { countDone, isVisible, nextStory, readyToPlay, unlockHint } from '../lib/visibility';
-import { CheckButton, EntryTags, lostAfterText } from '../components/ui';
+import { countDone, isVisible, nextStory, readyToPlay } from '../lib/visibility';
+import { CheckButton, EntryTags, LockedRow, ProgressSwitch, lostAfterText } from '../components/ui';
 
 /** Map layers, in legend order. Pin colour follows the first unfinished layer at a spot. */
 const LAYERS: { id: Category; label: string; color: string }[] = [
@@ -296,18 +296,7 @@ export default function MapPage({
       </div>
 
       <div className="chips -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Map layers">
-        <button
-          type="button"
-          role="switch"
-          aria-checked={!showAll}
-          onClick={() => setShowAllPins(!showAll)}
-          className="flex shrink-0 items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-medium"
-        >
-          <span className={`relative h-4 w-7 rounded-full transition-colors ${showAll ? 'bg-line' : 'bg-done'}`} aria-hidden="true">
-            <span className={`absolute top-0.5 h-3 w-3 rounded-full bg-fg transition-all ${showAll ? 'left-0.5' : 'left-3.5'}`} />
-          </span>
-          My progress only
-        </button>
+        <ProgressSwitch />
         {LAYERS.filter((l) => counts.get(l.id)).map((l) => {
           const on = layers.has(l.id);
           return (
@@ -470,26 +459,5 @@ function MapSummary({ s, onNext }: { s: View; onNext: (e: Entry) => void }) {
         </div>
       )}
     </div>
-  );
-}
-
-/** A locked entry in the pin panel: what kind it is and what unlocks it, never its name. */
-function LockedRow({ entry: e, s }: { entry: Entry; s: View }) {
-  const kind = layerOf(e.category)?.label ?? 'Place';
-  return (
-    <li className="flex items-start gap-3 py-3 text-muted">
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-dashed border-line" aria-hidden="true">
-        <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2">
-          <rect x="4.5" y="9" width="11" height="8" rx="1.5" />
-          <path d="M7 9V6.5a3 3 0 016 0V9" />
-        </svg>
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="font-medium">Locked · {kind}</span>
-        <span className="text-xs">
-          {unlockHint(e, s)}
-        </span>
-      </span>
-    </li>
   );
 }
