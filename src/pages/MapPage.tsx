@@ -2,10 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { Category, Entry, Region } from '../data/types';
-import { ENTRIES, PLACE_BY_ID } from '../data';
+import { ENTRIES, PLACE_BY_ID, STORY } from '../data';
 import { REGIONS } from '../data/meta';
 import { MAP_CREDIT, MAP_H, MAP_URL, MAP_W, REGION_BOXES, TILE_URL } from '../map/basemap';
 import { setShowAllPins, useProgress, type View } from '../lib/progress';
+import { requestChapterComplete } from '../lib/actions';
 import { href } from '../lib/router';
 import { countDone, isVisible, nextStory, readyToPlay, unlockHint } from '../lib/visibility';
 import { CheckButton, EntryTags, lostAfterText } from '../components/ui';
@@ -330,7 +331,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
       <div
         ref={el}
         className="vt-map w-full overflow-hidden rounded-2xl border border-line"
-        style={{ height: 'max(340px, calc(100dvh - 322px - env(safe-area-inset-bottom, 0px)))' }}
+        style={{ height: 'max(200px, calc(100dvh - 352px - env(safe-area-inset-bottom, 0px)))' }}
         role="region"
         aria-label="Map of Leonida"
       />
@@ -400,40 +401,58 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
   );
 }
 
-/** Top strip on the map: overall progress, the next mission (tap to find it), and what's ready to play. */
+/** Top strip on the map: progress, the next mission (tap to find it), what's ready, and the chapter. */
 function MapSummary({ s, onNext }: { s: View; onNext: (e: Entry) => void }) {
   const total = ENTRIES.length;
   const pct = total ? Math.round((countDone(ENTRIES, s) / total) * 100) : 0;
   const next = nextStory(s);
   const ready = readyToPlay(s).length;
+  const chapterStory = STORY.filter((e) => e.chapter === s.chapter);
+  const chapterDone = countDone(chapterStory, s);
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-3 py-2">
-      <a href={href.progress} className="flex shrink-0 flex-col items-center leading-none" aria-label={`${pct}% done. Open your progress`}>
-        <span className="num font-display text-xl font-bold">
-          {pct}
-          <span className="text-sm text-accent">%</span>
-        </span>
-        <span className="pt-0.5 text-[10px] text-muted">done</span>
-      </a>
-      <span className="h-8 w-px shrink-0 bg-line" aria-hidden="true" />
-      {next ? (
-        <button type="button" onClick={() => onNext(next)} className="flex min-w-0 flex-1 flex-col text-left">
-          <span className="eyebrow">{next.spot ? 'Next mission · tap to find it' : 'Next mission'}</span>
-          <span className="truncate font-medium">{next.name}</span>
-        </button>
-      ) : (
-        <a href={href.progress} className="flex min-w-0 flex-1 flex-col">
-          <span className="eyebrow">Story</span>
-          <span className="truncate font-medium">Complete</span>
+    <div className="flex flex-col rounded-2xl border border-line bg-surface">
+      <div className="flex items-center gap-3 px-3 py-2">
+        <a href={href.progress} className="flex shrink-0 flex-col items-center leading-none" aria-label={`${pct}% done. Open your progress`}>
+          <span className="num font-display text-xl font-bold">
+            {pct}
+            <span className="text-sm text-accent">%</span>
+          </span>
+          <span className="pt-0.5 text-[10px] text-muted">done</span>
         </a>
-      )}
-      {ready > 0 && (
-        <a
-          href={href.progress}
-          className="shrink-0 rounded-full border border-done/60 px-2.5 py-1 text-xs font-bold text-done"
-        >
-          {ready} ready
-        </a>
+        <span className="h-8 w-px shrink-0 bg-line" aria-hidden="true" />
+        {next ? (
+          <button type="button" onClick={() => onNext(next)} className="flex min-w-0 flex-1 flex-col text-left">
+            <span className="eyebrow">{next.spot ? 'Next mission · tap to find it' : 'Next mission'}</span>
+            <span className="truncate font-medium">{next.name}</span>
+          </button>
+        ) : (
+          <a href={href.progress} className="flex min-w-0 flex-1 flex-col">
+            <span className="eyebrow">Story</span>
+            <span className="truncate font-medium">Complete</span>
+          </a>
+        )}
+        {ready > 0 && (
+          <a
+            href={href.progress}
+            className="shrink-0 rounded-full border border-done/60 px-2.5 py-1 text-xs font-bold text-done"
+          >
+            {ready} ready
+          </a>
+        )}
+      </div>
+      {chapterDone < chapterStory.length && (
+        <div className="flex items-center justify-between gap-3 border-t border-line px-3 py-1.5">
+          <span className="num min-w-0 truncate text-xs text-muted">
+            Chapter {s.chapter} · {chapterDone} of {chapterStory.length} story missions
+          </span>
+          <button
+            type="button"
+            onClick={() => requestChapterComplete(s.chapter)}
+            className="shrink-0 rounded-full border border-line px-2.5 py-0.5 text-xs font-bold text-accent"
+          >
+            Mark chapter complete
+          </button>
+        </div>
       )}
     </div>
   );
