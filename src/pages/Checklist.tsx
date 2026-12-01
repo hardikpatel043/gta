@@ -18,6 +18,7 @@ const FILTERS: { id: Filter; label: string }[] = [
 const CHAPTER_NOTES: Record<number, string> = {
   1: 'Missions 3 to 6 can be played in any order. Tourist Trap is the point of no return: make a manual save and clear your Chapter 1 missables before it.',
   2: 'Many Chapter 2 missions open at the same time, so your order may differ. Checking Out is the point of no return.',
+  3: 'Several storylines run side by side in Vice City, so your order may differ. Race Against Yago is time-limited: do it as soon as it appears.',
 };
 
 function matches(e: Entry, q: string, f: Filter, s: State) {
