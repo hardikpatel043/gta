@@ -1,26 +1,55 @@
 import type { Entry } from '../data/types';
-import { ENTRIES, STORY } from '../data';
-import type { State } from './progress';
+import { BY_ID, ENTRIES, STORY } from '../data';
+import { PREREQS, isUnlocked } from './deps';
+import type { View } from './progress';
 
-/** Spoiler rule: show entries up to the player's current chapter. */
-export const isVisible = (e: Entry, chapter: number) => e.chapter <= chapter;
+/**
+ * What the player is allowed to see. An entry shows once its chapter is open
+ * AND everything it depends on is done. Anything already ticked always shows.
+ */
+export function isVisible(e: Entry, s: View): boolean {
+  if (s.done[e.id]) return true;
+  if (e.chapter > s.chapter) return false;
+  return isUnlocked(e, s.done);
+}
+
+/** A missable entry whose deadline has passed without it being done. */
+export const isLost = (e: Entry, s: View) => !!(e.lostAfter && s.done[e.lostAfter] && !s.done[e.id]);
+
+/** Unfinished prerequisites the player can already see (safe to name). */
+export function waitingOn(e: Entry, s: View): Entry[] {
+  return PREREQS[e.id].map((id) => BY_ID[id]).filter((p) => p && !s.done[p.id] && isVisible(p, s));
+}
 
 /** Where an entry sits in the story, for sorting missables by urgency. */
 function deadline(e: Entry): number {
-  const target = e.lostAfter ? STORY.find((s) => s.id === e.lostAfter) : undefined;
+  const target = e.lostAfter ? STORY.find((x) => x.id === e.lostAfter) : undefined;
   return target?.missionNo ?? 999;
 }
 
-export function openMissables(s: State): Entry[] {
-  return ENTRIES.filter((e) => e.missable && !s.done[e.id] && isVisible(e, s.chapter)).sort(
+export function openMissables(s: View): Entry[] {
+  return ENTRIES.filter((e) => e.missable && !s.done[e.id] && !isLost(e, s) && isVisible(e, s)).sort(
     (a, b) => deadline(a) - deadline(b),
   );
 }
 
-export function nextStory(s: State): Entry | undefined {
-  return STORY.find((e) => !s.done[e.id] && isVisible(e, s.chapter));
+/** Side content the player's progress has unlocked and that's still to do. */
+export function readyToPlay(s: View): Entry[] {
+  return ENTRIES.filter(
+    (e) =>
+      e.category !== 'story' &&
+      e.category !== 'trophy' &&
+      PREREQS[e.id].length > 0 &&
+      !s.done[e.id] &&
+      !isLost(e, s) &&
+      isVisible(e, s),
+  ).reverse();
 }
 
-export function countDone(list: Entry[], s: State) {
+export function nextStory(s: View): Entry | undefined {
+  return STORY.find((e) => !s.done[e.id] && isVisible(e, s));
+}
+
+export function countDone(list: Entry[], s: View) {
   return list.filter((e) => s.done[e.id]).length;
 }

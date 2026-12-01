@@ -4,7 +4,7 @@ import { ENTRIES } from '../data';
 import { CHAPTER_NOTES, REGIONS, SECTIONS, chapterLabel } from '../data/meta';
 import { useProgress, type State } from '../lib/progress';
 import { href } from '../lib/router';
-import { countDone, isVisible } from '../lib/visibility';
+import { countDone, isLost, isVisible } from '../lib/visibility';
 import { Bar, CheckButton, EntryTags } from '../components/ui';
 
 type Filter = 'all' | 'todo' | 'done' | 'missable';
@@ -79,7 +79,7 @@ export default function Checklist() {
       </div>
 
       {sections.map((sec) => {
-        const visible = sec.all.filter((e) => isVisible(e, s.chapter) || revealed[sec.id]);
+        const visible = sec.all.filter((e) => isVisible(e, s) || revealed[sec.id]);
         const hiddenCount = sec.all.length - visible.length;
         const shown = visible.filter((e) => matches(e, q, filter, s));
         shownTotal += shown.length;
@@ -129,14 +129,14 @@ export default function Checklist() {
                       {shown
                         .filter((e) => (ch === 'goal' ? !!e.goal : !e.goal && e.chapter === ch))
                         .map((e) => (
-                          <Row key={e.id} entry={e} done={!!s.done[e.id]} spoiler={!isVisible(e, s.chapter)} />
+                          <Row key={e.id} entry={e} done={!!s.done[e.id]} locked={!isVisible(e, s)} lost={isLost(e, s)} />
                         ))}
                     </ul>
                   </div>
                 ))}
                 {hiddenCount > 0 && (
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-dashed border-line px-4 py-3 text-sm text-muted">
-                    {hiddenCount} {hiddenCount === 1 ? 'entry' : 'entries'} from later chapters hidden to avoid spoilers.
+                    {hiddenCount} more {hiddenCount === 1 ? 'unlocks' : 'unlock'} as you progress. Hidden so nothing is spoiled.
                     <button
                       type="button"
                       onClick={() => setRevealed((r) => ({ ...r, [sec.id]: true }))}
@@ -161,7 +161,7 @@ export default function Checklist() {
   );
 }
 
-function Row({ entry: e, done, spoiler }: { entry: Entry; done: boolean; spoiler: boolean }) {
+function Row({ entry: e, done, locked, lost }: { entry: Entry; done: boolean; locked: boolean; lost: boolean }) {
   const meta = [
     e.missionNo ? `Mission ${e.missionNo}` : null,
     e.place ?? (e.region ? REGIONS[e.region].label : null),
@@ -175,7 +175,7 @@ function Row({ entry: e, done, spoiler }: { entry: Entry; done: boolean; spoiler
         <span className={`font-medium leading-snug ${done ? 'text-muted line-through decoration-done/70' : ''}`}>{e.name}</span>
         {meta.length > 0 && <span className="num text-xs text-muted">{meta.join(' · ')}</span>}
         {e.tip && !done && <span className="text-sm leading-snug">{e.tip}</span>}
-        <EntryTags entry={e} showChapter={spoiler} />
+        <EntryTags entry={e} locked={locked} lost={lost} />
       </a>
       {e.spot && (
         <a

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Entry } from '../data/types';
 import { BY_ID } from '../data';
-import { toggle } from '../lib/progress';
+import { requestToggle } from '../lib/actions';
 
 export function CheckButton({ entry, done, size = 'md' }: { entry: Entry; done: boolean; size?: 'md' | 'lg' }) {
   const box = size === 'lg' ? 'h-11 w-11' : 'h-8 w-8';
@@ -11,7 +11,7 @@ export function CheckButton({ entry, done, size = 'md' }: { entry: Entry; done: 
       role="checkbox"
       aria-checked={done}
       aria-label={`${done ? 'Untick' : 'Tick off'} ${entry.name}`}
-      onClick={() => toggle(entry.id)}
+      onClick={() => requestToggle(entry.id)}
       className={`${box} shrink-0 grid place-items-center rounded-full border-2 transition-colors ${
         done ? 'bg-done border-done text-done-fg' : 'border-line hover:border-accent text-transparent'
       }`}
@@ -48,10 +48,11 @@ export function Tag({ tone, children }: { tone: Tone; children: ReactNode }) {
   );
 }
 
-export function EntryTags({ entry, showChapter }: { entry: Entry; showChapter?: boolean }) {
+export function EntryTags({ entry, locked, lost }: { entry: Entry; locked?: boolean; lost?: boolean }) {
   const tags: ReactNode[] = [];
   if (entry.pointOfNoReturn) tags.push(<Tag key="pnr" tone="danger">Point of no return</Tag>);
-  if (entry.missable) tags.push(<Tag key="m" tone="warn">Missable</Tag>);
+  if (lost) tags.push(<Tag key="lost" tone="muted">Missed</Tag>);
+  else if (entry.missable) tags.push(<Tag key="m" tone="warn">Missable</Tag>);
   if (entry.exclusive && entry.character === 'jason') tags.push(<Tag key="c" tone="muted">Jason only</Tag>);
   if (entry.exclusive && entry.character === 'lucia') tags.push(<Tag key="c" tone="muted">Lucia only</Tag>);
   if (entry.goal)
@@ -62,7 +63,7 @@ export function EntryTags({ entry, showChapter }: { entry: Entry; showChapter?: 
       </Tag>,
     );
   if (entry.tier) tags.push(<Tag key="t" tone="accent">{cap(entry.tier)}</Tag>);
-  if (showChapter && entry.chapter > 0) tags.push(<Tag key="ch" tone="muted">Chapter {entry.chapter}</Tag>);
+  if (locked) tags.push(<Tag key="locked" tone="muted">Locked</Tag>);
   return tags.length ? <div className="flex flex-wrap gap-1.5">{tags}</div> : null;
 }
 

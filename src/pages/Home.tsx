@@ -1,8 +1,9 @@
 import { ENTRIES, STORY } from '../data';
 import { REGIONS, SECTIONS, chapterLabel } from '../data/meta';
-import { setChapter, useProgress } from '../lib/progress';
+import { useProgress } from '../lib/progress';
 import { href } from '../lib/router';
-import { countDone, isVisible, nextStory, openMissables } from '../lib/visibility';
+import { countDone, isVisible, nextStory, openMissables, readyToPlay } from '../lib/visibility';
+import { PLACE_BY_ID } from '../data';
 import { Bar, CheckButton, lostAfterText } from '../components/ui';
 
 export default function Home() {
@@ -12,9 +13,9 @@ export default function Home() {
   const pct = total ? Math.round((done / total) * 100) : 0;
   const next = nextStory(s);
   const hasLater = STORY.some((e) => e.chapter > s.chapter);
-  const chapterDone = !next && hasLater;
   const storyDone = !next && !hasLater && STORY.every((e) => s.done[e.id]);
   const missables = openMissables(s);
+  const ready = readyToPlay(s);
 
   return (
     <div className="flex flex-col gap-8">
@@ -31,7 +32,7 @@ export default function Home() {
         </div>
         <Bar done={done} total={total} />
         <a href={href.prefs} className="text-sm text-muted underline decoration-line underline-offset-4">
-          You're on {chapterLabel(s.chapter, true)}. Change
+          You're on {chapterLabel(s.chapter, true)}. Further along? Jump ahead
         </a>
       </section>
 
@@ -41,22 +42,6 @@ export default function Home() {
           <p className="text-sm text-muted">
             The in-game 100% checklist is now open under Progress. Everything left here counts towards it.
           </p>
-        </section>
-      )}
-
-      {chapterDone && (
-        <section className="flex flex-col gap-3 rounded-2xl border border-done/60 bg-surface p-4">
-          <p className="font-display text-base font-bold">Chapter {s.chapter} story done</p>
-          <p className="text-sm text-muted">
-            Moved on in the game? Unlock Chapter {s.chapter + 1} to see its missions. Later chapters stay hidden until you do.
-          </p>
-          <button
-            type="button"
-            onClick={() => setChapter(s.chapter + 1)}
-            className="self-start rounded-full bg-done px-4 py-2 text-sm font-bold text-done-fg"
-          >
-            I'm on Chapter {s.chapter + 1}
-          </button>
         </section>
       )}
 
@@ -105,6 +90,34 @@ export default function Home() {
         </section>
       )}
 
+      {ready.length > 0 && (
+        <section className="flex flex-col gap-2">
+          <h2 className="eyebrow text-done">Ready to play</h2>
+          <p className="text-sm text-muted">Unlocked by your progress and not done yet.</p>
+          <ul className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-surface">
+            {ready.slice(0, 6).map((e) => (
+              <li key={e.id} className="flex items-center gap-3 px-4 py-3">
+                <CheckButton entry={e} done={false} />
+                <a href={href.item(e.id)} className="min-w-0 flex-1">
+                  <span className="block font-medium">{e.name}</span>
+                  {e.place && <span className="block text-xs text-muted">{e.place}</span>}
+                </a>
+                {e.spot && PLACE_BY_ID[e.spot] && (
+                  <a href={href.map(e.spot)} className="shrink-0 rounded-full border border-line px-3 py-1 text-xs font-bold text-accent">
+                    Map
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+          {ready.length > 6 && (
+            <a href={href.checklist} className="text-sm text-accent">
+              {ready.length - 6} more in the checklist
+            </a>
+          )}
+        </section>
+      )}
+
       <section className="flex flex-col gap-3">
         <h2 className="eyebrow">By category</h2>
         <ul className="flex flex-col gap-3">
@@ -133,7 +146,7 @@ export default function Home() {
         <h2 className="eyebrow">By region</h2>
         <ul className="grid grid-cols-2 gap-2">
           {Object.entries(REGIONS).map(([id, r]) => {
-            const list = ENTRIES.filter((e) => e.region === id && isVisible(e, s.chapter));
+            const list = ENTRIES.filter((e) => e.region === id && isVisible(e, s));
             const d = countDone(list, s);
             return (
               <li key={id} className="rounded-xl border border-line p-3">

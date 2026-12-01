@@ -110,6 +110,14 @@ Footer on every page: unofficial fan site note, map credit, "Report a mistake" l
 
 ---
 
+## 6b. Progress rules
+
+- An entry shows once its chapter is open **and** everything it needs is done (`src/lib/deps.ts`). Locked entries are hidden and only counted.
+- Besides each entry's `requires`, a chapter's first mission needs the whole previous chapter, and a point-of-no-return mission needs every earlier mission in its chapter.
+- The current chapter is worked out from ticked missions; Settings offers "jump ahead" for players already further in.
+- Ticking out of order offers to tick the missing earlier steps; unticking offers to untick what depends on it. Each tick shows what it unlocked.
+- Missables whose deadline has passed show as Missed.
+
 ## 7. Risks & mitigations
 
 | Risk | Mitigation |

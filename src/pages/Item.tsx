@@ -5,7 +5,7 @@ import { REGIONS, SECTIONS, chapterLabel } from '../data/meta';
 import type { Entry } from '../data/types';
 import { useProgress } from '../lib/progress';
 import { href } from '../lib/router';
-import { isVisible } from '../lib/visibility';
+import { isVisible, waitingOn } from '../lib/visibility';
 import { CheckButton, EntryTags, cap, lostAfterText } from '../components/ui';
 
 const PLAY_AS = { jason: 'Jason', lucia: 'Lucia', both: 'Jason and Lucia' } as const;
@@ -30,16 +30,19 @@ export default function Item({ id }: { id: string }) {
   const section = SECTIONS.find((x) => x.categories.includes(e.category));
   const done = !!s.done[e.id];
 
-  if (!isVisible(e, s.chapter) && !peek) {
+  if (!isVisible(e, s) && !peek) {
+    const waiting = waitingOn(e, s);
     return (
       <div className="flex flex-col gap-4">
         <a href={href.checklist} className="text-sm text-muted">
           ← Checklist
         </a>
         <div className="flex flex-col gap-3 rounded-2xl border border-dashed border-line p-5">
-          <p className="font-display text-lg font-bold">Spoiler ahead</p>
+          <p className="font-display text-lg font-bold">Locked for now</p>
           <p className="text-sm text-muted">
-            This is from Chapter {e.chapter}. You're on Chapter {s.chapter}, so it's hidden for now.
+            {waiting.length
+              ? `This unlocks after ${waiting.map((w) => w.name).join(', ')}.`
+              : 'This unlocks later in the story. It stays hidden so nothing is spoiled.'}
           </p>
           <button type="button" onClick={() => setPeek(true)} className="self-start rounded-full border border-accent px-4 py-2 text-sm font-bold text-accent">
             Show anyway
@@ -63,7 +66,7 @@ export default function Item({ id }: { id: string }) {
   }
 
   const needs = (e.requires ?? []).map((r) => BY_ID[r]).filter(Boolean);
-  const opens = unlockedBy(e.id).filter((x) => isVisible(x, s.chapter));
+  const opens = unlockedBy(e.id).filter((x) => isVisible(x, s));
   const countsFor = Object.values(BY_ID).filter((x) => x.trophy === e.id);
   const lost = lostAfterText(e, s.chapter);
 

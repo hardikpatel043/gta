@@ -8,6 +8,7 @@ import Item from './pages/Item';
 import MapPage from './pages/MapPage';
 import Prefs from './pages/Prefs';
 import Tree from './pages/Tree';
+import { ConfirmSheet, UnlockedSheet } from './components/Sheets';
 
 const TABS: { page: Route['page']; label: string; href: string; icon: string }[] = [
   { page: 'home', label: 'Home', href: href.home, icon: 'M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z' },
@@ -107,6 +108,8 @@ export default function App() {
           ))}
         </div>
       </nav>
+      <UnlockedSheet />
+      <ConfirmSheet />
     </div>
   );
 }

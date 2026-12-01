@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { progressChapter } from './deps';
 
 // Progress lives in this browser only (no account). It can be moved to
 // another device with an export code.
@@ -42,11 +43,17 @@ function sanitize(x: unknown): State | null {
   return { v: 1, done, chapter, theme };
 }
 
+/** State as the app sees it: `chapter` is worked out from progress, not stored. */
+export type View = State;
+const derive = (s: State): View => ({ ...s, chapter: progressChapter(s.done) });
+
 let state: State = load();
+let view: View = derive(state);
 const listeners = new Set<() => void>();
 
 function commit(next: State) {
   state = next;
+  view = derive(next);
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
   } catch {
@@ -55,14 +62,25 @@ function commit(next: State) {
   listeners.forEach((l) => l());
 }
 
-export function useProgress(): State {
+export function useProgress(): View {
   return useSyncExternalStore(
     (cb) => {
       listeners.add(cb);
       return () => listeners.delete(cb);
     },
-    () => state,
+    () => view,
   );
+}
+
+export const getView = () => view;
+
+/** Tick and untick several entries in one go. */
+export function setDoneMany(add: string[], remove: string[]) {
+  const done = { ...state.done };
+  const now = Date.now();
+  for (const id of add) done[id] ??= now;
+  for (const id of remove) delete done[id];
+  commit({ ...state, done });
 }
 
 export function toggle(id: string) {
@@ -70,10 +88,6 @@ export function toggle(id: string) {
   if (done[id]) delete done[id];
   else done[id] = Date.now();
   commit({ ...state, done });
-}
-
-export function setChapter(chapter: number) {
-  commit({ ...state, chapter });
 }
 
 export function setTheme(theme: ThemeChoice) {
@@ -89,7 +103,7 @@ export function resetProgress() {
 const PREFIX = 'VT1.';
 
 export function exportCode(): string {
-  const payload = { c: state.chapter, d: Object.keys(state.done) };
+  const payload = { c: view.chapter, d: Object.keys(state.done) };
   return PREFIX + btoa(JSON.stringify(payload));
 }
 

@@ -61,7 +61,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
   const allSpots = useMemo(() => {
     const bySpot = new Map<string, Spot>();
     for (const e of ENTRIES) {
-      if (!e.spot || !isVisible(e, s.chapter)) continue;
+      if (!e.spot || !isVisible(e, s)) continue;
       const p = PLACE_BY_ID[e.spot];
       if (!p) continue;
       if (!bySpot.has(p.id)) bySpot.set(p.id, { ...p, entries: [] });
@@ -223,7 +223,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
 
   const sel = selected ? allSpots.find((sp) => sp.id === selected) : undefined;
   const hiddenHere = sel
-    ? ENTRIES.filter((e) => e.spot === sel.id && !isVisible(e, s.chapter)).length
+    ? ENTRIES.filter((e) => e.spot === sel.id && !isVisible(e, s)).length
     : 0;
 
   return (
@@ -363,7 +363,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
                 ))}
                 {hiddenHere > 0 && (
                   <li className="py-3 text-xs text-muted">
-                    {hiddenHere} more from a later chapter, hidden to avoid spoilers.
+                    {hiddenHere} more here {hiddenHere === 1 ? 'unlocks' : 'unlock'} as you progress.
                   </li>
                 )}
               </ul>

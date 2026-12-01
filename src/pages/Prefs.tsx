@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { CHAPTERS } from '../data/meta';
+import { CHAPTERS, chapterLabel } from '../data/meta';
+import { requestJump } from '../lib/actions';
 import {
   exportCode,
   importCode,
   resetProgress,
-  setChapter,
   setTheme,
   useProgress,
   type ThemeChoice,
@@ -56,7 +56,6 @@ export default function Prefs() {
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetDone, setResetDone] = useState(false);
 
-  const current = CHAPTERS.find((c) => c.no === s.chapter);
 
   async function copy() {
     const c = exportCode();
@@ -85,18 +84,28 @@ export default function Prefs() {
       <h1 className="font-display text-2xl font-bold">Settings</h1>
 
       <section className="flex flex-col gap-3">
-        <h2 className="font-display text-base font-bold">How far are you in the story?</h2>
-        <p className="text-sm text-muted">Anything after this chapter stays hidden, so the site won't spoil what's coming.</p>
-        <Segmented
-          label="Current chapter"
-          options={CHAPTERS.map((c) => ({ id: c.no, label: `Chapter ${c.no}` }))}
-          value={s.chapter}
-          onChange={setChapter}
-        />
-        {current && (!current.spoilerName || s.chapter >= current.no) && current.name !== `Chapter ${current.no}` && (
-          <p className="text-sm">
-            Chapter {current.no}: <span className="font-bold">{current.name}</span>
-          </p>
+        <h2 className="font-display text-base font-bold">Where you are in the story</h2>
+        <p className="text-sm">
+          {chapterLabel(s.chapter, true)}. This follows the missions you tick: finish a chapter and the next one opens.
+        </p>
+        {s.chapter < CHAPTERS.length && (
+          <>
+            <p className="text-sm text-muted">
+              Already further along in the game? Jump ahead to mark the earlier story as done.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {CHAPTERS.filter((c) => c.no > s.chapter).map((c) => (
+                <button
+                  key={c.no}
+                  type="button"
+                  onClick={() => requestJump(c.no)}
+                  className="rounded-full border border-line px-4 py-2 text-sm font-medium text-muted"
+                >
+                  Chapter {c.no}
+                </button>
+              ))}
+            </div>
+          </>
         )}
       </section>
 
