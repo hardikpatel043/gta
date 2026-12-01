@@ -75,6 +75,7 @@ export default function Item({ id }: { id: string }) {
       <header className="flex flex-col gap-3">
         <p className="eyebrow">{section?.label}</p>
         <h1 className="font-display text-3xl font-bold leading-tight">{e.name}</h1>
+        {e.aka?.length ? <p className="text-sm text-muted">Also called {e.aka.join(', ')}</p> : null}
         <EntryTags entry={e} />
       </header>
 
@@ -163,7 +164,10 @@ function MiniMap({ spot }: { spot: string }) {
         <circle cx={p.x} cy={p.y} r="8" fill="var(--accent)" stroke="#fff" strokeWidth="3" />
       </svg>
       <span className="flex items-center justify-between gap-3 bg-surface px-4 py-3 text-sm">
-        <span className="min-w-0 truncate">{p.name}</span>
+        <span className="min-w-0 truncate">
+          {p.name}
+          {p.approx && <span className="text-warn"> · approximate</span>}
+        </span>
         <span className="shrink-0 font-bold text-accent">Open map</span>
       </span>
     </a>

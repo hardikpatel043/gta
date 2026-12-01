@@ -33,6 +33,8 @@ export interface Entry {
   /** Unique slug, ASCII letters, digits and hyphens only. */
   id: string;
   name: string;
+  /** Other names sources use for the same thing (searchable). */
+  aka?: string[];
   category: Category;
   /** Story chapter this belongs to. 0 = spoiler-free, shown to everyone. */
   chapter: number;
@@ -72,4 +74,6 @@ export interface Place {
   region: Region;
   x: number;
   y: number;
+  /** True when the spot is an estimate (the official map doesn't label it). */
+  approx?: boolean;
 }

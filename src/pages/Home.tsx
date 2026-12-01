@@ -1,6 +1,6 @@
-import { ENTRIES } from '../data';
+import { ENTRIES, STORY } from '../data';
 import { REGIONS, SECTIONS, chapterLabel } from '../data/meta';
-import { useProgress } from '../lib/progress';
+import { setChapter, useProgress } from '../lib/progress';
 import { href } from '../lib/router';
 import { countDone, isVisible, nextStory, openMissables } from '../lib/visibility';
 import { Bar, CheckButton, lostAfterText } from '../components/ui';
@@ -11,6 +11,8 @@ export default function Home() {
   const done = countDone(ENTRIES, s);
   const pct = total ? Math.round((done / total) * 100) : 0;
   const next = nextStory(s);
+  const hasLater = STORY.some((e) => e.chapter > s.chapter);
+  const chapterDone = !next && hasLater;
   const missables = openMissables(s);
 
   return (
@@ -31,6 +33,22 @@ export default function Home() {
           You're on {chapterLabel(s.chapter, true)}. Change
         </a>
       </section>
+
+      {chapterDone && (
+        <section className="flex flex-col gap-3 rounded-2xl border border-done/60 bg-surface p-4">
+          <p className="font-display text-base font-bold">Chapter {s.chapter} story done</p>
+          <p className="text-sm text-muted">
+            Moved on in the game? Unlock Chapter {s.chapter + 1} to see its missions. Later chapters stay hidden until you do.
+          </p>
+          <button
+            type="button"
+            onClick={() => setChapter(s.chapter + 1)}
+            className="self-start rounded-full bg-done px-4 py-2 text-sm font-bold text-done-fg"
+          >
+            I'm on Chapter {s.chapter + 1}
+          </button>
+        </section>
+      )}
 
       {next && (
         <section className="flex flex-col gap-2">

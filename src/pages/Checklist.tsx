@@ -17,6 +17,7 @@ const FILTERS: { id: Filter; label: string }[] = [
 
 const CHAPTER_NOTES: Record<number, string> = {
   1: 'Missions 3 to 6 can be played in any order. Tourist Trap is the point of no return: make a manual save and clear your Chapter 1 missables before it.',
+  2: 'Many Chapter 2 missions open at the same time, so your order may differ. Checking Out is the point of no return.',
 };
 
 function matches(e: Entry, q: string, f: Filter, s: State) {
@@ -24,7 +25,7 @@ function matches(e: Entry, q: string, f: Filter, s: State) {
   if (f === 'done' && !s.done[e.id]) return false;
   if (f === 'missable' && !e.missable) return false;
   if (!q) return true;
-  const hay = `${e.name} ${e.place ?? ''} ${e.region ? REGIONS[e.region].label : ''} ${e.tip ?? ''}`.toLowerCase();
+  const hay = `${e.name} ${(e.aka ?? []).join(' ')} ${e.place ?? ''} ${e.region ? REGIONS[e.region].label : ''} ${e.tip ?? ''}`.toLowerCase();
   return hay.includes(q);
 }
 

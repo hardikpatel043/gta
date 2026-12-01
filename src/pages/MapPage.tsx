@@ -18,6 +18,7 @@ const LAYERS: { id: Category; label: string; color: string }[] = [
   { id: 'collectible', label: 'Collectibles', color: 'var(--pin-collectible)' },
   { id: 'secret', label: 'Secrets', color: 'var(--pin-secret)' },
   { id: 'weapon', label: 'Weapons', color: 'var(--pin-weapon)' },
+  { id: 'safehouse', label: 'Safehouses', color: 'var(--pin-safehouse)' },
 ];
 const layerOf = (c: Category) => LAYERS.find((l) => l.id === c);
 
@@ -38,6 +39,7 @@ interface Spot {
   region: Region;
   x: number;
   y: number;
+  approx?: boolean;
   entries: Entry[];
 }
 
@@ -85,7 +87,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
     if (!q) return [];
     return allSpots
       .flatMap((sp) => sp.entries.map((e) => ({ e, sp })))
-      .filter(({ e, sp }) => `${e.name} ${sp.name}`.toLowerCase().includes(q))
+      .filter(({ e, sp }) => `${e.name} ${(e.aka ?? []).join(' ')} ${sp.name}`.toLowerCase().includes(q))
       .slice(0, 8);
   }, [q, allSpots]);
 
@@ -324,7 +326,10 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
               <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
                 <div className="min-w-0">
                   <p className="font-display text-base font-bold leading-tight">{sel.name}</p>
-                  <p className="text-xs text-muted">{REGIONS[sel.region].label}</p>
+                  <p className="text-xs text-muted">
+                    {REGIONS[sel.region].label}
+                    {sel.approx && <span className="text-warn"> · Approximate spot</span>}
+                  </p>
                 </div>
                 <button
                   type="button"
