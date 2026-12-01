@@ -103,7 +103,7 @@ Footer on every page: unofficial fan site note, map credit, "Report a mistake" l
    2. Side missions / Strangers & Freaks
    3. Collectibles, secrets, activities, animals — ✅ Collections & discovery (65 entries: 11 in-game 100% requirements, 11 trading cards, 16 magazines/books/comics, 5 posters, 6 secrets, 7 animal spots, 7 trophies) · ✅ Activities (46 entries: 12 in-game 100% requirements with exact targets from PowerPyx/GTABase, 6 pool venues, 3 mini golf, 2 golf, 9 meditation spots, hunting/fishing/flights/diving, 8 trophies)
    4. Heists & income, garages, weapons, safehouses, fences, transit — ✅ Heists & income (11 in-game 100% requirements incl. money targets), 8 fences, 11 garages with prices, 4 trophies
-   5. Trophies
+   5. Trophies — ✅ all 55 (46 bronze, 6 silver, 2 gold, 1 platinum), cryptic ones explained, linked to their requirements
 4. **Mission Tree.**
 5. **Polish & launch** — dashboard, missable alerts, export/import, offline mode, deploy.
 6. **Later** — Google login sync, more languages, ads (after map license confirmed), community tips, multiple playthrough slots.

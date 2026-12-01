@@ -136,5 +136,7 @@
   { "id":  "kl-gambit-bay", "name":  "Gambit Bay, Leonida Keys", "region":  "leonida-keys", "x":  790, "y":  1650, "approx":  true },
   { "id":  "mk-countryside", "name":  "Countryside in the north", "region":  "mount-kalaga", "x":  620, "y":  300, "approx":  true },
   { "id":  "gr-canals", "name":  "Grassrivers canals", "region":  "grassrivers", "x":  600, "y":  1420, "approx":  true },
-  { "id":  "dt-downtown", "name":  "Downtown Vice City", "region":  "vice-city", "x":  1062, "y":  1088, "approx":  true }
+  { "id":  "dt-downtown", "name":  "Downtown Vice City", "region":  "vice-city", "x":  1062, "y":  1088, "approx":  true },
+  { "id":  "mile-zero", "name":  "Mile Zero Air Station", "region":  "grassrivers", "x":  381, "y":  1835, "approx":  true },
+  { "id":  "kc-ufo-road", "name":  "Road north-west of the Starlet Motel", "region":  "port-gellhorn", "x":  482, "y":  682, "approx":  true }
 ]

@@ -7,12 +7,14 @@ import chapter5 from './chapter5.json';
 import activities from './activities.json';
 import heists from './heists.json';
 import collections from './collections.json';
+import trophies from './trophies.json';
 import places from './places.json';
 
 export const ENTRIES: Entry[] = [...(chapter1 as Entry[]), ...(chapter2 as Entry[]), ...(chapter3 as Entry[]), ...(chapter4 as Entry[]), ...(chapter5 as Entry[]),
   ...(activities as Entry[]),
   ...(heists as Entry[]),
   ...(collections as Entry[]),
+  ...(trophies as Entry[]),
 ];
 
 export const BY_ID: Record<string, Entry> = Object.fromEntries(ENTRIES.map((e) => [e.id, e]));
