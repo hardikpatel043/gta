@@ -8,34 +8,67 @@
         "heading": "Start these habits early",
         "kind": "list",
         "items": [
-          { "text": "Scan every new car you see with the WAiNK app, boats and planes too. You need 200 models for 100%, and it adds up naturally." },
-          { "text": "Look at animals through your binoculars as you travel. You need 100, and no hunting is required." },
-          { "text": "Make manual saves often. There are 15 save slots plus one autosave, and missions can't be replayed." },
-          { "text": "Fly under bridges whenever you're in a plane. It's the quickest way to rack up stunts." }
+          {
+            "text": "Scan every new car you see with the WAiNK app, boats and planes too. You need 200 models for 100%, and it adds up naturally."
+          },
+          {
+            "text": "Look at animals through your binoculars as you travel. You need 100, and no hunting is required."
+          },
+          {
+            "text": "Make manual saves often. There are 15 save slots plus one autosave, and missions can't be replayed."
+          },
+          {
+            "text": "Fly under bridges whenever you're in a plane. It's the quickest way to rack up stunts."
+          }
         ]
       },
       {
         "heading": "Before you leave Chapter 1",
         "kind": "list",
         "items": [
-          { "text": "Grab the magazines at Jason's house. The house is gone after Tourist Trap.", "unlock": "pipework" },
-          { "text": "Do Shirley's errands and Lucia's welcome-home errands if you want their small bonuses. They expire during the chapter.", "unlock": "pipework" },
-          { "text": "Start Kenton's treasure hunts after Island Dreams. He leaves for a while after Chapter 1.", "unlock": "island-dreams" },
-          { "text": "Make a manual save before Tourist Trap. Once it starts, you're in Chapter 2.", "unlock": "recalibration" }
+          {
+            "text": "Grab the magazines at Jason's house. The house is gone after Tourist Trap.",
+            "unlock": "pipework"
+          },
+          {
+            "text": "Do Shirley's errands and Lucia's welcome-home errands if you want their small bonuses. They expire during the chapter.",
+            "unlock": "pipework"
+          },
+          {
+            "text": "Start Kenton's treasure hunts after Island Dreams. He leaves for a while after Chapter 1.",
+            "unlock": "island-dreams"
+          },
+          {
+            "text": "Make a manual save before Tourist Trap. Once it starts, you're in Chapter 2.",
+            "unlock": "recalibration"
+          }
         ]
       },
       {
         "heading": "Good to know",
         "kind": "list",
         "items": [
-          { "text": "Nothing on the in-game 100% checklist can be missed. Everything can still be done in free roam after the story." },
-          { "text": "Cheats switch off trophies and saving for that session." },
-          { "text": "Some characters disappear for part of the story, but anyone tied to a trophy comes back later." },
-          { "text": "Time-limited side missions like Race Against Yago vanish if you push on with the story. Do them as soon as they appear.", "unlock": "join-a-street-race" }
+          {
+            "text": "Nothing on the in-game 100% checklist can be missed. Everything can still be done in free roam after the story."
+          },
+          {
+            "text": "Cheats switch off trophies and saving for that session."
+          },
+          {
+            "text": "Some characters disappear for part of the story, but anyone tied to a trophy comes back later."
+          },
+          {
+            "text": "Time-limited side missions like Race Against Yago vanish if you push on with the story. Do them as soon as they appear.",
+            "unlock": "join-a-street-race"
+          }
         ]
       }
     ],
-    "sources": ["powerpyx", "gtabase", "pmt"]
+    "sources": [
+      "powerpyx",
+      "gtabase",
+      "pmt"
+    ]
   },
   {
     "id": "money",
@@ -46,33 +79,89 @@
         "heading": "Best earners",
         "kind": "cards",
         "items": [
-          { "title": "Bank vaults", "text": "One large vault can hold over $200,000. Follow an armoured van to its bank and get in while the vault is open. Expect 4 stars: a fast motorbike is the easiest escape.", "tag": "Biggest payout", "unlock": "where-the-money-is", "link": "goal-vaults" },
-          { "title": "Randy's Wish List", "text": "Sports cars delivered in perfect condition pay $35,000 or more each.", "tag": "Great for cars", "unlock": "clonin-keys", "link": "randys-wish-list" },
-          { "title": "Bank jobs and payday loans", "text": "Rob the cash drawers and safes. The marked bills can only be sold once you have the Dye Pack Jammer from Credit Check.", "tag": "Steady", "unlock": "credit-check", "link": "goal-bank-jobs" },
-          { "title": "Jewellery stores and pawn shops", "text": "Loot the display cases and the back-room safe. Sell jewellery to Yasmani for the best rate.", "tag": "Steady", "unlock": "whats-in-the-bag", "link": "goal-smash-n-grabs" },
-          { "title": "Gang operations", "text": "Clear the yellow-icon hideouts for key loot and drugs. Tyrone pays the best rate for drugs.", "tag": "Also counts for 100%", "link": "goal-gang-ops" },
-          { "title": "Selling cars", "text": "Moses buys cars without trackers. Later in Chapter 3, any Pay 'n' Spray buys cars with a standard tracker for about $2,500.", "tag": "Easy", "unlock": "moses", "link": "goal-vehicles" },
-          { "title": "Stick-ups", "text": "Hold up a convenience store, fast food place or liquor store, grab the cash and go. Small but quick.", "tag": "Quick cash", "link": "goal-stick-ups" }
+          {
+            "title": "Bank vaults",
+            "text": "One large vault can hold over $200,000. Follow an armoured van to its bank and get in while the vault is open. Expect 4 stars: a fast motorbike is the easiest escape.",
+            "tag": "Biggest payout",
+            "unlock": "where-the-money-is",
+            "link": "goal-vaults"
+          },
+          {
+            "title": "Randy's Wish List",
+            "text": "Sports cars delivered in perfect condition pay $35,000 or more each.",
+            "tag": "Great for cars",
+            "unlock": "clonin-keys",
+            "link": "randys-wish-list"
+          },
+          {
+            "title": "Bank jobs and payday loans",
+            "text": "Rob the cash drawers and safes. The marked bills can only be sold once you have the Dye Pack Jammer from Credit Check.",
+            "tag": "Steady",
+            "unlock": "credit-check",
+            "link": "goal-bank-jobs"
+          },
+          {
+            "title": "Jewellery stores and pawn shops",
+            "text": "Loot the display cases and the back-room safe. Sell jewellery to Yasmani for the best rate.",
+            "tag": "Steady",
+            "unlock": "whats-in-the-bag",
+            "link": "goal-smash-n-grabs"
+          },
+          {
+            "title": "Gang operations",
+            "text": "Clear the yellow-icon hideouts for key loot and drugs. Tyrone pays the best rate for drugs.",
+            "tag": "Also counts for 100%",
+            "link": "goal-gang-ops"
+          },
+          {
+            "title": "Selling cars",
+            "text": "Moses buys cars without trackers. Later in Chapter 3, any Pay 'n' Spray buys cars with a standard tracker for about $2,500.",
+            "tag": "Easy",
+            "unlock": "moses",
+            "link": "goal-vehicles"
+          },
+          {
+            "title": "Stick-ups",
+            "text": "Hold up a convenience store, fast food place or liquor store, grab the cash and go. Small but quick.",
+            "tag": "Quick cash",
+            "link": "goal-stick-ups"
+          }
         ]
       },
       {
         "heading": "Where to sell",
         "kind": "list",
         "items": [
-          { "text": "Drugs: Tyrone pays the most.", "unlock": "tyrone" },
-          { "text": "Jewellery: Yasmani pays the most.", "unlock": "yasmani-jewelry-jobs" },
-          { "text": "Cars: Moses for tracker-free cars, Pay 'n' Spray for cars with a standard tracker.", "unlock": "moses" }
+          {
+            "text": "Drugs: Tyrone pays the most.",
+            "unlock": "tyrone"
+          },
+          {
+            "text": "Jewellery: Yasmani pays the most.",
+            "unlock": "yasmani-jewelry-jobs"
+          },
+          {
+            "text": "Cars: Moses for tracker-free cars, Pay 'n' Spray for cars with a standard tracker.",
+            "unlock": "moses"
+          }
         ]
       },
       {
         "heading": "Save some",
         "kind": "list",
         "items": [
-          { "text": "Keep money in Family Savings through the BuckMe app. A big balance matters for the best ending.", "unlock": "buck-me" }
+          {
+            "text": "Keep money in Family Savings through the BuckMe app. A big balance matters for the best ending.",
+            "unlock": "buck-me"
+          }
         ]
       }
     ],
-    "sources": ["powerpyx", "gtabase", "pmt"]
+    "sources": [
+      "powerpyx",
+      "gtabase",
+      "pmt"
+    ]
   },
   {
     "id": "roadmap",
@@ -83,18 +172,51 @@
         "heading": "The plan",
         "kind": "steps",
         "items": [
-          { "title": "Play the story with spare saves", "text": "Keep a manual save at the start and end of each chapter, and rotate the other slots. There's no mission replay." },
-          { "title": "Collect as you go", "text": "Scan cars with WAiNK, study animals with binoculars and meditate at purple-icon spots with your partner along. These fill up without extra effort.", "link": "#checklist" },
-          { "title": "Never skip time-limited missions", "text": "Do missables as soon as they appear, like Race Against Yago and Pick Up Shayna. Home lists them under \"Don't miss these\".", "link": "#progress" },
-          { "title": "Strangers & Freaks", "text": "Finish 8 of the questlines for the silver trophy. Not every questline counts: Moses, Tyrone, Yasmani, Andy, Billy and Eddie don't." },
-          { "title": "Heists once they open", "text": "Bank jobs and payday loans after Credit Check in Chapter 3. Vaults after That's Where the Money Is in Chapter 4: rob 5 for Maximum Withdrawal.", "unlock": "credit-check" },
-          { "title": "Finish the story", "text": "Then the in-game 100% checklist appears under Progress. After the credits you can return to just before the finale to see other endings." },
-          { "title": "Clean up for 100%", "text": "Work through the remaining requirements in free roam: shooting range golds, drone time trials, stunts and challenges. Leave challenges for last, since many complete along the way.", "link": "#checklist" },
-          { "title": "Trophy-only extras", "text": "Buy all 8 garages, steal a tank at Mile Zero Air Station, find the UFO, get both characters to max strength, and pick up the other one-off trophies.", "link": "#checklist" }
+          {
+            "title": "Play the story with spare saves",
+            "text": "Keep a manual save at the start and end of each chapter, and rotate the other slots. There's no mission replay."
+          },
+          {
+            "title": "Collect as you go",
+            "text": "Scan cars with WAiNK, study animals with binoculars and meditate at purple-icon spots with your partner along. These fill up without extra effort.",
+            "link": "#checklist"
+          },
+          {
+            "title": "Never skip time-limited missions",
+            "text": "Do missables as soon as they appear, like Race Against Yago and Pick Up Shayna. Home lists them under \"Don't miss these\".",
+            "link": "#progress"
+          },
+          {
+            "title": "Strangers & Freaks",
+            "text": "Finish 8 of the questlines for the silver trophy. Not every questline counts: Moses, Tyrone, Yasmani, Andy, Billy and Eddie don't."
+          },
+          {
+            "title": "Heists once they open",
+            "text": "Bank jobs and payday loans after Credit Check in Chapter 3. Vaults after That's Where the Money Is in Chapter 4: rob 5 for Maximum Withdrawal.",
+            "unlock": "credit-check"
+          },
+          {
+            "title": "Finish the story",
+            "text": "Then the in-game 100% checklist appears under Progress. After the credits you can return to just before the finale to see other endings."
+          },
+          {
+            "title": "Clean up for 100%",
+            "text": "Work through the remaining requirements in free roam: shooting range golds, drone time trials, stunts and challenges. Leave challenges for last, since many complete along the way.",
+            "link": "#checklist"
+          },
+          {
+            "title": "Trophy-only extras",
+            "text": "Buy all 8 garages, steal a tank at Mile Zero Air Station, find the UFO, get both characters to max strength, and pick up the other one-off trophies.",
+            "link": "#checklist"
+          }
         ]
       }
     ],
-    "sources": ["powerpyx", "gtabase", "pmt"]
+    "sources": [
+      "powerpyx",
+      "gtabase",
+      "pmt"
+    ]
   },
   {
     "id": "faq",
@@ -105,18 +227,252 @@
         "heading": "Questions",
         "kind": "qa",
         "items": [
-          { "q": "Can I replay missions?", "a": "No. There's no mission replay, so keep manual saves before big moments." },
-          { "q": "How many save slots are there?", "a": "15 manual save slots and 1 autosave." },
-          { "q": "Can I keep playing after the story?", "a": "Yes. Free roam carries on after the credits, and that's when the in-game 100% checklist appears." },
-          { "q": "Can I miss anything needed for 100%?", "a": "No. Every 100% requirement can still be done after the story. Some optional errands and side missions can be missed, but you don't need them." },
-          { "q": "Are there difficulty settings or New Game+?", "a": "No to both." },
-          { "q": "Do cheats affect trophies?", "a": "Yes. Using cheats switches off trophies and saving for that session." },
-          { "q": "How many trophies are there?", "a": "55: 46 bronze, 6 silver, 2 gold and the platinum. All can be earned offline." },
-          { "q": "How many endings are there?", "a": "Eight, decided by your choices and Jason and Lucia's relationship. See the Choices & endings guide.", "unlock": "protective-custody" },
-          { "q": "Where did Kenton go?", "a": "He's away from the end of Chapter 1 until between Chapters 2 and 3, then stays for the rest of the game.", "unlock": "island-dreams" }
+          {
+            "q": "Can I replay missions?",
+            "a": "No. There's no mission replay, so keep manual saves before big moments."
+          },
+          {
+            "q": "How many save slots are there?",
+            "a": "15 manual save slots and 1 autosave."
+          },
+          {
+            "q": "Can I keep playing after the story?",
+            "a": "Yes. Free roam carries on after the credits, and that's when the in-game 100% checklist appears."
+          },
+          {
+            "q": "Can I miss anything needed for 100%?",
+            "a": "No. Every 100% requirement can still be done after the story. Some optional errands and side missions can be missed, but you don't need them."
+          },
+          {
+            "q": "Are there difficulty settings or New Game+?",
+            "a": "No to both."
+          },
+          {
+            "q": "Do cheats affect trophies?",
+            "a": "Yes. Using cheats switches off trophies and saving for that session."
+          },
+          {
+            "q": "How many trophies are there?",
+            "a": "55: 46 bronze, 6 silver, 2 gold and the platinum. All can be earned offline."
+          },
+          {
+            "q": "How many endings are there?",
+            "a": "Eight, decided by your choices and Jason and Lucia's relationship. See the Choices & endings guide.",
+            "unlock": "protective-custody"
+          },
+          {
+            "q": "Where did Kenton go?",
+            "a": "He's away from the end of Chapter 1 until between Chapters 2 and 3, then stays for the rest of the game.",
+            "unlock": "island-dreams"
+          }
         ]
       }
     ],
-    "sources": ["powerpyx", "gtabase", "pmt"]
+    "sources": [
+      "powerpyx",
+      "gtabase",
+      "pmt"
+    ]
+  },
+  {
+    "id": "cheats",
+    "title": "Cheats",
+    "blurb": "How cheats work, what they switch off, and 17 confirmed codes.",
+    "sections": [
+      {
+        "heading": "How to enter a cheat",
+        "kind": "steps",
+        "items": [
+          {
+            "title": "Finish the story",
+            "text": "The Cheats list appears in the Progress menu after the credits. Each cheat then has its own unlock requirement, and a locked code does nothing."
+          },
+          {
+            "title": "Open your phone",
+            "text": "Press up on the D-pad."
+          },
+          {
+            "title": "Hold both bumpers",
+            "text": "Hold L1 + R1 on PS5, or LB + RB on Xbox."
+          },
+          {
+            "title": "Enter the code",
+            "text": "Press the directions on the D-pad. Codes are the same on PS5 and Xbox."
+          }
+        ]
+      },
+      {
+        "heading": "Before you use cheats",
+        "kind": "list",
+        "items": [
+          {
+            "text": "A cheat switches off trophies and saving until you quit to the menu. Save first."
+          },
+          {
+            "text": "Anything you do after using a cheat is lost when you quit, so keep cheat sessions apart from your 100% run."
+          },
+          {
+            "text": "Some cheats cancel each other out, so not every pair can be on at once."
+          }
+        ]
+      },
+      {
+        "heading": "Player",
+        "kind": "codes",
+        "items": [
+          {
+            "title": "$250,000",
+            "code": "URDLULDR",
+            "text": "Adds $250,000 straight away.",
+            "need": "Finish the story."
+          },
+          {
+            "title": "Unlimited Focus",
+            "code": "DUUDUDUDUR",
+            "text": "Your Focus meter never runs out.",
+            "need": "Finish the story."
+          },
+          {
+            "title": "Body armour",
+            "code": "DULUUUUUDD",
+            "text": "Gives you body armour.",
+            "need": "Complete 100 workouts."
+          },
+          {
+            "title": "Raise wanted level",
+            "code": "LDRDUDU",
+            "text": "Turns up the police heat on you.",
+            "need": "Lose a 3-star wanted level 25 times."
+          }
+        ]
+      },
+      {
+        "heading": "Combat",
+        "kind": "codes",
+        "items": [
+          {
+            "title": "Max ammo",
+            "code": "DURDLLUUDL",
+            "text": "Fills the ammo for every weapon you carry.",
+            "need": "Get bronze or better in 25 shooting range challenges."
+          },
+          {
+            "title": "Infinite ammo",
+            "code": "DURDLLUDDD",
+            "text": "Ammo never runs out.",
+            "need": "Get silver or better in 25 shooting range challenges."
+          },
+          {
+            "title": "No reload",
+            "code": "DURDLLUDDU",
+            "text": "Ammo never runs out and you never reload.",
+            "need": "Get gold in 25 shooting range challenges."
+          },
+          {
+            "title": "Attack force",
+            "code": "DULLRDDUD",
+            "text": "Shots and punches knock people flying.",
+            "need": "Finish the story."
+          },
+          {
+            "title": "Exploding balls",
+            "code": "DULLRDDUR",
+            "text": "Sports balls explode when they hit something.",
+            "need": "Hit 20 enemies with explosives."
+          },
+          {
+            "title": "Vehicle force",
+            "code": "DULLRDLUD",
+            "text": "People you hit with a vehicle go flying.",
+            "need": "Kill 25 enemies with a vehicle. Running over bystanders counts."
+          }
+        ]
+      },
+      {
+        "heading": "Vehicles",
+        "kind": "codes",
+        "items": [
+          {
+            "title": "Maibatsu Boomazoom",
+            "code": "LURDLLUL",
+            "text": "Spawns a Maibatsu Boomazoom.",
+            "need": "Complete 5 shopping challenges."
+          },
+          {
+            "title": "HVY Bulldozer",
+            "code": "LURDLRRD",
+            "text": "Spawns a bulldozer.",
+            "need": "Find the HVY Bulldozer so it shows in the Progress menu."
+          },
+          {
+            "title": "MTL Pumper",
+            "code": "LURDLRRU",
+            "text": "Spawns a fire truck.",
+            "need": "Not confirmed yet."
+          }
+        ]
+      },
+      {
+        "heading": "World and screen filters",
+        "kind": "codes",
+        "items": [
+          {
+            "title": "Cycle weather",
+            "code": "DRUDRUR",
+            "text": "Moves to the next type of weather each time.",
+            "need": "Finish the story."
+          },
+          {
+            "title": "Cataclysm",
+            "code": "DDURRULLRR",
+            "text": "Fills the world with murky smoke.",
+            "need": "Find Martha's Vamos so it shows in the Progress menu."
+          },
+          {
+            "title": "Dollhouse",
+            "code": "DDURRULLDR",
+            "text": "Bright colours and a narrow picture.",
+            "need": "Spend 8 hours with your partner."
+          },
+          {
+            "title": "Faded glory",
+            "code": "DDURRULLLR",
+            "text": "Makes the game look like an old colour TV.",
+            "need": "Rob 50 stores with your partner."
+          }
+        ]
+      },
+      {
+        "heading": "The other 44 cheats",
+        "kind": "cards",
+        "items": [
+          {
+            "title": "GTABase",
+            "text": "All 61 codes with each unlock requirement, grouped by type.",
+            "tag": "Full list",
+            "link": "https://gtabase.com/gta-6/gta-6-cheats-ps5-cheat-codes"
+          },
+          {
+            "title": "Vandal",
+            "text": "All 61 unlock requirements. Some codes are still marked as unconfirmed.",
+            "tag": "Full list",
+            "link": "https://vandal.elespanol.com/en/grand-theft-auto-6/gta-6-cheats.html"
+          }
+        ]
+      },
+      {
+        "heading": "Why only 17 here",
+        "kind": "list",
+        "items": [
+          {
+            "text": "GTA 6 has 61 cheats. We only list a code once two independent guides give exactly the same buttons. The rest are in the full lists above."
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "gtabase",
+      "vandal"
+    ]
   }
 ]

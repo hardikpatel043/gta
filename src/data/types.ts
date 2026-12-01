@@ -122,14 +122,18 @@ export interface GuideItem {
   a?: string;
   /** Entry id that has to be unlocked before this shows. */
   unlock?: string;
-  /** Entry id, or a #hash link inside the app. */
+  /** Entry id, a #hash link inside the app, or an https link. */
   link?: string;
+  /** Cheat code as D-pad letters: U, D, L, R. */
+  code?: string;
+  /** What it takes to unlock a cheat. */
+  need?: string;
 }
 
 export interface GuideData {
   id: string;
   title: string;
   blurb: string;
-  sections: { heading: string; kind: 'list' | 'steps' | 'cards' | 'qa'; items: GuideItem[] }[];
+  sections: { heading: string; kind: 'list' | 'steps' | 'cards' | 'qa' | 'codes'; items: GuideItem[] }[];
   sources: string[];
 }

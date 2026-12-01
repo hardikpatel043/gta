@@ -222,6 +222,21 @@ function GenericGuide({ g }: { g: GuideData }) {
                 ))}
               </ul>
             )}
+            {sec.kind === 'codes' && (
+              <ul className="flex flex-col gap-3">
+                {items.map((it) => (
+                  <li key={it.code} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
+                    <span className="font-display text-base font-bold">{it.title}</span>
+                    <span className="text-sm leading-relaxed">{it.text}</span>
+                    <Code code={it.code!} />
+                    <span className="text-sm text-muted">
+                      <span className="font-medium text-fg">Unlock: </span>
+                      {it.need}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
             {hidden > 0 && (
               <p className="text-xs text-muted">
                 {hidden} more {hidden === 1 ? 'tip unlocks' : 'tips unlock'} as you progress.
@@ -230,13 +245,49 @@ function GenericGuide({ g }: { g: GuideData }) {
           </section>
         );
       })}
-      <p className="text-xs text-muted">Based on PowerPyx, GTABase and our checklist research, written in our own words.</p>
+      <p className="text-xs text-muted">{credit(g.sources)}</p>
     </article>
+  );
+}
+
+const SOURCE_NAME: Record<string, string> = { powerpyx: 'PowerPyx', gtabase: 'GTABase', vandal: 'Vandal', pmt: 'our checklist research' };
+
+function credit(sources: string[]) {
+  const names = sources.map((x) => SOURCE_NAME[x] ?? x);
+  const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
+  return `Based on ${list}, written in our own words.`;
+}
+
+const ARROW: Record<string, { sym: string; word: string }> = {
+  U: { sym: '↑', word: 'up' },
+  D: { sym: '↓', word: 'down' },
+  L: { sym: '←', word: 'left' },
+  R: { sym: '→', word: 'right' },
+};
+
+/** A D-pad sequence as large arrow keys, read out as words for screen readers. */
+function Code({ code }: { code: string }) {
+  const keys = code.split('');
+  return (
+    <span role="img" aria-label={`Code: ${keys.map((k) => ARROW[k].word).join(', ')}`} className="flex flex-wrap gap-1.5">
+      {keys.map((k, i) => (
+        <span key={i} aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-bg text-lg font-bold text-accent">
+          {ARROW[k].sym}
+        </span>
+      ))}
+    </span>
   );
 }
 
 function ItemLink({ link }: { link?: string }) {
   if (!link) return null;
+  if (link.startsWith('http')) {
+    return (
+      <a href={link} target="_blank" rel="noopener noreferrer" className="text-sm font-bold text-accent">
+        Open {new URL(link).hostname.replace('www.', '')} ↗
+      </a>
+    );
+  }
   const to = link.startsWith('#') ? link : href.item(link);
   const label = link === '#checklist' ? 'Open the checklist' : link === '#progress' ? 'See what not to miss' : 'Open in the checklist';
   return (
