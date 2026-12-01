@@ -25,11 +25,13 @@ function matches(e: Entry, q: string, f: Filter, s: State) {
   return hay.includes(q);
 }
 
-export default function Checklist() {
+/** Sections folded at first so the page stays short; searching opens them. */
+const START_CLOSED = { heists: true, activities: true, collections: true, places: true, weapons: true, trophies: true };
+
+export default function Checklist({ query, onClearQuery }: { query: string; onClearQuery: () => void }) {
   const s = useProgress();
-  const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
-  const [closed, setClosed] = useState<Record<string, boolean>>({});
+  const [closed, setClosed] = useState<Record<string, boolean>>(START_CLOSED);
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const q = query.trim().toLowerCase();
 
@@ -47,21 +49,23 @@ export default function Checklist() {
   let shownTotal = 0;
 
   return (
-    <div className="flex flex-col gap-5">
-      <h1 className="font-display text-2xl font-bold">Checklist</h1>
+    <div id="checklist" className="flex scroll-mt-20 flex-col gap-5">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="font-display text-xl font-bold">Checklist</h2>
+        <a href={href.home} className="text-sm font-bold text-accent">
+          Map ↑
+        </a>
+      </div>
 
       <div className="flex flex-col gap-3">
-        <label htmlFor="search" className="sr-only">
-          Search the checklist
-        </label>
-        <input
-          id="search"
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search missions, places, tips"
-          className="w-full rounded-xl border border-line bg-surface px-4 py-3 text-base text-fg placeholder:text-muted focus:border-accent focus:outline-none"
-        />
+        {q && (
+          <p className="flex flex-wrap items-center gap-x-3 text-sm text-muted">
+            Showing matches for "{query.trim()}"
+            <button type="button" onClick={onClearQuery} className="font-bold text-accent">
+              Clear search
+            </button>
+          </p>
+        )}
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter">
           {FILTERS.map((f) => (
             <button

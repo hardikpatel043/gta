@@ -2,19 +2,15 @@ import { useEffect } from 'react';
 import { useProgress } from './lib/progress';
 import { href, useRoute, type Route } from './lib/router';
 import { chapterLabel } from './data/meta';
-import Home from './pages/Home';
-import Checklist from './pages/Checklist';
 import Item from './pages/Item';
-import MapPage from './pages/MapPage';
+import Main from './pages/Main';
 import Prefs from './pages/Prefs';
 import Tree from './pages/Tree';
 import { ConfirmSheet, UnlockedSheet } from './components/Sheets';
 
 const TABS: { page: Route['page']; label: string; href: string; icon: string }[] = [
-  { page: 'map', label: 'Map', href: href.home, icon: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14' },
-  { page: 'checklist', label: 'Checklist', href: href.checklist, icon: 'M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11' },
+  { page: 'map', label: 'Home', href: href.home, icon: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14' },
   { page: 'tree', label: 'Story', href: href.tree, icon: 'M6 3v18M6 7h8a3 3 0 010 6H6M6 13h10a3 3 0 010 6H6' },
-  { page: 'progress', label: 'Progress', href: href.progress, icon: 'M5 20v-8M12 20V5M19 20v-11M3 20h18' },
   { page: 'prefs', label: 'Settings', href: href.prefs, icon: 'M12 15a3 3 0 100-6 3 3 0 000 6zM4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4' },
 ];
 
@@ -36,7 +32,7 @@ export default function App() {
     else root.setAttribute('data-vt-theme', theme);
   }, [theme]);
 
-  const active = route.page === 'item' ? 'checklist' : route.page;
+  const active = route.page === 'item' ? 'map' : route.page;
 
   return (
     <div className="min-h-full pb-[calc(72px+env(safe-area-inset-bottom,0px))] md:pb-10">
@@ -70,10 +66,8 @@ export default function App() {
 
       <main className="gutter">
         <div className={`mx-auto py-5 ${route.page === 'map' ? 'max-w-[72rem]' : 'max-w-[44rem]'}`}>
-          {route.page === 'progress' && <Home />}
-          {route.page === 'checklist' && <Checklist />}
           {route.page === 'item' && <Item id={route.id} />}
-          {route.page === 'map' && <MapPage spot={route.spot} />}
+          {route.page === 'map' && <Main spot={route.spot} anchor={route.anchor} />}
           {route.page === 'prefs' && <Prefs />}
           {route.page === 'tree' && <Tree />}
           <footer className="mt-12 border-t border-line pt-4 text-xs text-muted">
@@ -92,7 +86,7 @@ export default function App() {
           paddingRight: 'env(safe-area-inset-right, 0px)',
         }}
       >
-        <div className="grid grid-cols-5">
+        <div className="grid grid-cols-3">
           {TABS.map((t) => (
             <a
               key={t.page}

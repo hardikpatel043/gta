@@ -50,11 +50,18 @@ interface Spot {
   entries: Entry[];
 }
 
-export default function MapPage({ spot: routeSpot }: { spot?: string }) {
+export default function MapPage({
+  spot: routeSpot,
+  query,
+  onQuery,
+}: {
+  spot?: string;
+  query: string;
+  onQuery: (q: string) => void;
+}) {
   const s = useProgress();
   const [layers, setLayers] = useState<Set<Category>>(() => new Set(LAYERS.map((l) => l.id)));
   const [hideDone, setHideDone] = useState(false);
-  const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<string | undefined>(routeSpot);
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
@@ -111,6 +118,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
       zoomSnap: 0.25,
       zoomDelta: 0.5,
       attributionControl: false,
+      scrollWheelZoom: false,
       maxBounds: L.latLngBounds(toLatLng(-200, MAP_H + 200), toLatLng(MAP_W + 200, -200)),
       maxBoundsViscosity: 0.8,
     });
@@ -128,6 +136,8 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
     }).addTo(m);
     m.fitBounds(boxBounds([60, 60, MAP_W - 60, MAP_H - 60]));
     pins.current = L.layerGroup().addTo(m);
+    m.on('click', () => m.scrollWheelZoom.enable());
+    m.on('mouseout', () => m.scrollWheelZoom.disable());
     map.current = m;
     setZoom(m.getZoom());
     m.on('zoomend', () => setZoom(m.getZoom()));
@@ -206,7 +216,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
 
   function focus(spotId: string) {
     setSelected(spotId);
-    setQuery('');
+    onQuery('');
     const p = PLACE_BY_ID[spotId];
     const m = map.current;
     if (p && m) {
@@ -246,8 +256,8 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
             id="map-search"
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Find a mission or place"
+            onChange={(e) => onQuery(e.target.value)}
+            placeholder="Search missions, places, tips"
             className="w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-base text-fg placeholder:text-muted focus:border-accent focus:outline-none"
           />
           {q && (
@@ -331,14 +341,19 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
       <div
         ref={el}
         className="vt-map w-full overflow-hidden rounded-2xl border border-line"
-        style={{ height: 'max(200px, calc(100dvh - 352px - env(safe-area-inset-bottom, 0px)))' }}
+        style={{ height: 'clamp(260px, 56dvh, 560px)' }}
         role="region"
         aria-label="Map of Leonida"
       />
+      <div className="flex items-start justify-between gap-3">
       <p className="text-xs text-muted">
         {showAll && 'Showing everything: locked places are dimmed and stay unnamed until you unlock them. '}
-        {MAP_CREDIT} Pinch or scroll to zoom, tap a pin to see what's there.
+        {MAP_CREDIT} Pinch to zoom (on a computer, click the map first), tap a pin to see what's there.
       </p>
+        <a href={href.checklist} className="shrink-0 rounded-full border border-line px-3 py-1 text-xs font-bold text-accent">
+          Checklist ↓
+        </a>
+      </div>
 
       {sel && (
         <div
@@ -412,7 +427,7 @@ function MapSummary({ s, onNext }: { s: View; onNext: (e: Entry) => void }) {
   return (
     <div className="flex flex-col rounded-2xl border border-line bg-surface">
       <div className="flex items-center gap-3 px-3 py-2">
-        <a href={href.progress} className="flex shrink-0 flex-col items-center leading-none" aria-label={`${pct}% done. Open your progress`}>
+        <a href={href.checklist} className="flex shrink-0 flex-col items-center leading-none" aria-label={`${pct}% done. Open the checklist`}>
           <span className="num font-display text-xl font-bold">
             {pct}
             <span className="text-sm text-accent">%</span>

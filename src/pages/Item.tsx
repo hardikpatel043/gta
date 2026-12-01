@@ -4,7 +4,7 @@ import { MAP_H, MAP_URL, MAP_W } from '../map/basemap';
 import { REGIONS, SECTIONS, chapterLabel } from '../data/meta';
 import type { Entry } from '../data/types';
 import { useProgress } from '../lib/progress';
-import { href } from '../lib/router';
+import { goBack, href } from '../lib/router';
 import { isVisible, unlockHint } from '../lib/visibility';
 import { CheckButton, EntryTags, cap, lostAfterText } from '../components/ui';
 
@@ -33,8 +33,8 @@ export default function Item({ id }: { id: string }) {
   if (!isVisible(e, s) && !peek) {
     return (
       <div className="flex flex-col gap-4">
-        <a href={href.checklist} className="text-sm text-muted">
-          ← Checklist
+        <a href={href.checklist} onClick={goBack} className="text-sm text-muted">
+          ← Back
         </a>
         <div className="flex flex-col gap-3 rounded-2xl border border-dashed border-line p-5">
           <p className="font-display text-lg font-bold">Locked for now</p>
@@ -69,8 +69,8 @@ export default function Item({ id }: { id: string }) {
 
   return (
     <article className="flex flex-col gap-6">
-      <a href={href.checklist} className="text-sm text-muted">
-        ← Checklist
+      <a href={href.checklist} onClick={goBack} className="text-sm text-muted">
+        ← Back
       </a>
 
       <header className="flex flex-col gap-3">

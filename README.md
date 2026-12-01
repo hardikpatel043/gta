@@ -28,6 +28,6 @@ Progress is stored per browser and per domain, so the live site starts empty: mo
 - `src/data/places.json`: map spots (x/y in pixels on the 1467 x 2048 map image). Entries point to a spot with `"spot"`.
 - `public/maps/`: the official Leonida map (artwork © Rockstar Games): sharp tiles in `tiles/` and a low-res `leonida.jpg` placeholder. Rebuild tiles with `python3 scripts/make-tiles.py <Leonida_Map_Poster_Printable.jpg>` (needs Pillow).
 - `src/map/basemap.ts`: map size, tile URL, credit and region boxes.
-- `src/pages/`: Home, Checklist, Item, Map, Settings.
+- `src/pages/`: Main (Home: map + highlights + checklist on one page), Tree (Story tab), Item, Settings.
 
 Unofficial fan project, not affiliated with Rockstar Games or Take-Two Interactive.
