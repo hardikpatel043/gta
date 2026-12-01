@@ -362,6 +362,139 @@
     ]
   },
   {
+    "id": "characters",
+    "title": "Characters",
+    "blurb": "Who's who in Leonida. New faces appear here as you reach them in the story.",
+    "sections": [
+      {
+        "heading": "The two leads",
+        "kind": "people",
+        "items": [
+          {
+            "title": "Jason Duval",
+            "tag": "Playable",
+            "text": "Raised around hustlers, he tried the Army to straighten out, then drifted back to running jobs for smugglers in the Leonida Keys. He wants an easy life and never quite gets one.",
+            "link": "gone-fishing"
+          },
+          {
+            "title": "Lucia Caminos",
+            "tag": "Playable",
+            "text": "Her father taught her to fight almost before she could walk, and fighting for her family put her in prison. Now she's out, she wants the good life her mum has dreamed of since they left Liberty City.",
+            "link": "prologue"
+          }
+        ]
+      },
+      {
+        "heading": "Main cast",
+        "kind": "people",
+        "items": [
+          {
+            "title": "Cal Hampton",
+            "tag": "Jason's best friend",
+            "text": "A laid-back conspiracy buff who hangs around Brian's boat yard. His idea of a good night is a few beers and the Coast Guard radio. He also challenges Jason to a fishing contest.",
+            "link": "gone-fishing",
+            "unlock": "gone-fishing"
+          },
+          {
+            "title": "Brian Heder",
+            "tag": "Jason's landlord",
+            "text": "An old-school smuggler who still runs product through his boat yard with his wife Lori. Jason lives in one of his houses rent-free, as long as he does Brian's dirty work.",
+            "link": "gone-fishing",
+            "unlock": "gone-fishing"
+          },
+          {
+            "title": "Dre'Quan Priest",
+            "tag": "Music hustler",
+            "text": "Jason's old school friend. He sold on the street to get by, but music was always the plan. He runs Only Raw Records and helps the pair make the move to Vice City.",
+            "link": "prepare-for-vice-city",
+            "unlock": "prepare-for-vice-city"
+          },
+          {
+            "title": "Boobie Ike",
+            "tag": "Vice City legend",
+            "text": "Turned his street years into real estate, a strip club and a recording studio. All smiles until it's time to talk business.",
+            "link": "welcome-to-vice-city",
+            "unlock": "welcome-to-vice-city"
+          },
+          {
+            "title": "Raul Bautista",
+            "tag": "Bank robber",
+            "text": "A confident, charming veteran of big scores who's always looking for new talent. His taste for risk raises the stakes on every job.",
+            "link": "car-service",
+            "unlock": "car-service"
+          },
+          {
+            "title": "Real Dimez",
+            "tag": "Rap duo",
+            "text": "Bae-Luxe and Roxy, friends since high school, who turned shaking down dealers into rap hits and a huge social media following. They're signed to Dre'Quan's label.",
+            "link": "top-billing",
+            "unlock": "top-billing"
+          }
+        ]
+      },
+      {
+        "heading": "Contacts and side quests",
+        "kind": "people",
+        "items": [
+          {
+            "title": "Shirley",
+            "tag": "Neighbour",
+            "text": "Jason's neighbour in Key Lento. She has a couple of errands for him, and they expire during Chapter 1.",
+            "link": "shirley-rum",
+            "unlock": "pipework"
+          },
+          {
+            "title": "Kenton",
+            "tag": "Treasure hunter",
+            "text": "Takes Jason diving and starts the shipwreck treasure hunts. He's away for a while after Chapter 1, then back for good.",
+            "link": "goal-kenton-sets",
+            "unlock": "island-dreams"
+          },
+          {
+            "title": "Moses",
+            "tag": "Mechanic",
+            "text": "Runs a garage in Port Gellhorn. He buys cars with no tracker and registers stolen cars for a fee.",
+            "link": "fence-moses",
+            "unlock": "moses"
+          },
+          {
+            "title": "Bret",
+            "tag": "Hunter",
+            "text": "Jason only. Bret hands out target decks of animals to hunt in Lummox County.",
+            "link": "goal-target-decks",
+            "unlock": "veteran-hunted"
+          },
+          {
+            "title": "Tyrone",
+            "tag": "Drug buyer",
+            "text": "Jason goes to him looking for work. He also pays the best rate for drugs.",
+            "link": "fence-tyrone",
+            "unlock": "tyrone"
+          },
+          {
+            "title": "Yasmani",
+            "tag": "Jewellery jobs",
+            "text": "Sets up jewellery store jobs, and pays the best rate for jewellery.",
+            "link": "fence-yasmani",
+            "unlock": "yasmani-jewelry-jobs"
+          },
+          {
+            "title": "Randy",
+            "tag": "Car fence",
+            "text": "Deals in stolen high-end cars in Vice City. His Wish List pays the most of any car buyer.",
+            "link": "randys-wish-list",
+            "unlock": "clonin-keys"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "gtabase",
+      "gtaboss",
+      "pmt"
+    ]
+  },
+  {
     "id": "roadmap",
     "title": "Platinum roadmap",
     "blurb": "All 55 trophies in a sensible order, in one playthrough.",

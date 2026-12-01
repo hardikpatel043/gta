@@ -134,6 +134,6 @@ export interface GuideData {
   id: string;
   title: string;
   blurb: string;
-  sections: { heading: string; kind: 'list' | 'steps' | 'cards' | 'qa' | 'codes'; items: GuideItem[] }[];
+  sections: { heading: string; kind: 'list' | 'steps' | 'cards' | 'qa' | 'codes' | 'people'; items: GuideItem[] }[];
   sources: string[];
 }

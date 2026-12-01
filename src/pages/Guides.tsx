@@ -225,6 +225,27 @@ function GenericGuide({ g }: { g: GuideData }) {
                 ))}
               </ul>
             )}
+            {sec.kind === 'people' && (
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {items.map((it) => (
+                  <li key={it.title} className="flex gap-3 rounded-2xl border border-line bg-surface p-4">
+                    <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent font-display text-sm font-bold text-accent-fg">
+                      {initials(it.title!)}
+                    </span>
+                    <span className="flex min-w-0 flex-1 flex-col gap-1">
+                      <span className="font-display text-base font-bold leading-tight">{it.title}</span>
+                      <span className="text-xs font-bold uppercase tracking-wide text-accent">{it.tag}</span>
+                      <span className="pt-1 text-sm leading-relaxed">{it.text}</span>
+                      {it.link && BY_ID[it.link] && (
+                        <a href={href.item(it.link)} className="pt-1 text-sm font-bold text-accent">
+                          {BY_ID[it.link].category === 'story' ? `First seen in ${BY_ID[it.link].name}` : BY_ID[it.link].name} →
+                        </a>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
             {sec.kind === 'codes' && (
               <ul className="flex flex-col gap-3">
                 {items.map((it) => (
@@ -254,6 +275,11 @@ function GenericGuide({ g }: { g: GuideData }) {
 }
 
 const SOURCE_NAME: Record<string, string> = { powerpyx: 'PowerPyx', gtabase: 'GTABase', vandal: 'Vandal', gtaboss: 'GTA Boss', pmt: 'our checklist research' };
+
+function initials(name: string) {
+  const words = name.split(' ').filter(Boolean);
+  return (words.length > 1 ? words[0][0] + words[1][0] : name[0]).toUpperCase();
+}
 
 function credit(sources: string[]) {
   const names = sources.map((x) => SOURCE_NAME[x] ?? x);

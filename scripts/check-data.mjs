@@ -58,7 +58,8 @@ for (const c of ch.choices) {
 if (!ids.has(ch.endings.mission)) errors.push('choices.json: endings mission is not an entry');
 const guides = JSON.parse(readFileSync(new URL('guides.json', dir), 'utf8'));
 for (const g of guides) for (const sec of g.sections) for (const it of sec.items) {
-  if (!['list', 'steps', 'cards', 'qa', 'codes'].includes(sec.kind)) errors.push(`guides.json:${g.id} bad kind "${sec.kind}"`);
+  if (!['list', 'steps', 'cards', 'qa', 'codes', 'people'].includes(sec.kind)) errors.push(`guides.json:${g.id} bad kind "${sec.kind}"`);
+  if (sec.kind === 'people' && (!it.title || !it.tag || !it.text || !ids.has(it.link))) errors.push(`guides.json:${g.id} person "${it.title}" needs title, tag, text and an entry link`);
   if (sec.kind === 'codes' && (!/^[UDLR]{4,12}$/.test(it.code ?? '') || !it.title || !it.need)) errors.push(`guides.json:${g.id} code "${it.title}" needs title, need and a U/D/L/R code`);
   if (it.unlock && !ids.has(it.unlock)) errors.push(`guides.json:${g.id} unlock "${it.unlock}" is not an entry`);
   if (it.link && !it.link.startsWith('#') && !it.link.startsWith('https://') && !ids.has(it.link)) errors.push(`guides.json:${g.id} link "${it.link}" is not an entry`);
