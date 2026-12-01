@@ -7,11 +7,13 @@ import Checklist from './pages/Checklist';
 import Item from './pages/Item';
 import MapPage from './pages/MapPage';
 import Prefs from './pages/Prefs';
+import Tree from './pages/Tree';
 
 const TABS: { page: Route['page']; label: string; href: string; icon: string }[] = [
   { page: 'home', label: 'Home', href: href.home, icon: 'M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z' },
   { page: 'checklist', label: 'Checklist', href: href.checklist, icon: 'M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11' },
   { page: 'map', label: 'Map', href: href.map(), icon: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14' },
+  { page: 'tree', label: 'Story', href: href.tree, icon: 'M6 3v18M6 7h8a3 3 0 010 6H6M6 13h10a3 3 0 010 6H6' },
   { page: 'prefs', label: 'Settings', href: href.prefs, icon: 'M12 15a3 3 0 100-6 3 3 0 000 6zM4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4' },
 ];
 
@@ -72,6 +74,7 @@ export default function App() {
           {route.page === 'item' && <Item id={route.id} />}
           {route.page === 'map' && <MapPage spot={route.spot} />}
           {route.page === 'prefs' && <Prefs />}
+          {route.page === 'tree' && <Tree />}
           <footer className="mt-12 border-t border-line pt-4 text-xs text-muted">
             ViceTrack is an unofficial fan site, not affiliated with Rockstar Games or Take-Two Interactive. Game names
             belong to their owners. Progress is saved on this device only.
@@ -88,7 +91,7 @@ export default function App() {
           paddingRight: 'env(safe-area-inset-right, 0px)',
         }}
       >
-        <div className="grid grid-cols-4">
+        <div className="grid grid-cols-5">
           {TABS.map((t) => (
             <a
               key={t.page}

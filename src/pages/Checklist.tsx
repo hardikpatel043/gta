@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { Entry } from '../data/types';
 import { ENTRIES } from '../data';
-import { REGIONS, SECTIONS, chapterLabel } from '../data/meta';
+import { CHAPTER_NOTES, REGIONS, SECTIONS, chapterLabel } from '../data/meta';
 import { useProgress, type State } from '../lib/progress';
 import { href } from '../lib/router';
 import { countDone, isVisible } from '../lib/visibility';
@@ -14,14 +14,6 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: 'done', label: 'Done' },
   { id: 'missable', label: 'Missable' },
 ];
-
-const CHAPTER_NOTES: Record<number, string> = {
-  1: 'Missions 3 to 6 can be played in any order. Tourist Trap is the point of no return: make a manual save and clear your Chapter 1 missables before it.',
-  2: 'Many Chapter 2 missions open at the same time, so your order may differ. Checking Out is the point of no return.',
-  3: 'Several storylines run side by side in Vice City, so your order may differ. Race Against Yago is time-limited: do it as soon as it appears.',
-  4: 'Raul, Kordell, Dre\'Quan and Andrea storylines run side by side. Sunset is the point of no return. Pilot Pete\'s jobs open after Pool Day.',
-  5: 'Make a manual save before the last missions: your choices there decide the ending. After the credits the in-game 100% checklist appears.',
-};
 
 function matches(e: Entry, q: string, f: Filter, s: State) {
   if (f === 'todo' && s.done[e.id]) return false;

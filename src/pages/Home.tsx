@@ -62,7 +62,12 @@ export default function Home() {
 
       {next && (
         <section className="flex flex-col gap-2">
-          <h2 className="eyebrow">Next story mission</h2>
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="eyebrow">Next story mission</h2>
+            <a href={href.tree} className="text-sm font-bold text-accent">
+              Mission Tree
+            </a>
+          </div>
           <div className="flex items-start gap-3 rounded-2xl border border-line bg-surface p-4">
             <CheckButton entry={next} done={false} />
             <a href={href.item(next.id)} className="min-w-0 flex-1">
