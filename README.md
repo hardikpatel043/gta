@@ -12,6 +12,15 @@ npm run build          # site for hosting -> dist/
 npm run build:single   # one self-contained HTML file -> dist-single/index.html
 ```
 
+## Deploy
+
+Static site, no server needed. `npm run build` checks the data, type-checks and writes `dist/`.
+
+- **Vercel** (recommended): import the GitHub repo; `vercel.json` sets the build. Every push redeploys.
+- **Netlify**: import the repo; `netlify.toml` sets the build.
+
+Progress is stored per browser and per domain, so the live site starts empty: move progress with Settings > Copy my code.
+
 ## Where things live
 
 - `src/data/*.json`: the content. One entry per mission, collectible, activity or trophy (fields in `src/data/types.ts`).

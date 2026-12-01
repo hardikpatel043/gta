@@ -126,4 +126,5 @@ Footer on every page: unofficial fan site note, map credit, "Report a mistake" l
 
 - [x] Map decided: official Leonida map (owner-supplied)
 - [ ] Check `vicetrack.app` / alternatives availability before buying a domain
-- [ ] Choose host (Vercel vs Netlify) at deploy time
+- [x] Deploy config ready: vercel.json (recommended) and netlify.toml; build runs the data check first
+- [ ] Owner: create the Vercel project from the GitHub repo (steps in the chat / README)
