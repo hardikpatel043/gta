@@ -118,6 +118,15 @@ Footer on every page: unofficial fan site note, map credit, "Report a mistake" l
 - Ticking out of order offers to tick the missing earlier steps; unticking offers to untick what depends on it. Each tick shows what it unlocked.
 - Missables whose deadline has passed show as Missed.
 
+## 6c. GTA 6 hub (phase 2)
+
+Tabs: Home · Story · Watch · Guides (added with the first guide) · Settings. Everything in our own words, checked against 2+ sources; videos only embedded/linked, never copied.
+
+1. ✅ **Watch**: top 10 GTA 6 playthroughs by views (one per creator, any language, language filter) plus a full-story single video; plays in the page on the live site, links out in the preview. Mission pages get a "Watch this mission" YouTube search link (the top videos have no chapter markers, so no exact timestamps yet). Data in `src/data/videos.json`, views dated.
+2. Walkthroughs for every mission, then Choices & endings.
+3. Cheats, Money guide, Platinum roadmap, Beginner tips, FAQ.
+4. Vehicles database, Characters, News & updates.
+
 ## 7. Risks & mitigations
 
 | Risk | Mitigation |

@@ -13,6 +13,7 @@ export type Route =
   | { page: 'map'; spot?: string; anchor?: Anchor }
   | { page: 'prefs' }
   | { page: 'tree' }
+  | { page: 'watch' }
   | { page: 'item'; id: string };
 
 function parse(hash: string): Route {
@@ -22,6 +23,7 @@ function parse(hash: string): Route {
   if (h.startsWith('map-')) return { page: 'map', spot: h.slice(4) };
   if (h === 'prefs') return { page: 'prefs' };
   if (h === 'tree') return { page: 'tree' };
+  if (h === 'watch') return { page: 'watch' };
   if (h.startsWith('item-')) return { page: 'item', id: h.slice(5) };
   return { page: 'map' };
 }
@@ -76,6 +78,7 @@ export const href = {
   prefs: '#prefs',
   progress: '#progress',
   tree: '#tree',
+  watch: '#watch',
   item: (id: string) => `#item-${id}`,
 };
 

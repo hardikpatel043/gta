@@ -5,6 +5,7 @@ import { REGIONS, SECTIONS, chapterLabel } from '../data/meta';
 import type { Entry } from '../data/types';
 import { useProgress } from '../lib/progress';
 import { goBack, href } from '../lib/router';
+import { missionSearchUrl } from '../lib/youtube';
 import { isVisible, unlockHint } from '../lib/visibility';
 import { CheckButton, EntryTags, cap, lostAfterText } from '../components/ui';
 
@@ -98,6 +99,21 @@ export default function Item({ id }: { id: string }) {
       )}
 
       {e.tip && <p className="text-base leading-relaxed">{e.tip}</p>}
+
+      {(e.category === 'story' || e.category === 'side') && (
+        <a
+          href={missionSearchUrl(e.name)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-3"
+        >
+          <span className="min-w-0">
+            <span className="block font-medium">Watch this mission</span>
+            <span className="block text-xs text-muted">Walkthrough videos on YouTube</span>
+          </span>
+          <span className="shrink-0 text-sm font-bold text-accent">YouTube ↗</span>
+        </a>
+      )}
 
       {facts.length > 0 && (
         <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 text-sm">

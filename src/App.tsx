@@ -6,11 +6,13 @@ import Item from './pages/Item';
 import Main from './pages/Main';
 import Prefs from './pages/Prefs';
 import Tree from './pages/Tree';
+import Watch from './pages/Watch';
 import { ConfirmSheet, UnlockedSheet } from './components/Sheets';
 
 const TABS: { page: Route['page']; label: string; href: string; icon: string }[] = [
   { page: 'map', label: 'Home', href: href.home, icon: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14' },
   { page: 'tree', label: 'Story', href: href.tree, icon: 'M6 3v18M6 7h8a3 3 0 010 6H6M6 13h10a3 3 0 010 6H6' },
+  { page: 'watch', label: 'Watch', href: href.watch, icon: 'M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v11a2.5 2.5 0 01-2.5 2.5h-11A2.5 2.5 0 014 17.5zM10 9v6l5-3z' },
   { page: 'prefs', label: 'Settings', href: href.prefs, icon: 'M12 15a3 3 0 100-6 3 3 0 000 6zM4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4' },
 ];
 
@@ -70,6 +72,7 @@ export default function App() {
           {route.page === 'map' && <Main spot={route.spot} anchor={route.anchor} />}
           {route.page === 'prefs' && <Prefs />}
           {route.page === 'tree' && <Tree />}
+          {route.page === 'watch' && <Watch />}
           <footer className="mt-12 border-t border-line pt-4 text-xs text-muted">
             ViceTrack is an unofficial fan site, not affiliated with Rockstar Games or Take-Two Interactive. Game names
             belong to their owners. Progress is saved on this device only.
@@ -86,7 +89,7 @@ export default function App() {
           paddingRight: 'env(safe-area-inset-right, 0px)',
         }}
       >
-        <div className="grid grid-cols-3">
+        <div className="grid grid-cols-4">
           {TABS.map((t) => (
             <a
               key={t.page}

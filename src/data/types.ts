@@ -81,3 +81,19 @@ export interface Place {
   /** True when the spot is an estimate (the official map doesn't label it). */
   approx?: boolean;
 }
+
+/** A YouTube video shown on the Watch tab. Played from YouTube, never copied. */
+export interface Video {
+  /** YouTube video id (11 characters). */
+  id: string;
+  creator: string;
+  channelId: string;
+  title: string;
+  lang: string;
+  kind: 'stream' | 'series' | 'video' | 'full';
+  /** View count when the list was made (see VIDEOS_AS_OF). */
+  views: number;
+  seconds: number;
+  /** Position in the top 10, by views. */
+  rank?: number;
+}

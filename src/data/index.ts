@@ -1,4 +1,5 @@
-import type { Entry, Place } from './types';
+import type { Entry, Place, Video } from './types';
+import videos from './videos.json';
 import chapter1 from './chapter1.json';
 import chapter2 from './chapter2.json';
 import chapter3 from './chapter3.json';
@@ -31,3 +32,7 @@ export const STORY = ENTRIES.filter((e) => e.category === 'story').sort(
 
 export const PLACES: Place[] = places as Place[];
 export const PLACE_BY_ID: Record<string, Place> = Object.fromEntries(PLACES.map((p) => [p.id, p]));
+
+/** Watch tab: top GTA 6 playthroughs by views, checked on this date. */
+export const VIDEOS: Video[] = videos as Video[];
+export const VIDEOS_AS_OF = '2026-12-01';

@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 const CATS = new Set(['story','side','activity','collectible','secret','weapon','garage','safehouse','fence','animal','shop','transit','heist','trophy']);
 const REGIONS = new Set(['mount-kalaga','port-gellhorn','ambrosia','vice-city','grassrivers','leonida-keys']);
 const dir = new URL('../src/data/', import.meta.url);
-const entries = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'places.json')
+const entries = readdirSync(dir).filter((f) => f.endsWith('.json') && !['places.json', 'videos.json'].includes(f))
   .flatMap((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')).map((e) => ({ ...e, _file: f })));
 
 const errors = [];
@@ -36,5 +36,14 @@ for (const p of places) {
   if (!(p.x >= 0 && p.x <= 1467 && p.y >= 0 && p.y <= 2048)) errors.push(`places.json:${p.id} outside the map`);
 }
 for (const e of entries) if (e.spot && !placeIds.has(e.spot)) errors.push(`${e._file}:${e.id} unknown spot "${e.spot}"`);
+const videos = JSON.parse(readFileSync(new URL('videos.json', dir), 'utf8'));
+const vids = new Set();
+for (const v of videos) {
+  if (!/^[A-Za-z0-9_-]{11}$/.test(v.id ?? '')) errors.push(`videos.json:${v.id} bad YouTube id`);
+  if (vids.has(v.id)) errors.push(`videos.json:${v.id} duplicate`);
+  vids.add(v.id);
+  if (!v.creator || !v.title || !v.lang) errors.push(`videos.json:${v.id} missing creator/title/lang`);
+  if (!['stream', 'series', 'video', 'full'].includes(v.kind)) errors.push(`videos.json:${v.id} bad kind`);
+}
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log(`OK: ${entries.length} entries, ${places.length} places`);
+console.log(`OK: ${entries.length} entries, ${places.length} places, ${videos.length} videos`);
