@@ -19,6 +19,24 @@
   --danger: #ff6f6f;
   --done: #46e3d1;
   --done-fg: #06231f;
+  --map-sea: #0d1b3a;
+  --map-land: #241845;
+  --map-coast: #ff4fa3;
+  --map-lake: #123f63;
+  --map-swamp: #3aa08f;
+  --map-contour: #3f2f6f;
+  --map-street: #3a2c66;
+  --map-road: #5b4796;
+  --map-label: #d4c8f2;
+  --map-town: #a99cc9;
+  --pin-story: #ff4fa3;
+  --pin-side: #ff9a3c;
+  --pin-activity: #45c4f0;
+  --pin-collectible: #ffd166;
+  --pin-secret: #c08cff;
+  --pin-weapon: #ff6b6b;
+  --pin-other: #b9bfd0;
+  --pin-ink: #1a0b1f;
   --font-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color-scheme: dark;
@@ -38,6 +56,16 @@
     --danger: #c42b2b;
     --done: #08857a;
     --done-fg: #ffffff;
+    --map-sea: #cde6f2;
+    --map-land: #f6f0fd;
+    --map-coast: #d61f78;
+    --map-lake: #a5d4ea;
+    --map-swamp: #4c9d8f;
+    --map-contour: #dccdf0;
+    --map-street: #e2d5f2;
+    --map-road: #c3b0e0;
+    --map-label: #4b3d6b;
+    --map-town: #6a5c86;
     color-scheme: light;
   }
 }
@@ -56,6 +84,16 @@
   --danger: #c42b2b;
   --done: #08857a;
   --done-fg: #ffffff;
+  --map-sea: #cde6f2;
+  --map-land: #f6f0fd;
+  --map-coast: #d61f78;
+  --map-lake: #a5d4ea;
+  --map-swamp: #4c9d8f;
+  --map-contour: #dccdf0;
+  --map-street: #e2d5f2;
+  --map-road: #c3b0e0;
+  --map-label: #4b3d6b;
+  --map-town: #6a5c86;
   color-scheme: light;
 }
 
@@ -148,4 +186,55 @@ h3 {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* ---- Map ---------------------------------------------------------------- */
+.vt-map {
+  isolation: isolate;
+  background: var(--map-sea);
+}
+.vt-map .leaflet-container {
+  background: var(--map-sea);
+  font-family: var(--font-body);
+}
+.vt-map .leaflet-control-zoom a {
+  background: var(--surface);
+  color: var(--fg);
+  border-color: var(--line);
+}
+.vt-pin {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--c, var(--pin-other));
+  color: var(--pin-ink);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--c, var(--pin-other)), 0 2px 6px rgb(0 0 0 / 0.35);
+  font: 700 12px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.vt-pin.is-cluster {
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+  border-width: 3px;
+}
+.vt-pin.is-done {
+  background: var(--done);
+  color: var(--done-fg);
+  box-shadow: 0 0 0 1px var(--done);
+  opacity: 0.8;
+}
+.vt-pin.is-selected {
+  box-shadow: 0 0 0 3px var(--fg), 0 0 18px var(--c, var(--pin-other));
+  transform: scale(1.15);
+}
+.chips {
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar {
+  display: none;
 }

@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 const CATS = new Set(['story','side','activity','collectible','secret','weapon','garage','safehouse','fence','animal','shop','transit','heist','trophy']);
 const REGIONS = new Set(['mount-kalaga','port-gellhorn','ambrosia','vice-city','grassrivers','leonida-keys']);
 const dir = new URL('../src/data/', import.meta.url);
-const entries = readdirSync(dir).filter((f) => f.endsWith('.json'))
+const entries = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'places.json')
   .flatMap((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')).map((e) => ({ ...e, _file: f })));
 
 const errors = [];
@@ -26,5 +26,14 @@ for (const e of entries) {
     if (!ids.has(ref)) errors.push(`${e._file}:${e.id} links to unknown id "${ref}"`);
   }
 }
+const places = JSON.parse(readFileSync(new URL('places.json', dir), 'utf8'));
+const placeIds = new Set();
+for (const p of places) {
+  if (placeIds.has(p.id)) errors.push(`places.json:${p.id} duplicate id`);
+  placeIds.add(p.id);
+  if (!REGIONS.has(p.region)) errors.push(`places.json:${p.id} unknown region`);
+  if (!(p.x >= 0 && p.x <= 1000 && p.y >= 0 && p.y <= 1200)) errors.push(`places.json:${p.id} outside the map`);
+}
+for (const e of entries) if (e.spot && !placeIds.has(e.spot)) errors.push(`${e._file}:${e.id} unknown spot "${e.spot}"`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log(`OK: ${entries.length} entries`);
+console.log(`OK: ${entries.length} entries, ${places.length} places`);

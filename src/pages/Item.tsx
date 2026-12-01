@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { BY_ID, unlockedBy } from '../data';
+import { BY_ID, PLACE_BY_ID, unlockedBy } from '../data';
+import { BASEMAP } from '../map/basemap';
 import { REGIONS, SECTIONS, chapterLabel } from '../data/meta';
 import type { Entry } from '../data/types';
 import { useProgress } from '../lib/progress';
@@ -110,9 +111,7 @@ export default function Item({ id }: { id: string }) {
       <LinkList title="This opens up" list={opens} done={s.done} />
       <LinkList title="Counts towards this trophy" list={countsFor} done={s.done} />
 
-      <div className="rounded-2xl border border-dashed border-line p-4 text-sm text-muted">
-        Map pin coming with the interactive map update.
-      </div>
+      {e.spot && PLACE_BY_ID[e.spot] && <MiniMap spot={e.spot} />}
     </article>
   );
 }
@@ -144,5 +143,27 @@ function LinkList({ title, list, done }: { title: string; list: Entry[]; done: R
         ))}
       </ul>
     </section>
+  );
+}
+
+function MiniMap({ spot }: { spot: string }) {
+  const p = PLACE_BY_ID[spot];
+  const w = 320;
+  const h = 200;
+  const pin = `<circle cx="${p.x}" cy="${p.y}" r="16" fill="var(--accent)" opacity="0.25"/><circle cx="${p.x}" cy="${p.y}" r="7" fill="var(--accent)" stroke="var(--bg)" stroke-width="2.5"/>`;
+  return (
+    <a href={href.map(spot)} className="flex flex-col overflow-hidden rounded-2xl border border-line">
+      <svg
+        viewBox={`${p.x - w / 2} ${p.y - h / 2} ${w} ${h}`}
+        className="block aspect-[8/5] w-full max-w-full bg-[var(--map-sea)]"
+        role="img"
+        aria-label={`Map showing ${p.name}`}
+        dangerouslySetInnerHTML={{ __html: BASEMAP + pin }}
+      />
+      <span className="flex items-center justify-between gap-3 bg-surface px-4 py-3 text-sm">
+        <span className="min-w-0 truncate">{p.name}</span>
+        <span className="shrink-0 font-bold text-accent">Open map</span>
+      </span>
+    </a>
   );
 }

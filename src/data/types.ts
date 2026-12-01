@@ -41,8 +41,8 @@ export interface Entry {
   region?: Region;
   /** Short, human description of where it is. */
   place?: string;
-  /** Map coordinates. Filled in during the map milestone. */
-  coords?: { x: number; y: number };
+  /** Map spot id (see places.json). Entries sharing a spot share one pin. */
+  spot?: string;
   /** Who plays it. Only set when known. */
   character?: Character;
   /** True when only that character can do it. */
@@ -63,4 +63,13 @@ export interface Entry {
   requires?: string[];
   /** Where the facts were checked. Internal only, never shown. */
   sources: string[];
+}
+
+/** A pin position on ViceTrack's own illustrated map (viewBox 0 0 1000 1200). */
+export interface Place {
+  id: string;
+  name: string;
+  region: Region;
+  x: number;
+  y: number;
 }

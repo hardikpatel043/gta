@@ -1,0 +1,360 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import type { Category, Entry, Region } from '../data/types';
+import { ENTRIES, PLACE_BY_ID } from '../data';
+import { REGIONS } from '../data/meta';
+import { BASEMAP, MAP_H, MAP_W, REGION_BOXES } from '../map/basemap';
+import { useProgress } from '../lib/progress';
+import { href } from '../lib/router';
+import { isVisible } from '../lib/visibility';
+import { CheckButton, EntryTags, lostAfterText } from '../components/ui';
+
+/** Map layers, in legend order. Pin colour follows the first unfinished layer at a spot. */
+const LAYERS: { id: Category; label: string; color: string }[] = [
+  { id: 'story', label: 'Story', color: 'var(--pin-story)' },
+  { id: 'side', label: 'Side missions', color: 'var(--pin-side)' },
+  { id: 'activity', label: 'Activities', color: 'var(--pin-activity)' },
+  { id: 'collectible', label: 'Collectibles', color: 'var(--pin-collectible)' },
+  { id: 'secret', label: 'Secrets', color: 'var(--pin-secret)' },
+  { id: 'weapon', label: 'Weapons', color: 'var(--pin-weapon)' },
+];
+const layerOf = (c: Category) => LAYERS.find((l) => l.id === c);
+
+const toLatLng = (x: number, y: number) => L.latLng(MAP_H - y, x);
+const boxBounds = ([x1, y1, x2, y2]: [number, number, number, number]) =>
+  L.latLngBounds(toLatLng(x1, y2), toLatLng(x2, y1));
+
+/** Map centre that puts `ll` in the upper third, clear of the details panel. */
+function above(m: L.Map, ll: L.LatLng, zoom: number): L.LatLng {
+  const h = m.getSize().y;
+  return m.unproject(m.project(ll, zoom).add([0, h * 0.22]), zoom);
+}
+
+interface Spot {
+  id: string;
+  name: string;
+  region: Region;
+  x: number;
+  y: number;
+  entries: Entry[];
+}
+
+export default function MapPage({ spot: routeSpot }: { spot?: string }) {
+  const s = useProgress();
+  const [layers, setLayers] = useState<Set<Category>>(() => new Set(LAYERS.map((l) => l.id)));
+  const [hideDone, setHideDone] = useState(false);
+  const [query, setQuery] = useState('');
+  const [selected, setSelected] = useState<string | undefined>(routeSpot);
+  const el = useRef<HTMLDivElement>(null);
+  const map = useRef<L.Map | null>(null);
+  const pins = useRef<L.LayerGroup | null>(null);
+  const [zoom, setZoom] = useState(-1);
+
+  // Entries the player is allowed to see (spoiler rule), grouped by map spot.
+  const allSpots = useMemo(() => {
+    const bySpot = new Map<string, Spot>();
+    for (const e of ENTRIES) {
+      if (!e.spot || !isVisible(e, s.chapter)) continue;
+      const p = PLACE_BY_ID[e.spot];
+      if (!p) continue;
+      if (!bySpot.has(p.id)) bySpot.set(p.id, { ...p, entries: [] });
+      bySpot.get(p.id)!.entries.push(e);
+    }
+    return [...bySpot.values()];
+  }, [s.chapter]);
+
+  const counts = useMemo(() => {
+    const c = new Map<Category, number>();
+    allSpots.forEach((sp) => sp.entries.forEach((e) => c.set(e.category, (c.get(e.category) ?? 0) + 1)));
+    return c;
+  }, [allSpots]);
+
+  const shownSpots = useMemo(
+    () =>
+      allSpots
+        .map((sp) => ({ ...sp, entries: sp.entries.filter((e) => layers.has(e.category)) }))
+        .filter((sp) => sp.entries.length > 0)
+        .filter((sp) => !hideDone || sp.entries.some((e) => !s.done[e.id])),
+    [allSpots, layers, hideDone, s.done],
+  );
+
+  const q = query.trim().toLowerCase();
+  const results = useMemo(() => {
+    if (!q) return [];
+    return allSpots
+      .flatMap((sp) => sp.entries.map((e) => ({ e, sp })))
+      .filter(({ e, sp }) => `${e.name} ${sp.name}`.toLowerCase().includes(q))
+      .slice(0, 8);
+  }, [q, allSpots]);
+
+  // Create the map once.
+  useEffect(() => {
+    if (!el.current || map.current) return;
+    const m = L.map(el.current, {
+      crs: L.CRS.Simple,
+      minZoom: -2,
+      maxZoom: 2.5,
+      zoomSnap: 0.25,
+      zoomDelta: 0.5,
+      attributionControl: false,
+      maxBounds: L.latLngBounds(L.latLng(-150, -150), L.latLng(MAP_H + 150, MAP_W + 150)),
+      maxBoundsViscosity: 0.8,
+    });
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', `0 0 ${MAP_W} ${MAP_H}`);
+    svg.innerHTML = BASEMAP;
+    L.svgOverlay(svg, L.latLngBounds(L.latLng(0, 0), L.latLng(MAP_H, MAP_W))).addTo(m);
+    m.fitBounds(boxBounds([60, 60, 960, 1180]));
+    pins.current = L.layerGroup().addTo(m);
+    map.current = m;
+    setZoom(m.getZoom());
+    m.on('zoomend', () => setZoom(m.getZoom()));
+    const ro = new ResizeObserver(() => m.invalidateSize());
+    ro.observe(el.current);
+    return () => {
+      ro.disconnect();
+      m.remove();
+      map.current = null;
+    };
+  }, []);
+
+  // Draw pins whenever filters, progress, zoom or selection change.
+  // Spots closer than ~34px on screen merge into one numbered cluster.
+  useEffect(() => {
+    const group = pins.current;
+    const m = map.current;
+    if (!group || !m) return;
+    group.clearLayers();
+    const clusters: { pt: L.Point; spots: Spot[] }[] = [];
+    for (const sp of shownSpots) {
+      const pt = m.project(toLatLng(sp.x, sp.y), zoom);
+      const near = clusters.find((c) => c.pt.distanceTo(pt) < 34);
+      if (near) near.spots.push(sp);
+      else clusters.push({ pt, spots: [sp] });
+    }
+    for (const c of clusters) {
+      const entries = c.spots.flatMap((sp) => sp.entries);
+      const open = entries.filter((e) => !s.done[e.id]);
+      const lead = (open.length ? open : entries)
+        .map((e) => layerOf(e.category))
+        .filter(Boolean)
+        .sort((a, b) => LAYERS.indexOf(a!) - LAYERS.indexOf(b!))[0];
+      const single = c.spots.length === 1 ? c.spots[0] : undefined;
+      const isSel = !!single && selected === single.id;
+      const cls = ['vt-pin', open.length ? '' : 'is-done', isSel ? 'is-selected' : '', single ? '' : 'is-cluster'].join(' ');
+      const label = !open.length ? '✓' : open.length > 1 || !single ? String(open.length) : '';
+      const size = single ? 28 : 36;
+      const at = single
+        ? toLatLng(single.x, single.y)
+        : m.unproject(c.spots.reduce((acc, sp) => acc.add(m.project(toLatLng(sp.x, sp.y), zoom)), L.point(0, 0)).divideBy(c.spots.length), zoom);
+      const name = single ? single.name : `${c.spots.length} places`;
+      L.marker(at, {
+        icon: L.divIcon({
+          className: '',
+          html: `<span class="${cls}" style="--c:${lead?.color ?? 'var(--pin-other)'}">${label}</span>`,
+          iconSize: [size, size],
+          iconAnchor: [size / 2, size / 2],
+        }),
+        title: name,
+        alt: `${name}: ${open.length} to do`,
+        keyboard: true,
+        zIndexOffset: isSel ? 1000 : 0,
+      })
+        .on('click', () => {
+          if (single) {
+            setSelected(single.id);
+            m.panTo(above(m, at, m.getZoom()), { animate: true });
+          } else {
+            const b = L.latLngBounds(c.spots.map((sp) => toLatLng(sp.x, sp.y)));
+            m.flyToBounds(b, { padding: [60, 60], maxZoom: 2.5, duration: 0.5 });
+          }
+        })
+        .addTo(group);
+    }
+  }, [shownSpots, s.done, selected, zoom]);
+
+  // Follow #map-<spot> links from the checklist and item pages.
+  useEffect(() => {
+    if (!routeSpot) return;
+    setSelected(routeSpot);
+    const p = PLACE_BY_ID[routeSpot];
+    if (p && map.current) map.current.setView(above(map.current, toLatLng(p.x, p.y), 0.75), 0.75);
+  }, [routeSpot]);
+
+  function focus(spotId: string) {
+    setSelected(spotId);
+    setQuery('');
+    const p = PLACE_BY_ID[spotId];
+    const m = map.current;
+    if (p && m) {
+      const z = Math.max(m.getZoom(), 0.75);
+      m.flyTo(above(m, toLatLng(p.x, p.y), z), z, { duration: 0.6 });
+    }
+  }
+
+  function jump(region: string) {
+    if (!region) return;
+    map.current?.flyToBounds(boxBounds(REGION_BOXES[region as Region]), { duration: 0.6 });
+  }
+
+  function toggleLayer(id: Category) {
+    setLayers((cur) => {
+      const next = new Set(cur);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  const sel = selected ? allSpots.find((sp) => sp.id === selected) : undefined;
+  const hiddenHere = sel
+    ? ENTRIES.filter((e) => e.spot === sel.id && !isVisible(e, s.chapter)).length
+    : 0;
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-2 md:flex-row md:items-center">
+        <div className="relative min-w-0 flex-1">
+          <label htmlFor="map-search" className="sr-only">
+            Search the map
+          </label>
+          <input
+            id="map-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Find a mission or place"
+            className="w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-base text-fg placeholder:text-muted focus:border-accent focus:outline-none"
+          />
+          {q && (
+            <ul className="absolute inset-x-0 top-full z-[1100] mt-1 overflow-hidden rounded-xl border border-line bg-surface shadow-xl">
+              {results.length === 0 && <li className="px-4 py-3 text-sm text-muted">No pins match "{query.trim()}".</li>}
+              {results.map(({ e, sp }) => (
+                <li key={e.id}>
+                  <button type="button" onClick={() => focus(sp.id)} className="flex w-full flex-col px-4 py-2.5 text-left hover:bg-surface-2">
+                    <span className="text-sm font-medium">{e.name}</span>
+                    <span className="text-xs text-muted">{sp.name}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <label htmlFor="map-region" className="sr-only">
+          Jump to region
+        </label>
+        <select
+          id="map-region"
+          defaultValue=""
+          onChange={(e) => {
+            jump(e.target.value);
+            e.target.value = '';
+          }}
+          className="rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-fg md:w-48"
+        >
+          <option value="">Jump to region…</option>
+          {Object.entries(REGIONS).map(([id, r]) => (
+            <option key={id} value={id}>
+              {r.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="chips -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Map layers">
+        {LAYERS.filter((l) => counts.get(l.id)).map((l) => {
+          const on = layers.has(l.id);
+          return (
+            <button
+              key={l.id}
+              type="button"
+              aria-pressed={on}
+              onClick={() => toggleLayer(l.id)}
+              className={`flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-sm ${
+                on ? 'border-line bg-surface-2 text-fg' : 'border-line text-muted line-through'
+              }`}
+            >
+              <span className="h-2.5 w-2.5 rounded-full" style={{ background: on ? l.color : 'var(--line)' }} aria-hidden="true" />
+              {l.label}
+              <span className="num text-xs text-muted">{counts.get(l.id)}</span>
+            </button>
+          );
+        })}
+        <button
+          type="button"
+          aria-pressed={hideDone}
+          onClick={() => setHideDone((v) => !v)}
+          className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium ${
+            hideDone ? 'border-done bg-done text-done-fg' : 'border-line text-muted'
+          }`}
+        >
+          Hide done
+        </button>
+      </div>
+
+      <div
+        ref={el}
+        className="vt-map w-full overflow-hidden rounded-2xl border border-line"
+        style={{ height: 'max(380px, calc(100dvh - 300px - env(safe-area-inset-bottom, 0px)))' }}
+        role="region"
+        aria-label="Map of Leonida"
+      />
+      <p className="text-xs text-muted">
+        ViceTrack's own illustrated map. Pin positions are approximate. Pinch or scroll to zoom, tap a pin to see what's
+        there.
+      </p>
+
+      {sel && (
+        <div
+          className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom,0px))] z-30 md:bottom-4"
+          role="dialog"
+          aria-label={sel.name}
+        >
+          <div className="gutter">
+            <div className="mx-auto flex max-h-[38dvh] max-w-[44rem] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl">
+              <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
+                <div className="min-w-0">
+                  <p className="font-display text-base font-bold leading-tight">{sel.name}</p>
+                  <p className="text-xs text-muted">{REGIONS[sel.region].label}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelected(undefined)}
+                  aria-label="Close"
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-muted"
+                >
+                  <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M5 5l10 10M15 5L5 15" strokeLinecap="round" />
+                  </svg>
+                </button>
+              </div>
+              <ul className="flex flex-col divide-y divide-line overflow-y-auto px-4">
+                {sel.entries.map((e) => (
+                  <li key={e.id} className="flex items-start gap-3 py-3">
+                    <CheckButton entry={e} done={!!s.done[e.id]} />
+                    <a href={href.item(e.id)} className="flex min-w-0 flex-1 flex-col gap-1">
+                      <span className={`font-medium leading-snug ${s.done[e.id] ? 'text-muted line-through' : ''}`}>{e.name}</span>
+                      <span className="flex items-center gap-1.5 text-xs text-muted">
+                        <span className="h-2 w-2 rounded-full" style={{ background: layerOf(e.category)?.color }} aria-hidden="true" />
+                        {layerOf(e.category)?.label}
+                        {e.missionNo ? ` · Mission ${e.missionNo}` : ''}
+                      </span>
+                      {e.missable && !s.done[e.id] && <span className="text-xs text-warn">{lostAfterText(e, s.chapter) ?? 'Missable'}</span>}
+                      <EntryTags entry={{ ...e, missable: false }} />
+                    </a>
+                  </li>
+                ))}
+                {hiddenHere > 0 && (
+                  <li className="py-3 text-xs text-muted">
+                    {hiddenHere} more from a later chapter, hidden to avoid spoilers.
+                  </li>
+                )}
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

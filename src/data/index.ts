@@ -1,5 +1,6 @@
-import type { Entry } from './types';
+import type { Entry, Place } from './types';
 import chapter1 from './chapter1.json';
+import places from './places.json';
 
 export const ENTRIES: Entry[] = [...(chapter1 as Entry[])];
 
@@ -14,3 +15,6 @@ export function unlockedBy(id: string): Entry[] {
 export const STORY = ENTRIES.filter((e) => e.category === 'story').sort(
   (a, b) => (a.missionNo ?? 0) - (b.missionNo ?? 0),
 );
+
+export const PLACES: Place[] = places as Place[];
+export const PLACE_BY_ID: Record<string, Place> = Object.fromEntries(PLACES.map((p) => [p.id, p]));

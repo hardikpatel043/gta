@@ -174,6 +174,18 @@ function Row({ entry: e, done, spoiler }: { entry: Entry; done: boolean; spoiler
         {e.tip && !done && <span className="text-sm leading-snug">{e.tip}</span>}
         <EntryTags entry={e} showChapter={spoiler} />
       </a>
+      {e.spot && (
+        <a
+          href={href.map(e.spot)}
+          aria-label={`Show ${e.name} on the map`}
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted hover:text-accent"
+        >
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <path d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z" strokeLinejoin="round" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+        </a>
+      )}
     </li>
   );
 }

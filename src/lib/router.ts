@@ -6,7 +6,7 @@ import { useSyncExternalStore } from 'react';
 export type Route =
   | { page: 'home' }
   | { page: 'checklist' }
-  | { page: 'map' }
+  | { page: 'map'; spot?: string }
   | { page: 'prefs' }
   | { page: 'item'; id: string };
 
@@ -14,6 +14,7 @@ function parse(hash: string): Route {
   const h = hash.replace(/^#/, '');
   if (h === 'checklist') return { page: 'checklist' };
   if (h === 'map') return { page: 'map' };
+  if (h.startsWith('map-')) return { page: 'map', spot: h.slice(4) };
   if (h === 'prefs') return { page: 'prefs' };
   if (h.startsWith('item-')) return { page: 'item', id: h.slice(5) };
   return { page: 'home' };
@@ -40,7 +41,7 @@ export function useRoute(): Route {
 export const href = {
   home: '#',
   checklist: '#checklist',
-  map: '#map',
+  map: (spot?: string) => (spot ? `#map-${spot}` : '#map'),
   prefs: '#prefs',
   item: (id: string) => `#item-${id}`,
 };
