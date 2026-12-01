@@ -11,10 +11,10 @@ import Tree from './pages/Tree';
 import { ConfirmSheet, UnlockedSheet } from './components/Sheets';
 
 const TABS: { page: Route['page']; label: string; href: string; icon: string }[] = [
-  { page: 'home', label: 'Home', href: href.home, icon: 'M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z' },
+  { page: 'map', label: 'Map', href: href.home, icon: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14' },
   { page: 'checklist', label: 'Checklist', href: href.checklist, icon: 'M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11' },
-  { page: 'map', label: 'Map', href: href.map(), icon: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14' },
   { page: 'tree', label: 'Story', href: href.tree, icon: 'M6 3v18M6 7h8a3 3 0 010 6H6M6 13h10a3 3 0 010 6H6' },
+  { page: 'progress', label: 'Progress', href: href.progress, icon: 'M5 20v-8M12 20V5M19 20v-11M3 20h18' },
   { page: 'prefs', label: 'Settings', href: href.prefs, icon: 'M12 15a3 3 0 100-6 3 3 0 000 6zM4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4' },
 ];
 
@@ -70,7 +70,7 @@ export default function App() {
 
       <main className="gutter">
         <div className={`mx-auto py-5 ${route.page === 'map' ? 'max-w-[72rem]' : 'max-w-[44rem]'}`}>
-          {route.page === 'home' && <Home />}
+          {route.page === 'progress' && <Home />}
           {route.page === 'checklist' && <Checklist />}
           {route.page === 'item' && <Item id={route.id} />}
           {route.page === 'map' && <MapPage spot={route.spot} />}

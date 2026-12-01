@@ -5,9 +5,9 @@ import type { Category, Entry, Region } from '../data/types';
 import { ENTRIES, PLACE_BY_ID } from '../data';
 import { REGIONS } from '../data/meta';
 import { MAP_CREDIT, MAP_H, MAP_URL, MAP_W, REGION_BOXES, TILE_URL } from '../map/basemap';
-import { useProgress } from '../lib/progress';
+import { useProgress, type View } from '../lib/progress';
 import { href } from '../lib/router';
-import { isVisible } from '../lib/visibility';
+import { countDone, isVisible, nextStory, readyToPlay } from '../lib/visibility';
 import { CheckButton, EntryTags, lostAfterText } from '../components/ui';
 
 /** Map layers, in legend order. Pin colour follows the first unfinished layer at a spot. */
@@ -228,7 +228,9 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-col gap-2 md:flex-row md:items-center">
+      <MapSummary s={s} onNext={(e) => (e.spot ? focus(e.spot) : (location.hash = href.item(e.id)))} />
+
+      <div className="flex items-center gap-2">
         <div className="relative min-w-0 flex-1">
           <label htmlFor="map-search" className="sr-only">
             Search the map
@@ -265,9 +267,9 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
             jump(e.target.value);
             e.target.value = '';
           }}
-          className="rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-fg md:w-48"
+          className="w-32 shrink-0 rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-fg md:w-48"
         >
-          <option value="">Jump to region…</option>
+          <option value="">Region…</option>
           {Object.entries(REGIONS).map(([id, r]) => (
             <option key={id} value={id}>
               {r.label}
@@ -310,7 +312,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
       <div
         ref={el}
         className="vt-map w-full overflow-hidden rounded-2xl border border-line"
-        style={{ height: 'max(380px, calc(100dvh - 300px - env(safe-area-inset-bottom, 0px)))' }}
+        style={{ height: 'max(340px, calc(100dvh - 322px - env(safe-area-inset-bottom, 0px)))' }}
         role="region"
         aria-label="Map of Leonida"
       />
@@ -370,6 +372,45 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
             </div>
           </div>
         </div>
+      )}
+    </div>
+  );
+}
+
+/** Top strip on the map: overall progress, the next mission (tap to find it), and what's ready to play. */
+function MapSummary({ s, onNext }: { s: View; onNext: (e: Entry) => void }) {
+  const total = ENTRIES.length;
+  const pct = total ? Math.round((countDone(ENTRIES, s) / total) * 100) : 0;
+  const next = nextStory(s);
+  const ready = readyToPlay(s).length;
+  return (
+    <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-3 py-2">
+      <a href={href.progress} className="flex shrink-0 flex-col items-center leading-none" aria-label={`${pct}% done. Open your progress`}>
+        <span className="num font-display text-xl font-bold">
+          {pct}
+          <span className="text-sm text-accent">%</span>
+        </span>
+        <span className="pt-0.5 text-[10px] text-muted">done</span>
+      </a>
+      <span className="h-8 w-px shrink-0 bg-line" aria-hidden="true" />
+      {next ? (
+        <button type="button" onClick={() => onNext(next)} className="flex min-w-0 flex-1 flex-col text-left">
+          <span className="eyebrow">{next.spot ? 'Next mission · tap to find it' : 'Next mission'}</span>
+          <span className="truncate font-medium">{next.name}</span>
+        </button>
+      ) : (
+        <a href={href.progress} className="flex min-w-0 flex-1 flex-col">
+          <span className="eyebrow">Story</span>
+          <span className="truncate font-medium">Complete</span>
+        </a>
+      )}
+      {ready > 0 && (
+        <a
+          href={href.progress}
+          className="shrink-0 rounded-full border border-done/60 px-2.5 py-1 text-xs font-bold text-done"
+        >
+          {ready} ready
+        </a>
       )}
     </div>
   );

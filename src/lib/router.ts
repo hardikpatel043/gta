@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react';
 // work everywhere, including inside the preview viewer.
 
 export type Route =
-  | { page: 'home' }
+  | { page: 'progress' }
   | { page: 'checklist' }
   | { page: 'map'; spot?: string }
   | { page: 'prefs' }
@@ -17,9 +17,10 @@ function parse(hash: string): Route {
   if (h === 'map') return { page: 'map' };
   if (h.startsWith('map-')) return { page: 'map', spot: h.slice(4) };
   if (h === 'prefs') return { page: 'prefs' };
+  if (h === 'progress') return { page: 'progress' };
   if (h === 'tree') return { page: 'tree' };
   if (h.startsWith('item-')) return { page: 'item', id: h.slice(5) };
-  return { page: 'home' };
+  return { page: 'map' };
 }
 
 let current = parse(location.hash);
@@ -45,6 +46,7 @@ export const href = {
   checklist: '#checklist',
   map: (spot?: string) => (spot ? `#map-${spot}` : '#map'),
   prefs: '#prefs',
+  progress: '#progress',
   tree: '#tree',
   item: (id: string) => `#item-${id}`,
 };
