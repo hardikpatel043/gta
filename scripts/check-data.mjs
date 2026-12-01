@@ -1,0 +1,30 @@
+// Validates the content files: unique ids, valid links, required fields.
+import { readFileSync, readdirSync } from 'node:fs';
+
+const CATS = new Set(['story','side','activity','collectible','secret','weapon','garage','safehouse','fence','animal','shop','transit','heist','trophy']);
+const REGIONS = new Set(['mount-kalaga','port-gellhorn','ambrosia','vice-city','grassrivers','leonida-keys']);
+const dir = new URL('../src/data/', import.meta.url);
+const entries = readdirSync(dir).filter((f) => f.endsWith('.json'))
+  .flatMap((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')).map((e) => ({ ...e, _file: f })));
+
+const errors = [];
+const ids = new Map();
+for (const e of entries) {
+  const at = `${e._file}:${e.id}`;
+  if (!/^[a-z0-9-]+$/.test(e.id ?? '')) errors.push(`${at} bad id`);
+  if (ids.has(e.id)) errors.push(`${at} duplicate id`);
+  ids.set(e.id, e);
+  if (!e.name) errors.push(`${at} missing name`);
+  if (!CATS.has(e.category)) errors.push(`${at} unknown category ${e.category}`);
+  if (e.region && !REGIONS.has(e.region)) errors.push(`${at} unknown region ${e.region}`);
+  if (!Number.isInteger(e.chapter) || e.chapter < 0 || e.chapter > 5) errors.push(`${at} chapter must be 0-5`);
+  if (!Array.isArray(e.sources) || !e.sources.length) errors.push(`${at} needs at least one source`);
+  if (e.category === 'story' && !e.missionNo) errors.push(`${at} story entry needs missionNo`);
+}
+for (const e of entries) {
+  for (const ref of [...(e.requires ?? []), e.lostAfter, e.trophy].filter(Boolean)) {
+    if (!ids.has(ref)) errors.push(`${e._file}:${e.id} links to unknown id "${ref}"`);
+  }
+}
+if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+console.log(`OK: ${entries.length} entries`);

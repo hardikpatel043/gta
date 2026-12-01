@@ -1,0 +1,72 @@
+import type { ReactNode } from 'react';
+import type { Entry } from '../data/types';
+import { BY_ID } from '../data';
+import { toggle } from '../lib/progress';
+
+export function CheckButton({ entry, done, size = 'md' }: { entry: Entry; done: boolean; size?: 'md' | 'lg' }) {
+  const box = size === 'lg' ? 'h-11 w-11' : 'h-8 w-8';
+  return (
+    <button
+      type="button"
+      role="checkbox"
+      aria-checked={done}
+      aria-label={`${done ? 'Untick' : 'Tick off'} ${entry.name}`}
+      onClick={() => toggle(entry.id)}
+      className={`${box} shrink-0 grid place-items-center rounded-full border-2 transition-colors ${
+        done ? 'bg-done border-done text-done-fg' : 'border-line hover:border-accent text-transparent'
+      }`}
+    >
+      <svg viewBox="0 0 20 20" className="h-1/2 w-1/2" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
+        <path d="M4 10.5l4 4 8-9" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </button>
+  );
+}
+
+export function Bar({ done, total }: { done: number; total: number }) {
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  return (
+    <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-2" aria-hidden="true">
+      <div className="h-full rounded-full bg-done transition-[width]" style={{ width: `${pct}%` }} />
+    </div>
+  );
+}
+
+type Tone = 'warn' | 'danger' | 'muted' | 'accent';
+const TONES: Record<Tone, string> = {
+  warn: 'text-warn border-warn/50',
+  danger: 'text-danger border-danger/60',
+  muted: 'text-muted border-line',
+  accent: 'text-accent border-accent/50',
+};
+
+export function Tag({ tone, children }: { tone: Tone; children: ReactNode }) {
+  return (
+    <span className={`inline-flex items-center rounded-full border px-2 py-px text-[11px] font-bold tracking-wide ${TONES[tone]}`}>
+      {children}
+    </span>
+  );
+}
+
+export function EntryTags({ entry, showChapter }: { entry: Entry; showChapter?: boolean }) {
+  const tags: ReactNode[] = [];
+  if (entry.pointOfNoReturn) tags.push(<Tag key="pnr" tone="danger">Point of no return</Tag>);
+  if (entry.missable) tags.push(<Tag key="m" tone="warn">Missable</Tag>);
+  if (entry.exclusive && entry.character === 'jason') tags.push(<Tag key="c" tone="muted">Jason only</Tag>);
+  if (entry.exclusive && entry.character === 'lucia') tags.push(<Tag key="c" tone="muted">Lucia only</Tag>);
+  if (entry.tier) tags.push(<Tag key="t" tone="accent">{cap(entry.tier)}</Tag>);
+  if (showChapter && entry.chapter > 0) tags.push(<Tag key="ch" tone="muted">Chapter {entry.chapter}</Tag>);
+  return tags.length ? <div className="flex flex-wrap gap-1.5">{tags}</div> : null;
+}
+
+/** "Lost after Coming Home", or a spoiler-safe version if that mission is still hidden. */
+export function lostAfterText(entry: Entry, currentChapter: number): string | null {
+  if (!entry.lostAfter) return null;
+  const target = BY_ID[entry.lostAfter];
+  if (!target || target.chapter > currentChapter) return 'Lost later in the story';
+  return `Lost once ${target.name} starts`;
+}
+
+export function cap(s: string) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}

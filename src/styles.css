@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+/*
+  Layout: one narrow reading column (max 44rem) with a sticky header and a
+  bottom tab bar on phones; tabs move into the header on wide screens.
+  Look: Leonida after dark. Deep violet night, hot-pink neon, sunset amber
+  for warnings, sea-glass aqua for "done".
+*/
+:root {
+  --bg: #140c27;
+  --surface: #1d1438;
+  --surface-2: #281c4a;
+  --line: #3b2c68;
+  --fg: #f5effd;
+  --muted: #ab9fcb;
+  --accent: #ff4fa3;
+  --accent-fg: #1a0b1f;
+  --warn: #ffb347;
+  --danger: #ff6f6f;
+  --done: #46e3d1;
+  --done-fg: #06231f;
+  --font-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']):not([data-vt-theme]) {
+    --bg: #faf6ff;
+    --surface: #ffffff;
+    --surface-2: #f1e9fb;
+    --line: #e0d3f0;
+    --fg: #1f1535;
+    --muted: #6a5c86;
+    --accent: #d61f78;
+    --accent-fg: #ffffff;
+    --warn: #a85b00;
+    --danger: #c42b2b;
+    --done: #08857a;
+    --done-fg: #ffffff;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='light']:not([data-vt-theme]),
+:root[data-vt-theme='light'] {
+  --bg: #faf6ff;
+  --surface: #ffffff;
+  --surface-2: #f1e9fb;
+  --line: #e0d3f0;
+  --fg: #1f1535;
+  --muted: #6a5c86;
+  --accent: #d61f78;
+  --accent-fg: #ffffff;
+  --warn: #a85b00;
+  --danger: #c42b2b;
+  --done: #08857a;
+  --done-fg: #ffffff;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-done: var(--done);
+  --color-done-fg: var(--done-fg);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Paint the strip above the sticky header on phones with notches. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: var(--bg);
+}
+
+.gutter {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Sunset stripes under the header: the site's one signature flourish. */
+.horizon {
+  height: 4px;
+  background: linear-gradient(
+    to bottom,
+    var(--accent) 0 1px,
+    transparent 1px 2px,
+    var(--warn) 2px 3px,
+    transparent 3px 4px
+  );
+  opacity: 0.85;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

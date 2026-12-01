@@ -1,0 +1,179 @@
+import { useMemo, useState } from 'react';
+import type { Entry } from '../data/types';
+import { ENTRIES } from '../data';
+import { REGIONS, SECTIONS, chapterLabel } from '../data/meta';
+import { useProgress, type State } from '../lib/progress';
+import { href } from '../lib/router';
+import { countDone, isVisible } from '../lib/visibility';
+import { Bar, CheckButton, EntryTags } from '../components/ui';
+
+type Filter = 'all' | 'todo' | 'done' | 'missable';
+const FILTERS: { id: Filter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'todo', label: 'To do' },
+  { id: 'done', label: 'Done' },
+  { id: 'missable', label: 'Missable' },
+];
+
+const CHAPTER_NOTES: Record<number, string> = {
+  1: 'Missions 3 to 6 can be played in any order. Tourist Trap is the point of no return: make a manual save and clear your Chapter 1 missables before it.',
+};
+
+function matches(e: Entry, q: string, f: Filter, s: State) {
+  if (f === 'todo' && s.done[e.id]) return false;
+  if (f === 'done' && !s.done[e.id]) return false;
+  if (f === 'missable' && !e.missable) return false;
+  if (!q) return true;
+  const hay = `${e.name} ${e.place ?? ''} ${e.region ? REGIONS[e.region].label : ''} ${e.tip ?? ''}`.toLowerCase();
+  return hay.includes(q);
+}
+
+export default function Checklist() {
+  const s = useProgress();
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState<Filter>('all');
+  const [closed, setClosed] = useState<Record<string, boolean>>({});
+  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  const q = query.trim().toLowerCase();
+
+  const sections = useMemo(
+    () =>
+      SECTIONS.map((sec) => {
+        const all = ENTRIES.filter((e) => sec.categories.includes(e.category)).sort(
+          (a, b) => a.chapter - b.chapter || (a.missionNo ?? 0) - (b.missionNo ?? 0),
+        );
+        return { ...sec, all };
+      }).filter((sec) => sec.all.length > 0),
+    [],
+  );
+
+  let shownTotal = 0;
+
+  return (
+    <div className="flex flex-col gap-5">
+      <h1 className="font-display text-2xl font-bold">Checklist</h1>
+
+      <div className="flex flex-col gap-3">
+        <label htmlFor="search" className="sr-only">
+          Search the checklist
+        </label>
+        <input
+          id="search"
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search missions, places, tips"
+          className="w-full rounded-xl border border-line bg-surface px-4 py-3 text-base text-fg placeholder:text-muted focus:border-accent focus:outline-none"
+        />
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter">
+          {FILTERS.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={filter === f.id}
+              onClick={() => setFilter(f.id)}
+              className={`rounded-full border px-3.5 py-1.5 text-sm font-medium ${
+                filter === f.id ? 'border-accent bg-accent text-accent-fg' : 'border-line text-muted'
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {sections.map((sec) => {
+        const visible = sec.all.filter((e) => isVisible(e, s.chapter) || revealed[sec.id]);
+        const hiddenCount = sec.all.length - visible.length;
+        const shown = visible.filter((e) => matches(e, q, filter, s));
+        shownTotal += shown.length;
+        if (!shown.length && (q || filter !== 'all')) return null;
+        const d = countDone(sec.all, s);
+        const open = !closed[sec.id] || !!q;
+
+        const chapters = [...new Set(shown.map((e) => e.chapter))];
+
+        return (
+          <section key={sec.id} className="flex flex-col gap-2">
+            <button
+              type="button"
+              aria-expanded={open}
+              onClick={() => setClosed((c) => ({ ...c, [sec.id]: !c[sec.id] }))}
+              className="flex flex-col gap-1.5 rounded-xl bg-surface-2 px-4 py-3 text-left"
+            >
+              <span className="flex items-center justify-between gap-3">
+                <span className="font-display text-base font-bold">{sec.label}</span>
+                <span className="num flex items-center gap-2 text-sm text-muted">
+                  {d}/{sec.all.length}
+                  <svg viewBox="0 0 20 20" className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M5 8l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+              </span>
+              <Bar done={d} total={sec.all.length} />
+            </button>
+
+            {open && (
+              <div className="flex flex-col gap-3">
+                {chapters.map((ch) => (
+                  <div key={ch} className="flex flex-col gap-1">
+                    {sec.id === 'story' || chapters.length > 1 ? (
+                      <h3 className="eyebrow px-1 pt-2">{ch === 0 ? 'Any time' : chapterLabel(ch, ch <= s.chapter)}</h3>
+                    ) : null}
+                    {sec.id === 'story' && CHAPTER_NOTES[ch] && !q && (
+                      <p className="px-1 pb-1 text-sm text-muted">{CHAPTER_NOTES[ch]}</p>
+                    )}
+                    <ul className="flex flex-col divide-y divide-line">
+                      {shown
+                        .filter((e) => e.chapter === ch)
+                        .map((e) => (
+                          <Row key={e.id} entry={e} done={!!s.done[e.id]} spoiler={!isVisible(e, s.chapter)} />
+                        ))}
+                    </ul>
+                  </div>
+                ))}
+                {hiddenCount > 0 && (
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-dashed border-line px-4 py-3 text-sm text-muted">
+                    {hiddenCount} {hiddenCount === 1 ? 'entry' : 'entries'} from later chapters hidden to avoid spoilers.
+                    <button
+                      type="button"
+                      onClick={() => setRevealed((r) => ({ ...r, [sec.id]: true }))}
+                      className="font-bold text-accent"
+                    >
+                      Show anyway
+                    </button>
+                  </p>
+                )}
+              </div>
+            )}
+          </section>
+        );
+      })}
+
+      {shownTotal === 0 && (
+        <p className="rounded-xl border border-line p-4 text-sm text-muted">
+          Nothing matches{q ? ` "${query.trim()}"` : ''}. Try another word or switch the filter to All.
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Row({ entry: e, done, spoiler }: { entry: Entry; done: boolean; spoiler: boolean }) {
+  const meta = [
+    e.missionNo ? `Mission ${e.missionNo}` : null,
+    e.place ?? (e.region ? REGIONS[e.region].label : null),
+    e.reward,
+  ].filter(Boolean);
+  return (
+    <li className="flex items-start gap-3 py-3">
+      <CheckButton entry={e} done={done} />
+      <a href={href.item(e.id)} className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className={`font-medium leading-snug ${done ? 'text-muted line-through decoration-done/70' : ''}`}>{e.name}</span>
+        {meta.length > 0 && <span className="num text-xs text-muted">{meta.join(' · ')}</span>}
+        {e.tip && !done && <span className="text-sm leading-snug">{e.tip}</span>}
+        <EntryTags entry={e} showChapter={spoiler} />
+      </a>
+    </li>
+  );
+}

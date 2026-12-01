@@ -1,0 +1,66 @@
+// One entry = one thing a player can do or find. The map, checklist,
+// mission tree and dashboard all read from the same list of entries.
+
+export type Category =
+  | 'story'
+  | 'side'
+  | 'activity'
+  | 'collectible'
+  | 'secret'
+  | 'weapon'
+  | 'garage'
+  | 'safehouse'
+  | 'fence'
+  | 'animal'
+  | 'shop'
+  | 'transit'
+  | 'heist'
+  | 'trophy';
+
+export type Region =
+  | 'mount-kalaga'
+  | 'port-gellhorn'
+  | 'ambrosia'
+  | 'vice-city'
+  | 'grassrivers'
+  | 'leonida-keys';
+
+export type Character = 'jason' | 'lucia' | 'both';
+
+export type TrophyTier = 'bronze' | 'silver' | 'gold' | 'platinum';
+
+export interface Entry {
+  /** Unique slug, ASCII letters, digits and hyphens only. */
+  id: string;
+  name: string;
+  category: Category;
+  /** Story chapter this belongs to. 0 = spoiler-free, shown to everyone. */
+  chapter: number;
+  /** Story mission number (story entries only). */
+  missionNo?: number;
+  region?: Region;
+  /** Short, human description of where it is. */
+  place?: string;
+  /** Map coordinates. Filled in during the map milestone. */
+  coords?: { x: number; y: number };
+  /** Who plays it. Only set when known. */
+  character?: Character;
+  /** True when only that character can do it. */
+  exclusive?: boolean;
+  /** Can be lost for good. */
+  missable?: boolean;
+  /** Entry id after which this is no longer available. */
+  lostAfter?: string;
+  /** Starting this locks you out of earlier content. */
+  pointOfNoReturn?: boolean;
+  /** One or two lines, in our own words. */
+  tip?: string;
+  reward?: string;
+  /** Trophy entry id this counts towards. */
+  trophy?: string;
+  tier?: TrophyTier;
+  /** Entry ids that must be done first. */
+  requires?: string[];
+  /** Where the facts were checked. Internal only, never shown. */
+  sources: string[];
+}

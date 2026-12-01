@@ -1,0 +1,16 @@
+import type { Entry } from './types';
+import chapter1 from './chapter1.json';
+
+export const ENTRIES: Entry[] = [...(chapter1 as Entry[])];
+
+export const BY_ID: Record<string, Entry> = Object.fromEntries(ENTRIES.map((e) => [e.id, e]));
+
+/** Entries that list `id` in their `requires`. */
+export function unlockedBy(id: string): Entry[] {
+  return ENTRIES.filter((e) => e.requires?.includes(id));
+}
+
+/** Story missions in play order. */
+export const STORY = ENTRIES.filter((e) => e.category === 'story').sort(
+  (a, b) => (a.missionNo ?? 0) - (b.missionNo ?? 0),
+);

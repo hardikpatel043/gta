@@ -86,19 +86,17 @@ Footer on every page: unofficial fan site note, map credit, "Report a mistake" l
 
 ## 5. Tech
 
-- **Astro** (fast static pages, good for search engines) with **React** for interactive parts
-- **Leaflet** for the map
-- **Tailwind CSS** for styling
-- **localStorage** for progress, versioned so data updates don't wipe it
-- **PWA** — installable on phone, works offline
+- **Vite + React + TypeScript**, a single-page app with plain `#name` page links. (Changed from Astro: one bundle that also builds into a single self-contained HTML file, so every milestone can be previewed on a phone through a private link. Search-friendly pages can be added later if we start writing guide articles.)
+- **Leaflet** for the map (Milestone 2)
+- **Tailwind CSS** for styling, colours defined as theme tokens (dark-first, light mode)
+- **localStorage** for progress, versioned (`vicetrack:v1`), with `VT1.` export/import codes
+- Content in `src/data/*.json`, checked by `npm run check-data`
 - Hosting: free tier on **Vercel or Netlify** (set up together at deploy time)
-- Later: **Supabase** (or similar) for optional Google login + progress sync
-
----
+- Later: PWA/offline; **Supabase** (or similar) for optional Google login + progress sync
 
 ## 6. Milestones
 
-1. **Skeleton** — project setup, data format, all Chapter 1 content, checklist with saving and spoiler control. *First usable version.*
+1. ✅ **Skeleton** — project setup, data format, all Chapter 1 content (50 entries), checklist with saving and spoiler control, dashboard, item pages, settings with export/import. *First usable version.*
 2. **Map** — basemap, pins, filters, map ↔ checklist linking.
 3. **Full content, in batches** (owner reviews each):
    1. Story Chapters 2–5
