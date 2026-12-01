@@ -54,6 +54,7 @@ export default function Item({ id }: { id: string }) {
   if (e.place || e.region) facts.push(['Where', [e.place, e.region && REGIONS[e.region].label].filter(Boolean).join(', ')]);
   if (e.chapter > 0) facts.push(['Chapter', chapterLabel(e.chapter, true)]);
   if (e.character) facts.push(['Play as', PLAY_AS[e.character] + (e.exclusive ? ' only' : '')]);
+  if (e.price) facts.push(['Price', e.price]);
   if (e.reward) facts.push(['Reward', e.reward]);
   if (e.tier) facts.push(['Trophy tier', cap(e.tier)]);
   if (e.trophy && BY_ID[e.trophy]) {

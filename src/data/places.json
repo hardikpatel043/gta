@@ -100,5 +100,18 @@
   { "id":  "mk-fishing", "name":  "Fishing around Mount Kalaga", "region":  "mount-kalaga", "x":  760, "y":  400, "approx":  true },
   { "id":  "flights-vc", "name":  "Knife Flights and Bridges, Vice City", "region":  "vice-city", "x":  1040, "y":  1080, "approx":  true },
   { "id":  "flights-keys", "name":  "Under the Bridge Flights, Keys", "region":  "leonida-keys", "x":  700, "y":  1830, "approx":  true },
-  { "id":  "reef-keys", "name":  "Leonida Keys reefs", "region":  "leonida-keys", "x":  905, "y":  1830, "approx":  true }
+  { "id":  "reef-keys", "name":  "Leonida Keys reefs", "region":  "leonida-keys", "x":  905, "y":  1830, "approx":  true },
+  { "id":  "pg-mitchell", "name":  "Mitchell Auto Center, Kelly County", "region":  "port-gellhorn", "x":  520, "y":  662, "approx":  true },
+  { "id":  "bv-persistence", "name":  "Persistence Road Garage, Belville", "region":  "ambrosia", "x":  968, "y":  818, "approx":  true },
+  { "id":  "vd-7th-avenue", "name":  "7th Avenue Garage, Vice-Dale", "region":  "vice-city", "x":  900, "y":  1160, "approx":  true },
+  { "id":  "amb-store-n-bolt", "name":  "Store 'N' Bolt, northern Ambrosia", "region":  "ambrosia", "x":  815, "y":  650, "approx":  true },
+  { "id":  "amb-wyatt", "name":  "Wyatt Motors, downtown Ambrosia", "region":  "ambrosia", "x":  812, "y":  704, "approx":  true },
+  { "id":  "capri-vela-rota", "name":  "Vela Rota Drive Garage, Capri", "region":  "port-gellhorn", "x":  412, "y":  1096, "approx":  true },
+  { "id":  "wi-bonita", "name":  "Bonita Court Garage, Washington Island", "region":  "vice-city", "x":  1254, "y":  878, "approx":  true },
+  { "id":  "ob-atlantic-court", "name":  "Atlantic Court Garage, Ocean Beach", "region":  "vice-city", "x":  1312, "y":  1030, "approx":  true },
+  { "id":  "pg-station-garage", "name":  "Port Gellhorn Station Garage", "region":  "port-gellhorn", "x":  443, "y":  608, "approx":  true },
+  { "id":  "vc-gta-plus-crosstown", "name":  "GTA+ Crosstown Garage", "region":  "vice-city", "x":  1068, "y":  998, "approx":  true },
+  { "id":  "mariana-paradise-garage", "name":  "Paradise Garage, Watson Bay", "region":  "grassrivers", "x":  634, "y":  1452, "approx":  true },
+  { "id":  "hamlet-pay-n-spray", "name":  "Pay 'n' Spray, Hamlet", "region":  "leonida-keys", "x":  826, "y":  1406, "approx":  true },
+  { "id":  "kl-brian-stash", "name":  "Brian's stash, south Key Lento", "region":  "leonida-keys", "x":  768, "y":  1802, "approx":  true }
 ]

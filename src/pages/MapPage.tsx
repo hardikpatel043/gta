@@ -19,6 +19,8 @@ const LAYERS: { id: Category; label: string; color: string }[] = [
   { id: 'secret', label: 'Secrets', color: 'var(--pin-secret)' },
   { id: 'weapon', label: 'Weapons', color: 'var(--pin-weapon)' },
   { id: 'safehouse', label: 'Safehouses', color: 'var(--pin-safehouse)' },
+  { id: 'garage', label: 'Garages', color: 'var(--pin-garage)' },
+  { id: 'fence', label: 'Fences', color: 'var(--pin-fence)' },
 ];
 const layerOf = (c: Category) => LAYERS.find((l) => l.id === c);
 

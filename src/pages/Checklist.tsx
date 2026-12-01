@@ -173,6 +173,7 @@ function Row({ entry: e, done, spoiler }: { entry: Entry; done: boolean; spoiler
   const meta = [
     e.missionNo ? `Mission ${e.missionNo}` : null,
     e.place ?? (e.region ? REGIONS[e.region].label : null),
+    e.price,
     e.reward,
   ].filter(Boolean);
   return (

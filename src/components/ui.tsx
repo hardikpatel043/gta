@@ -57,7 +57,7 @@ export function EntryTags({ entry, showChapter }: { entry: Entry; showChapter?: 
   if (entry.goal)
     tags.push(
       <Tag key="g" tone="accent">
-        100%: need {entry.goal.need}
+        100%: need {entry.goal.unit === '$' ? '$' + entry.goal.need.toLocaleString('en-US') : entry.goal.need}
         {entry.goal.of ? ` of ${entry.goal.of}` : ''}
       </Tag>,
     );

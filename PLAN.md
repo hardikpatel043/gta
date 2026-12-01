@@ -102,7 +102,7 @@ Footer on every page: unofficial fan site note, map credit, "Report a mistake" l
    1. Story Chapters 2–5 — ✅ Chapter 2 (35 entries) · ✅ Chapter 3 (51 entries) · ✅ Chapter 4 (40 entries) · ✅ Chapter 5 (10 entries). **Full story done: 99 missions.**
    2. Side missions / Strangers & Freaks
    3. Collectibles, secrets, activities, animals — ✅ Activities (46 entries: 12 in-game 100% requirements with exact targets from PowerPyx/GTABase, 6 pool venues, 3 mini golf, 2 golf, 9 meditation spots, hunting/fishing/flights/diving, 8 trophies)
-   4. Heists & income, garages, weapons, safehouses, fences, transit
+   4. Heists & income, garages, weapons, safehouses, fences, transit — ✅ Heists & income (11 in-game 100% requirements incl. money targets), 8 fences, 11 garages with prices, 4 trophies
    5. Trophies
 4. **Mission Tree.**
 5. **Polish & launch** — dashboard, missable alerts, export/import, offline mode, deploy.

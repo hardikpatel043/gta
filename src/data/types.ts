@@ -50,7 +50,9 @@ export interface Entry {
   /** True when only that character can do it. */
   exclusive?: boolean;
   /** An in-game 100% Completion requirement, e.g. need 15 of 18. */
-  goal?: { need: number; of?: number };
+  goal?: { need: number; of?: number; unit?: '$' };
+  /** Purchase price, e.g. "$4,000" (garages, property). */
+  price?: string;
   /** Can be lost for good. */
   missable?: boolean;
   /** Entry id after which this is no longer available. */
