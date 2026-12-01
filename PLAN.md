@@ -18,7 +18,7 @@ An unofficial, phone-first companion site for GTA 6 players. Find missions, coll
 | Content writing | Claude drafts from public sources, cross-checked, written in our own words; owner reviews |
 | Progress saving | Browser (localStorage) + export/import code. Optional Google login sync later |
 | Spoilers | "I'm on Chapter __" setting hides everything after it; per-item reveal |
-| Map | **Our own illustrated map** for now (the phone preview cannot load outside images, and GTADB's license is unconfirmed). Pin spots live in `src/data/places.json`. GTADB basemap can be swapped in later if they confirm |
+| Map | **Official Leonida map image released by Rockstar Games** (supplied by the owner, `public/maps/leonida.jpg`), credited on the map. Copyrighted artwork: if Rockstar/Take-Two object, switch back to the hand-drawn map in git history (commit d17a1c8) and re-place pins. GTADB tiles remain an option if they provide a download |
 | Language | English first |
 | Look | Dark neon "Vice City" theme + light mode |
 | Extra feature | Mission Tree |
@@ -97,7 +97,7 @@ Footer on every page: unofficial fan site note, map credit, "Report a mistake" l
 ## 6. Milestones
 
 1. ✅ **Skeleton** — project setup, data format, all Chapter 1 content (50 entries), checklist with saving and spoiler control, dashboard, item pages, settings with export/import. *First usable version.*
-2. ✅ **Map** — ViceTrack's own illustrated Leonida map (GTADB tiles can replace it later if their license allows), pins grouped per place with clustering, layer filters, search, jump to region, hide done, tick-off from the pin panel, map ↔ checklist ↔ item page links, mini-map on item pages.
+2. ✅ **Map** — official Leonida map image (replaced the first hand-drawn map), pins grouped per place with clustering, layer filters, search, jump to region, hide done, tick-off from the pin panel, map ↔ checklist ↔ item page links, mini-map on item pages.
 3. **Full content, in batches** (owner reviews each):
    1. Story Chapters 2–5
    2. Side missions / Strangers & Freaks
@@ -115,7 +115,7 @@ Footer on every page: unofficial fan site note, map credit, "Report a mistake" l
 | Risk | Mitigation |
 |---|---|
 | Content accuracy (game is new, sources vary) | Cross-check each fact in 2+ sources; owner spot-checks in game; "Report a mistake" link on every item |
-| GTADB map license unclear (no license shown on the map itself) | Email GTADB before launch to confirm use and whether ads are OK; fallback to our own illustrated map |
+| Official map is Rockstar's copyrighted artwork | Credit on every map view; keep the hand-drawn map ready as a fallback if asked to remove it; reconsider before adding ads |
 | Trademark | No "GTA" in brand/domain; clear "unofficial fan site" notice |
 | Copying other guides | Facts only, always rewritten in our own words; no copied text, lists or artwork |
 | Spoilers | Chapter-based hiding on by default |
@@ -124,6 +124,6 @@ Footer on every page: unofficial fan site note, map credit, "Report a mistake" l
 
 ## 8. Open items
 
-- [ ] Email GTADB.ORG about map tile use (and commercial use)
+- [x] Map decided: official Leonida map (owner-supplied)
 - [ ] Check `vicetrack.app` / alternatives availability before buying a domain
 - [ ] Choose host (Vercel vs Netlify) at deploy time

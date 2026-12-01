@@ -16,8 +16,8 @@ npm run build:single   # one self-contained HTML file -> dist-single/index.html
 
 - `src/data/*.json`: the content. One entry per mission, collectible, activity or trophy (fields in `src/data/types.ts`).
 - `src/lib/progress.ts`: saved progress (browser storage) and export/import codes.
-- `src/data/places.json`: map spots (x/y on the 1000 x 1200 map). Entries point to a spot with `"spot"`.
-- `src/map/basemap.ts`: ViceTrack's own illustrated Leonida map (SVG).
+- `src/data/places.json`: map spots (x/y in pixels on the 1467 x 2048 map image). Entries point to a spot with `"spot"`.
+- `public/maps/leonida.jpg` + `src/map/basemap.ts`: the official Leonida map (artwork © Rockstar Games) and region boxes.
 - `src/pages/`: Home, Checklist, Item, Map, Settings.
 
 Unofficial fan project, not affiliated with Rockstar Games or Take-Two Interactive.

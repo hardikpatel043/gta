@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { BY_ID, PLACE_BY_ID, unlockedBy } from '../data';
-import { BASEMAP } from '../map/basemap';
+import { MAP_H, MAP_URL, MAP_W } from '../map/basemap';
 import { REGIONS, SECTIONS, chapterLabel } from '../data/meta';
 import type { Entry } from '../data/types';
 import { useProgress } from '../lib/progress';
@@ -148,9 +148,8 @@ function LinkList({ title, list, done }: { title: string; list: Entry[]; done: R
 
 function MiniMap({ spot }: { spot: string }) {
   const p = PLACE_BY_ID[spot];
-  const w = 320;
-  const h = 200;
-  const pin = `<circle cx="${p.x}" cy="${p.y}" r="16" fill="var(--accent)" opacity="0.25"/><circle cx="${p.x}" cy="${p.y}" r="7" fill="var(--accent)" stroke="var(--bg)" stroke-width="2.5"/>`;
+  const w = 400;
+  const h = 250;
   return (
     <a href={href.map(spot)} className="flex flex-col overflow-hidden rounded-2xl border border-line">
       <svg
@@ -158,8 +157,11 @@ function MiniMap({ spot }: { spot: string }) {
         className="block aspect-[8/5] w-full max-w-full bg-[var(--map-sea)]"
         role="img"
         aria-label={`Map showing ${p.name}`}
-        dangerouslySetInnerHTML={{ __html: BASEMAP + pin }}
-      />
+      >
+        <image href={MAP_URL} width={MAP_W} height={MAP_H} />
+        <circle cx={p.x} cy={p.y} r="18" fill="var(--accent)" opacity="0.3" />
+        <circle cx={p.x} cy={p.y} r="8" fill="var(--accent)" stroke="#fff" strokeWidth="3" />
+      </svg>
       <span className="flex items-center justify-between gap-3 bg-surface px-4 py-3 text-sm">
         <span className="min-w-0 truncate">{p.name}</span>
         <span className="shrink-0 font-bold text-accent">Open map</span>

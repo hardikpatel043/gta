@@ -65,7 +65,7 @@ export interface Entry {
   sources: string[];
 }
 
-/** A pin position on ViceTrack's own illustrated map (viewBox 0 0 1000 1200). */
+/** A pin position in pixels on the official map image (1467 x 2048, origin top-left). */
 export interface Place {
   id: string;
   name: string;

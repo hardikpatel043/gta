@@ -19,16 +19,7 @@
   --danger: #ff6f6f;
   --done: #46e3d1;
   --done-fg: #06231f;
-  --map-sea: #0d1b3a;
-  --map-land: #241845;
-  --map-coast: #ff4fa3;
-  --map-lake: #123f63;
-  --map-swamp: #3aa08f;
-  --map-contour: #3f2f6f;
-  --map-street: #3a2c66;
-  --map-road: #5b4796;
-  --map-label: #d4c8f2;
-  --map-town: #a99cc9;
+  --map-sea: #02a9c8;
   --pin-story: #ff4fa3;
   --pin-side: #ff9a3c;
   --pin-activity: #45c4f0;
@@ -56,16 +47,7 @@
     --danger: #c42b2b;
     --done: #08857a;
     --done-fg: #ffffff;
-    --map-sea: #cde6f2;
-    --map-land: #f6f0fd;
-    --map-coast: #d61f78;
-    --map-lake: #a5d4ea;
-    --map-swamp: #4c9d8f;
-    --map-contour: #dccdf0;
-    --map-street: #e2d5f2;
-    --map-road: #c3b0e0;
-    --map-label: #4b3d6b;
-    --map-town: #6a5c86;
+    --map-sea: #02a9c8;
     color-scheme: light;
   }
 }
@@ -84,16 +66,7 @@
   --danger: #c42b2b;
   --done: #08857a;
   --done-fg: #ffffff;
-  --map-sea: #cde6f2;
-  --map-land: #f6f0fd;
-  --map-coast: #d61f78;
-  --map-lake: #a5d4ea;
-  --map-swamp: #4c9d8f;
-  --map-contour: #dccdf0;
-  --map-street: #e2d5f2;
-  --map-road: #c3b0e0;
-  --map-label: #4b3d6b;
-  --map-town: #6a5c86;
+  --map-sea: #02a9c8;
   color-scheme: light;
 }
 

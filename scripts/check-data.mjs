@@ -32,7 +32,8 @@ for (const p of places) {
   if (placeIds.has(p.id)) errors.push(`places.json:${p.id} duplicate id`);
   placeIds.add(p.id);
   if (!REGIONS.has(p.region)) errors.push(`places.json:${p.id} unknown region`);
-  if (!(p.x >= 0 && p.x <= 1000 && p.y >= 0 && p.y <= 1200)) errors.push(`places.json:${p.id} outside the map`);
+  // 1467 x 2048 = official map image size
+  if (!(p.x >= 0 && p.x <= 1467 && p.y >= 0 && p.y <= 2048)) errors.push(`places.json:${p.id} outside the map`);
 }
 for (const e of entries) if (e.spot && !placeIds.has(e.spot)) errors.push(`${e._file}:${e.id} unknown spot "${e.spot}"`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

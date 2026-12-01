@@ -4,7 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import type { Category, Entry, Region } from '../data/types';
 import { ENTRIES, PLACE_BY_ID } from '../data';
 import { REGIONS } from '../data/meta';
-import { BASEMAP, MAP_H, MAP_W, REGION_BOXES } from '../map/basemap';
+import { MAP_CREDIT, MAP_H, MAP_URL, MAP_W, REGION_BOXES } from '../map/basemap';
 import { useProgress } from '../lib/progress';
 import { href } from '../lib/router';
 import { isVisible } from '../lib/visibility';
@@ -93,19 +93,18 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
     if (!el.current || map.current) return;
     const m = L.map(el.current, {
       crs: L.CRS.Simple,
-      minZoom: -2,
-      maxZoom: 2.5,
+      minZoom: -2.5,
+      maxZoom: 1,
       zoomSnap: 0.25,
       zoomDelta: 0.5,
       attributionControl: false,
-      maxBounds: L.latLngBounds(L.latLng(-150, -150), L.latLng(MAP_H + 150, MAP_W + 150)),
+      maxBounds: L.latLngBounds(L.latLng(-200, -200), L.latLng(MAP_H + 200, MAP_W + 200)),
       maxBoundsViscosity: 0.8,
     });
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', `0 0 ${MAP_W} ${MAP_H}`);
-    svg.innerHTML = BASEMAP;
-    L.svgOverlay(svg, L.latLngBounds(L.latLng(0, 0), L.latLng(MAP_H, MAP_W))).addTo(m);
-    m.fitBounds(boxBounds([60, 60, 960, 1180]));
+    L.imageOverlay(MAP_URL, L.latLngBounds(L.latLng(0, 0), L.latLng(MAP_H, MAP_W)), {
+      alt: 'Official map of Leonida',
+    }).addTo(m);
+    m.fitBounds(boxBounds([60, 60, MAP_W - 60, MAP_H - 60]));
     pins.current = L.layerGroup().addTo(m);
     map.current = m;
     setZoom(m.getZoom());
@@ -167,7 +166,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
             m.panTo(above(m, at, m.getZoom()), { animate: true });
           } else {
             const b = L.latLngBounds(c.spots.map((sp) => toLatLng(sp.x, sp.y)));
-            m.flyToBounds(b, { padding: [60, 60], maxZoom: 2.5, duration: 0.5 });
+            m.flyToBounds(b, { padding: [60, 60], maxZoom: 1, duration: 0.5 });
           }
         })
         .addTo(group);
@@ -179,7 +178,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
     if (!routeSpot) return;
     setSelected(routeSpot);
     const p = PLACE_BY_ID[routeSpot];
-    if (p && map.current) map.current.setView(above(map.current, toLatLng(p.x, p.y), 0.75), 0.75);
+    if (p && map.current) map.current.setView(above(map.current, toLatLng(p.x, p.y), 0), 0);
   }, [routeSpot]);
 
   function focus(spotId: string) {
@@ -188,7 +187,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
     const p = PLACE_BY_ID[spotId];
     const m = map.current;
     if (p && m) {
-      const z = Math.max(m.getZoom(), 0.75);
+      const z = Math.max(m.getZoom(), 0);
       m.flyTo(above(m, toLatLng(p.x, p.y), z), z, { duration: 0.6 });
     }
   }
@@ -301,8 +300,7 @@ export default function MapPage({ spot: routeSpot }: { spot?: string }) {
         aria-label="Map of Leonida"
       />
       <p className="text-xs text-muted">
-        ViceTrack's own illustrated map. Pin positions are approximate. Pinch or scroll to zoom, tap a pin to see what's
-        there.
+        {MAP_CREDIT} Pinch or scroll to zoom, tap a pin to see what's there.
       </p>
 
       {sel && (
