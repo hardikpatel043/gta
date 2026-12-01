@@ -1,0 +1,131 @@
+# ViceTrack — Build Plan
+
+An unofficial, phone-first companion site for GTA 6 players. Find missions, collectibles, secrets and activities on a map, tick them off, and see how close you are to 100%.
+
+> Unofficial fan site. Not affiliated with Rockstar Games or Take-Two Interactive. In-game names belong to their owners.
+
+---
+
+## 1. Decisions so far
+
+| Topic | Decision |
+|---|---|
+| Name | **ViceTrack** (no "GTA" in brand or domain; "GTA 6" used descriptively in page titles) |
+| Audience | Both casual players and 100% / platinum hunters — simple by default, detail on demand |
+| Goal | Hobby first, layout ready for ads later |
+| Scope v1 | Tools only: Dashboard, Map, Checklist, Mission Tree, Item pages, Settings. No guide articles yet |
+| Content size | **Full game** at launch (~270 map points, ~260 checklist entries, all story missions) |
+| Content writing | Claude drafts from public sources, cross-checked, written in our own words; owner reviews |
+| Progress saving | Browser (localStorage) + export/import code. Optional Google login sync later |
+| Spoilers | "I'm on Chapter __" setting hides everything after it; per-item reveal |
+| Map | GTADB.ORG Leonida basemap with credit, **pending license confirmation**; fallback: our own illustrated map |
+| Language | English first |
+| Look | Dark neon "Vice City" theme + light mode |
+| Extra feature | Mission Tree |
+| Repo | `hardikpatel043/gta` |
+
+---
+
+## 2. Reference analysis (summary)
+
+Studied: promptowy.com GTA 6 map + 100% checklist (web + print PDFs), and GTADB.ORG.
+
+**What works there:** 12 clear map layers, 6 regions, short one-line tips, tags (missable, Jason/Lucia only, point of no return, spoiler), counters per section, spoiler toggle, browser-saved progress with export code, no login.
+
+**Where ViceTrack can do better:**
+- **Map and checklist are one system** — ticking an item anywhere updates it everywhere.
+- **Missable warnings up front** — "do these before you move on".
+- **Chapter-based spoiler control** instead of a single on/off switch.
+- **Clean, fast, ad-light, phone-first** — no heavy menus or clutter.
+- **Mission Tree** showing what unlocks what.
+
+**Ground rule:** we use game *facts* (names, locations, requirements). We never copy another site's text, tips, curated lists or map drawings.
+
+---
+
+## 3. Data model — one dataset drives everything
+
+Each entry (mission, collectible, activity, location, trophy…) lives in one data set. Map, checklist, mission tree and dashboard all read from it.
+
+```
+id            unique slug, e.g. "mission-gone-fishing"
+name          display name
+category      story | side | collectible | secret | weapon | garage | safehouse |
+              fence | activity | animal | shop | transit | heist | trophy
+region        mount-kalaga | port-gellhorn | ambrosia | vice-city | grassrivers | leonida-keys
+chapter       1–5 (used for spoiler hiding; 0 = spoiler-free)
+character     jason | lucia | both
+missable      true/false + "lost after" note
+pointOfNoReturn  true/false
+location      { x, y } map coordinates + short place description
+tip           one or two lines, our own words
+rewards       money, unlocks, items
+trophy        linked trophy id (optional)
+requires      ids that must be done first   ┐ builds the
+unlocks       ids this opens up             ┘ Mission Tree
+counter       optional target, e.g. 100 of 125 (for "collect N" entries)
+sources       where the fact was verified (internal, not shown)
+```
+
+Content stored as plain data files in the repo (no database needed to edit).
+
+---
+
+## 4. Pages
+
+1. **Home / Dashboard** — overall %, bar per category, "⚠ Missables before you move on", "Next up".
+2. **Map** — pins, filter chips (layers + regions), search, "hide completed", tick-off inside each pin popup, pin clustering.
+3. **Checklist** — grouped by category and chapter; search; filters (missable, Jason/Lucia, incomplete); each item links to its map pin.
+4. **Mission Tree** — story order per chapter, unlock links, points of no return highlighted, completed missions lit up.
+5. **Item page** — full details plus mini-map.
+6. **Settings** — current chapter (spoiler level), export/import code, reset progress, light/dark theme.
+
+Footer on every page: unofficial fan site note, map credit, "Report a mistake" link.
+
+---
+
+## 5. Tech
+
+- **Astro** (fast static pages, good for search engines) with **React** for interactive parts
+- **Leaflet** for the map
+- **Tailwind CSS** for styling
+- **localStorage** for progress, versioned so data updates don't wipe it
+- **PWA** — installable on phone, works offline
+- Hosting: free tier on **Vercel or Netlify** (set up together at deploy time)
+- Later: **Supabase** (or similar) for optional Google login + progress sync
+
+---
+
+## 6. Milestones
+
+1. **Skeleton** — project setup, data format, all Chapter 1 content, checklist with saving and spoiler control. *First usable version.*
+2. **Map** — basemap, pins, filters, map ↔ checklist linking.
+3. **Full content, in batches** (owner reviews each):
+   1. Story Chapters 2–5
+   2. Side missions / Strangers & Freaks
+   3. Collectibles, secrets, activities, animals
+   4. Heists & income, garages, weapons, safehouses, fences, transit
+   5. Trophies
+4. **Mission Tree.**
+5. **Polish & launch** — dashboard, missable alerts, export/import, offline mode, deploy.
+6. **Later** — Google login sync, more languages, ads (after map license confirmed), community tips, multiple playthrough slots.
+
+---
+
+## 7. Risks & mitigations
+
+| Risk | Mitigation |
+|---|---|
+| Content accuracy (game is new, sources vary) | Cross-check each fact in 2+ sources; owner spot-checks in game; "Report a mistake" link on every item |
+| GTADB map license unclear (no license shown on the map itself) | Email GTADB before launch to confirm use and whether ads are OK; fallback to our own illustrated map |
+| Trademark | No "GTA" in brand/domain; clear "unofficial fan site" notice |
+| Copying other guides | Facts only, always rewritten in our own words; no copied text, lists or artwork |
+| Spoilers | Chapter-based hiding on by default |
+
+---
+
+## 8. Open items
+
+- [ ] Email GTADB.ORG about map tile use (and commercial use)
+- [ ] Check `vicetrack.app` / alternatives availability before buying a domain
+- [ ] Choose host (Vercel vs Netlify) at deploy time
