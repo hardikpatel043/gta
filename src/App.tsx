@@ -80,6 +80,14 @@ export default function App() {
           <footer className="mt-12 border-t border-line pt-4 text-xs text-muted">
             ViceTrack is an unofficial fan site, not affiliated with Rockstar Games or Take-Two Interactive. Game names
             belong to their owners. Progress is saved on this device only.
+            {import.meta.env.MODE !== 'single' && (
+              <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                <a href="/gta-6/missions/" className="underline">All missions</a>
+                <a href="/gta-6/guides/" className="underline">Guides</a>
+                <a href="/gta-6/trophies/" className="underline">Trophies</a>
+                <a href="/gta-6/100-percent-checklist/" className="underline">100% checklist</a>
+              </span>
+            )}
           </footer>
         </div>
       </main>

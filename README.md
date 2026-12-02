@@ -19,6 +19,13 @@ Static site, no server needed. `npm run build` checks the data, type-checks and 
 - **Vercel** (recommended): import the GitHub repo; `vercel.json` sets the build. Every push redeploys.
 - **Netlify**: import the repo; `netlify.toml` sets the build.
 
+### Search engines (SEO)
+
+`npm run build` also runs `scripts/seo.mjs`, which writes a crawlable page for every story mission (`/gta-6/missions/<id>/`), every guide (`/gta-6/guides/<id>/`), a missions list, trophies and the 100% checklist, plus `sitemap.xml` and `robots.txt`. Each page has its own title, description, canonical link and structured data, and links into the app.
+
+- Set the `SITE_URL` environment variable to the real address (for example `https://vicetrack.gg`) in Vercel or Netlify. Without it the build uses the Vercel or Netlify production address, or `https://vicetrack.vercel.app`.
+- After going live: add the site in Google Search Console, verify it, and submit `<SITE_URL>/sitemap.xml`.
+
 Progress is stored per browser and per domain, so the live site starts empty: move progress with Settings > Copy my code.
 
 ## Where things live
