@@ -86,6 +86,7 @@ export default function App() {
                 <a href="/gta-6/guides/" className="underline">Guides</a>
                 <a href="/gta-6/trophies/" className="underline">Trophies</a>
                 <a href="/gta-6/100-percent-checklist/" className="underline">100% checklist</a>
+                <a href="/privacy/" className="underline">Privacy</a>
               </span>
             )}
           </footer>

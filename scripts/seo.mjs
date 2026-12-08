@@ -98,7 +98,7 @@ ${[breadcrumb, ...ld].map((j) => `<script type="application/ld+json">${JSON.stri
 ${body}
 </main>
 <footer>
-<p><a href="/gta-6/missions/">All GTA 6 missions</a> · <a href="/gta-6/guides/">Guides</a> · <a href="/gta-6/trophies/">Trophies</a> · <a href="/gta-6/100-percent-checklist/">100% checklist</a></p>
+<p><a href="/gta-6/missions/">All GTA 6 missions</a> · <a href="/gta-6/guides/">Guides</a> · <a href="/gta-6/trophies/">Trophies</a> · <a href="/gta-6/100-percent-checklist/">100% checklist</a> · <a href="/privacy/">Privacy</a></p>
 <p>ViceTrack is an unofficial fan site, not affiliated with Rockstar Games or Take-Two Interactive. Game names belong to their owners.</p>
 </footer>
 </div>
@@ -293,6 +293,39 @@ page({
 </ul></div></div>`,
     );
   writeFileSync(p, h);
+}
+
+// ---- Privacy policy
+{
+  const updated = '8 December 2026';
+  const body = `<h1>Privacy policy</h1>
+<p class="muted">Last updated ${updated}</p>
+<p>ViceTrack is a free, unofficial GTA 6 companion site. We don't have accounts, we don't ask for your name or email, and we don't sell or share personal data. This page explains the little that does happen when you use the site.</p>
+<h2>Your progress stays on your device</h2>
+<p>The missions and items you tick, your theme and your map settings are saved in your browser's local storage on your own device. They are never sent to us or to anyone else. Clearing your browser data, or using Settings › Reset in the tracker, deletes them. The "Copy my code" feature only creates text for you to copy yourself; we don't receive it.</p>
+<h2>No cookies, analytics or ads</h2>
+<p>ViceTrack itself sets no cookies, runs no analytics or tracking scripts, and shows no ads.</p>
+<h2>Services the site loads</h2>
+<p>A few things are loaded from other companies' servers. When your browser fetches them, those companies receive the technical details every web request includes, such as your IP address and browser type, under their own privacy policies:</p>
+<ul>
+<li><strong>Hosting (Vercel).</strong> The site is served by Vercel, which keeps short-term server logs to run and protect its service. <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel privacy policy</a></li>
+<li><strong>Fonts (Google Fonts).</strong> The site's fonts load from Google. <a href="https://policies.google.com/privacy" rel="noopener">Google privacy policy</a></li>
+<li><strong>Videos (YouTube).</strong> The Watch tab shows video thumbnails from YouTube. A video only plays when you press play, using YouTube's privacy-enhanced mode (youtube-nocookie.com). Links that open YouTube take you to YouTube's own site. <a href="https://policies.google.com/privacy" rel="noopener">Google privacy policy</a></li>
+<li><strong>Links to other sites.</strong> Guides link to sources such as GTABase or news sites. Those sites have their own privacy policies.</li>
+</ul>
+<h2>Children</h2>
+<p>GTA 6 is rated for adults (PEGI 18 / ESRB M). ViceTrack is not aimed at children and collects no personal data from anyone.</p>
+<h2>Changes</h2>
+<p>If this policy changes, we'll update this page and the date at the top.</p>
+<h2>Not affiliated with Rockstar Games</h2>
+<p>ViceTrack is a fan project, not affiliated with Rockstar Games or Take-Two Interactive.</p>`;
+  page({
+    path: '/privacy/',
+    title: 'Privacy Policy | ViceTrack',
+    description: 'ViceTrack privacy policy: no accounts, no cookies, no analytics. Your GTA 6 progress is saved only on your own device.',
+    body,
+    crumbs: [{ name: 'Privacy policy', path: '/privacy/' }],
+  });
 }
 
 // ---- sitemap + robots
